@@ -115,8 +115,14 @@ export interface TextIndex {
     title: string;
     /** English name, where it differs from the Vulgate title ("1 Samuel" for I Regum) */
     aka?: string;
+    /** The collection it belongs to ("Biblia Sacra", "Boethius"); previous/next run on within it */
+    group: string;
+    /** What a chapter is called when not "Chapter": "Psalm", "Book" */
+    unit?: string;
     chapters: { chapter: number; verses: number; file: string }[];
     sources: TextSources;
+    /** Grammars with notes on it, the main one first (keys of GRAMMARS) */
+    grammars: string[];
   }[];
 }
 
@@ -124,6 +130,8 @@ export interface TextSources {
   latin: string;
   english: string;
   audio: string;
+  /** Short names for the column heads ("Vulgata Clementina", "Douay–Rheims") */
+  labels: { latin: string; english: string };
 }
 
 /** Just enough about a word to show it inline and build its inflection table;
@@ -175,9 +183,12 @@ export interface Token {
   alternatives?: { wordId: string; analyses: string[][] }[];
 }
 
-/** A note from Plater & White's Grammar of the Vulgate on something in this verse. */
+/** A note from one of the grammars (GRAMMARS: Plater & White's Grammar of the Vulgate, Arts's Syntax of the
+ *  Confessions) on something in this verse. */
 export interface GrammarNote {
-  /** Section of the grammar (§ 1-144); read it whole in GrammarFile */
+  /** The grammar it comes from: a key of GRAMMARS */
+  grammar: string;
+  /** Section of the grammar (§ 1-144 in Plater & White); read it whole in GrammarFile */
   section: number;
   /** The section's topic, e.g. "Number, Gender, Case" */
   topic: string;
@@ -198,6 +209,12 @@ export interface Verse {
   english: string;
   /** English verse numbers when they differ from the Latin (Genesis 5:31 = Douay-Rheims 5:31–32) */
   englishVerses?: number[];
+  /** A section heading shown before the verse ("Prosa I", "Caput II"), in the works */
+  heading?: string;
+  /** Shown in place of the verse number, where the text has its own numbering: "12", "12b" (Confessions 1.10.12, split in two) */
+  number?: string;
+  /** Verse: Latin and English keep their line breaks */
+  poem?: true;
   audio: { file: string; duration: number } | null;
   tokens: Token[];
   notes?: GrammarNote[];
@@ -224,13 +241,23 @@ export interface GrammarSection {
   n: number;
   chapter: string;
   topic: string;
+  /** Its heading as printed, where the sections are headed rather than numbered ("D. Genitive Case."), and how
+   *  deep it is among them (1 = a main division of the chapter) */
+  heading?: string;
+  depth?: number;
   blocks: GrammarBlock[];
   footnotes: string[];
 }
 
-/** GET /api/grammar.json — W. E. Plater & H. J. White, A Grammar of the Vulgate (1926), whole */
+/** GET /api/grammar.json (W. E. Plater & H. J. White, A Grammar of the Vulgate, 1926) and grammar/<id>.json:
+ *  one grammar, whole */
 export interface GrammarFile {
+  id: string;
   title: string;
+  /** Shown above the text: how it was made and what to expect of it */
+  note: string;
+  /** Section numbers are the book's own (§ 23), not just their order here */
+  numbered: boolean;
   authors: string[];
   published: string;
   license: string;

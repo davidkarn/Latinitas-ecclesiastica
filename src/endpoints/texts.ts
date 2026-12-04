@@ -11,12 +11,12 @@
  */
 import path from "node:path";
 import {
-  lookupCandidates, lookupKey, paths,
+  lookupCandidates, lookupKey, paths, spellingVariants,
   type ChapterFile, type FormHit, type TextIndex, type Token, type Verse, type WordSummary,
 } from "../api/index.ts";
 import type { Output } from "../lib/output.ts";
 import type { GrammarNotes } from "./grammar.ts";
-import { AUDIO_DIR, availableTexts, englishVerses, vulgateVerses, type AlignedVerse, type TextDef } from "../sources/texts.ts";
+import { availableTexts, englishOf, latinVerses, type AlignedVerse, type TextDef } from "../sources/texts.ts";
 
 export interface LoadedText {
   def: TextDef;
@@ -25,7 +25,7 @@ export interface LoadedText {
 }
 
 export function loadTexts(): LoadedText[] {
-  return availableTexts().map(def => ({ def, verses: vulgateVerses(def.vulgateBook), english: englishVerses(def.englishBook) }));
+  return availableTexts().map(def => ({ def, verses: latinVerses(def), english: englishOf(def) }));
 }
 
 const tokenWords = (v: AlignedVerse) => v.words.map(w => w.word);
@@ -33,7 +33,12 @@ const tokenWords = (v: AlignedVerse) => v.words.map(w => w.word);
 /** Every lookup key a token could need, so the forms pass can hand back their hits. */
 export function wantedForms(texts: LoadedText[]): Set<string> {
   const want = new Set<string>();
-  for (const t of texts) for (const v of t.verses) for (const w of tokenWords(v)) for (const c of lookupCandidates(w)) want.add(c);
+  for (const t of texts) for (const v of t.verses) for (const w of tokenWords(v)) {
+    for (const c of lookupCandidates(w)) {
+      want.add(c);
+      if (t.def.work) for (const s of spellingVariants(c)) want.add(s);
+    }
+  }
   return want;
 }
 
@@ -43,13 +48,30 @@ const POS_PRIOR: Record<string, number> = {
 };
 const MAX_ALTERNATIVES = 5;
 
-interface Resolved { form: string; enclitic?: string; hits: FormHit[] }
+interface Resolved {
+  form: string;
+  enclitic?: string;
+  hits: FormHit[];
+  /** The spelling each hit was found under, where it isn't `form` (u-for-v variants) */
+  hitForms?: Map<FormHit, string>;
+}
 
-function resolve(word: string, forms: Map<string, FormHit[]>): Resolved {
+function resolve(word: string, forms: Map<string, FormHit[]>, variants = false): Resolved {
   const cands = lookupCandidates(word);
   for (const c of cands) {
-    const hits = forms.get(c);
-    if (hits?.length) return { form: c, ...(c !== cands[0] && { enclitic: cands[0]!.slice(c.length) }), hits };
+    const enclitic = c !== cands[0] ? { enclitic: cands[0]!.slice(c.length) } : {};
+    // u-for-v editions (the Loeb Boethius): "uultus" is vultus, "Vt" is ut. The printed spelling can also be a
+    // (rarer) word of its own, "ueris" from uō beside veris from vērus, so its other readings compete with it.
+    const spellings = variants ? [c, ...spellingVariants(c)] : [c];
+    const hitForms = new Map<FormHit, string>();
+    const ids = new Set<string>();
+    for (const sp of spellings) {
+      for (const h of forms.get(sp) ?? []) if (!ids.has(h.id)) { ids.add(h.id); hitForms.set(h, sp); }
+    }
+    if (hitForms.size) {
+      const form = forms.get(c)?.length ? c : hitForms.values().next().value!;
+      return { form, ...enclitic, hits: [...hitForms.keys()], ...(variants && { hitForms }) };
+    }
   }
   return { form: cands[0]!, hits: [] };
 }
@@ -61,8 +83,8 @@ export function generateTexts(
   summaries: Map<string, WordSummary>,
   /** L&S citation counts by word id: a frequency proxy */
   weights: Map<string, number> = new Map(),
-  /** Notes from Plater & White's Grammar of the Vulgate */
-  grammar?: GrammarNotes,
+  /** Notes from the grammars that have been converted (Plater & White, Arts) */
+  grammars: GrammarNotes[] = [],
 ) {
   const index: TextIndex = { texts: [] };
   let tokens = 0, unknown = 0, ambiguous = 0, audio = 0;
@@ -73,10 +95,10 @@ export function generateTexts(
     const only = new Map<string, number>(), seen = new Map<string, number>();
     const formByHit = new Map<FormHit, string>();
     for (const v of verses) {
-      const rs = tokenWords(v).map(w => resolve(w, forms));
+      const rs = tokenWords(v).map(w => resolve(w, forms, def.work));
       resolved.set(v, rs);
       for (const r of rs) {
-        for (const h of r.hits) formByHit.set(h, r.form);
+        for (const h of r.hits) formByHit.set(h, r.hitForms?.get(h) ?? r.form);
         if (r.hits.length === 1) only.set(r.hits[0]!.id, (only.get(r.hits[0]!.id) ?? 0) + 1);
         for (const h of r.hits) seen.set(h.id, (seen.get(h.id) ?? 0) + 1);
       }
@@ -136,7 +158,7 @@ export function generateTexts(
             start: w.start,
             end: w.end,
             wordId: best?.id ?? null,
-            form: r.form,
+            form: best ? formOf(best) || r.form : r.form,
             ...(r.enclitic && { enclitic: r.enclitic }),
             analyses: best?.analyses ?? [],
             ...(!best && /^\p{Lu}/u.test(w.word) && { properName: true as const }),
@@ -146,15 +168,26 @@ export function generateTexts(
 
         let audioRef: Verse["audio"] = null;
         if (v.audio_file) {
-          const rel = paths.audio(`vulgate/${v.audio_file}`);
-          out.link(rel, path.join(AUDIO_DIR, v.audio_file));
+          const rel = paths.audio(`${def.audio.prefix}/${v.audio_file}`);
+          out.link(rel, path.join(def.audio.dir, v.audio_file));
           audioRef = { file: rel, duration: v.duration };
           audio++;
         }
-        const notes = grammar?.notesFor(def.id, chapter, v.verse, v.text, toks, seen) ?? [];
+        // Each grammar the text lists: Plater & White's constructions everywhere (the Bible-only ones not in
+        // the works), Arts's citations in the Confessions
+        // A unit of the Confessions is a numbered section ("1.7.11"), or a piece of one ("1.10.16b")
+        const section = v.label && /^(\d+\.\d+\.\d+)([a-z])?$/.exec(v.label);
+        const piece = !!section && cvs.some(o => o !== v && o.label?.replace(/[a-z]$/, "") === section[1]);
+        const notes = def.grammars.flatMap(id => grammars.find(g => g.id === id)?.notesFor({
+          text: def.id, chapter, verse: v.verse, ...(section && { ref: section[1], piece }), work: !!def.work,
+          latin: v.text, tokens: toks, seen,
+        }) ?? []);
         out_verses.push({
           verse: v.verse,
-          ref: `${def.title} ${v.chapter}:${v.verse}`,
+          ref: `${def.title} ${v.label ?? `${v.chapter}:${v.verse}`}`,
+          ...(v.heading && { heading: v.heading }),
+          ...(v.number && v.number !== String(v.verse) && { number: v.number }),
+          ...(v.poem && { poem: true as const }),
           latin: v.text,
           english: englishText,
           ...(englishNums.length > 1 && { englishVerses: englishNums }),
@@ -168,7 +201,10 @@ export function generateTexts(
       out.json(paths.chapter(def.id, chapter), file);
       chapterList.push({ chapter, verses: out_verses.length, file: paths.chapter(def.id, chapter) });
     }
-    index.texts.push({ id: def.id, title: def.title, ...(def.aka ? { aka: def.aka } : {}), chapters: chapterList, sources: def.sources });
+    index.texts.push({
+      id: def.id, title: def.title, ...(def.aka ? { aka: def.aka } : {}), group: def.group, ...(def.unit ? { unit: def.unit } : {}),
+      chapters: chapterList, sources: def.sources, grammars: def.grammars.filter(id => grammars.some(g => g.id === id)),
+    });
   }
 
   out.json(paths.texts(), index);

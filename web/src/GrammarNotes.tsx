@@ -1,24 +1,27 @@
-/** Notes from Plater & White's Grammar of the Vulgate: in the word popup, and in a popup for a whole verse. */
+/** Notes from the grammars (Plater & White's Grammar of the Vulgate, Arts's Syntax of the Confessions): in the
+ *  word popup, and in a popup for a whole verse. */
 import { useRef } from "react";
-import type { GrammarNote } from "../../src/api/index.ts";
+import { GRAMMARS, isGrammarId, type GrammarNote } from "../../src/api/index.ts";
 import { useDismiss, usePlacement } from "./WordPopup.tsx";
 
-export const GRAMMAR_CITATION = "W. E. Plater & H. J. White, A Grammar of the Vulgate (Oxford, 1926)";
+const grammarOf = (n: GrammarNote) => GRAMMARS[isGrammarId(n.grammar) ? n.grammar : "vulgate"];
 
-export function GrammarNotesBox({ notes, onOpen }: { notes: GrammarNote[]; onOpen(section: number): void }) {
+export function GrammarNotesBox({ notes, onOpen }: { notes: GrammarNote[]; onOpen(note: GrammarNote): void }) {
+  const sources = [...new Set(notes.map(n => grammarOf(n).citation))];
   return (
-    <section className="grammar-notes" aria-label="Notes from A Grammar of the Vulgate">
+    <section className="grammar-notes" aria-label="Grammar notes">
       {notes.map((n, i) => (
         <article key={i} className="grammar-note">
           <header>
-            <span className="label">{n.source === "cited" ? "Grammar on this verse" : "Grammar"}</span>
-            <button className="section-link" onClick={() => onOpen(n.section)}>§ {n.section} · {n.topic}</button>
+            <span className="label">{n.source === "cited" ? (n.grammar === "arts" ? "Arts on this passage" : "Grammar on this verse") : "Grammar"}</span>
+            {/* Plater & White's sections are numbered (§ 23); Arts's are known by their headings */}
+            <button className="section-link" onClick={() => onOpen(n)}>{n.grammar === "vulgate" ? `§ ${n.section} · ` : ""}{n.topic}</button>
           </header>
           {n.label && <p className="note-label">{n.label}</p>}
           <blockquote>{n.text}</blockquote>
         </article>
       ))}
-      <p className="note-source">From {GRAMMAR_CITATION}. Public domain.</p>
+      <p className="note-source">From {sources.join("; ")}. Public domain.</p>
     </section>
   );
 }
@@ -27,7 +30,7 @@ interface PopupProps {
   title: string;
   notes: GrammarNote[];
   anchor: HTMLElement;
-  onOpen(section: number): void;
+  onOpen(note: GrammarNote): void;
   onClose(): void;
 }
 

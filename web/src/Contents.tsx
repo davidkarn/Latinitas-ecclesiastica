@@ -3,11 +3,18 @@
  * and the contents panel it opens: every book, with the current one's chapters as a grid.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { TextIndex } from "../../src/api/index.ts";
+import { GRAMMARS, type GrammarId, type TextIndex } from "../../src/api/index.ts";
 import { useDismiss } from "./WordPopup.tsx";
 
 type Texts = TextIndex["texts"];
 interface Route { text: string; chapter: number }
+
+/** Texts by collection, in index order: [["Biblia Sacra", [genesis, …]], ["Boethius", [consolation]], …] */
+export function groups(texts: Texts): [string, Texts][] {
+  const out = new Map<string, Texts>();
+  for (const t of texts) (out.get(t.group) ?? out.set(t.group, []).get(t.group)!).push(t);
+  return [...out];
+}
 
 interface BarProps {
   visible: boolean;
@@ -16,10 +23,12 @@ interface BarProps {
   /** The English and Grammar switches */
   children: ReactNode;
   onGo(r: Route): void;
-  onOpenGrammar(): void;
+  /** Grammars to link to */
+  grammars: GrammarId[];
+  onOpenGrammar(id: GrammarId): void;
 }
 
-export function TopBar({ visible, texts, route, children, onGo, onOpenGrammar }: BarProps) {
+export function TopBar({ visible, texts, route, children, onGo, grammars, onOpenGrammar }: BarProps) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const text = texts?.find(t => t.id === route.text);
@@ -38,7 +47,8 @@ export function TopBar({ visible, texts, route, children, onGo, onOpenGrammar }:
       </div>
       {open && texts && button.current && (
         <ContentsPanel texts={texts} route={route} anchor={button.current} onClose={() => setOpen(false)}
-          onGo={r => { setOpen(false); onGo(r); }} onOpenGrammar={() => { setOpen(false); onOpenGrammar(); }} />
+          onGo={r => { setOpen(false); onGo(r); }} grammars={grammars}
+          onOpenGrammar={id => { setOpen(false); onOpenGrammar(id); }} />
       )}
     </div>
   );
@@ -49,11 +59,12 @@ interface PanelProps {
   route: Route;
   anchor: HTMLElement;
   onGo(r: Route): void;
-  onOpenGrammar(): void;
+  grammars: GrammarId[];
+  onOpenGrammar(id: GrammarId): void;
   onClose(): void;
 }
 
-function ContentsPanel({ texts, route, anchor, onGo, onOpenGrammar, onClose }: PanelProps) {
+function ContentsPanel({ texts, route, anchor, onGo, grammars, onOpenGrammar, onClose }: PanelProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(route.text);
   useDismiss(ref, anchor, onClose);
@@ -65,8 +76,11 @@ function ContentsPanel({ texts, route, anchor, onGo, onOpenGrammar, onClose }: P
 
   return (
     <div ref={ref} className="contents" role="dialog" aria-label="Books and chapters" tabIndex={-1}>
+      {groups(texts).map(([group, ts]) => (
+      <section key={group} className="contents-group" aria-label={group}>
+      {groups(texts).length > 1 && <h2 className="contents-group-name">{group}</h2>}
       <ol className="contents-books">
-        {texts.map(t => {
+        {ts.map(t => {
           const isOpen = t.id === expanded;
           return (
             <li key={t.id}>
@@ -81,7 +95,7 @@ function ContentsPanel({ texts, route, anchor, onGo, onOpenGrammar, onClose }: P
                     const here = t.id === route.text && c.chapter === route.chapter;
                     return (
                       <a key={c.chapter} href={`/${t.id}/${c.chapter}`} aria-current={here ? "page" : undefined}
-                        aria-label={`${t.title} ${c.chapter}`}
+                        aria-label={`${t.title}, ${t.unit ?? "Chapter"} ${c.chapter}`}
                         onClick={e => { e.preventDefault(); onGo({ text: t.id, chapter: c.chapter }); }}>
                         {c.chapter}
                       </a>
@@ -93,9 +107,14 @@ function ContentsPanel({ texts, route, anchor, onGo, onOpenGrammar, onClose }: P
           );
         })}
       </ol>
-      <a className="grammar-link contents-grammar" href="/grammar" onClick={e => { e.preventDefault(); onOpenGrammar(); }}>
-        § A Grammar of the Vulgate
-      </a>
+      </section>
+      ))}
+      {grammars.map(id => (
+        <a key={id} className="grammar-link contents-grammar" href={id === "vulgate" ? "/grammar" : `/grammar/${id}`}
+          onClick={e => { e.preventDefault(); onOpenGrammar(id); }}>
+          § {GRAMMARS[id].title}
+        </a>
+      ))}
     </div>
   );
 }

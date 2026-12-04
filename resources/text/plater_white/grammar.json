@@ -1,5 +1,8 @@
 {
+ "id": "vulgate",
  "title": "A Grammar of the Vulgate, being an Introduction to the Study of the Latinity of the Vulgate Bible",
+ "note": "Text from an OCR scan of the 1926 edition. Greek and Hebrew in particular may be garbled; the page references in the original are omitted.",
+ "numbered": true,
  "authors": [
   "W. E. Plater",
   "H. J. White"
@@ -5377,6 +5380,19 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 36,
+   "verse": 10,
+   "section": 14,
+   "clause": "auris : reuelabit . . . aurem eorum (Job 36. 10",
+   "quotes": [
+    "auris",
+    "aurem"
+   ],
+   "lead": "auris :",
+   "in": "text"
+  },
+  {
    "text": "1-kings",
    "chapter": 9,
    "verse": 15,
@@ -5386,6 +5402,38 @@
     "brachium"
    ],
    "lead": "auris :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 47,
+   "verse": 14,
+   "section": 14,
+   "clause": "indigens corde Prov. 11. 12, ponere cor (in) = to consider, mark Ps. 48. 13 (47. 14), Isa. 41. 22",
+   "quotes": [],
+   "lead": "cor :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 45,
+   "verse": 3,
+   "section": 14,
+   "clause": "in cor maris (= in the midst of the sea) Ps. 46. 2 (45. 3).",
+   "quotes": [],
+   "lead": "cor :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 17,
+   "verse": 3,
+   "section": 14,
+   "clause": "cornu : cornu salutis meae (= strength, power) Ps. 18. 2 (17. 3)",
+   "quotes": [
+    "cornu"
+   ],
+   "lead": "cornu :",
    "in": "text"
   },
   {
@@ -5442,6 +5490,45 @@
    "clause": "'implere manum' = to consecrate, Jud. 17. 5, 12, I Kgs. (III Reg.) 13. 33.",
    "quotes": [
     "implere manum"
+   ],
+   "lead": "manus :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 21,
+   "verse": 21,
+   "section": 14,
+   "clause": "figuratively we have 'de manu canis ... inferi' Ps. 22. 20 (21. 21), 49. 15 (48. 16), 'in manus gladii' Ps. 63. 10 (62. 11)",
+   "quotes": [
+    "de manu canis ... inferi",
+    "in manus gladii"
+   ],
+   "lead": "manus :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 48,
+   "verse": 16,
+   "section": 14,
+   "clause": "figuratively we have 'de manu canis ... inferi' Ps. 22. 20 (21. 21), 49. 15 (48. 16), 'in manus gladii' Ps. 63. 10 (62. 11)",
+   "quotes": [
+    "de manu canis ... inferi",
+    "in manus gladii"
+   ],
+   "lead": "manus :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 62,
+   "verse": 11,
+   "section": 14,
+   "clause": "figuratively we have 'de manu canis ... inferi' Ps. 22. 20 (21. 21), 49. 15 (48. 16), 'in manus gladii' Ps. 63. 10 (62. 11)",
+   "quotes": [
+    "de manu canis ... inferi",
+    "in manus gladii"
    ],
    "lead": "manus :",
    "in": "text"
@@ -5554,6 +5641,34 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 104,
+   "verse": 18,
+   "section": 14,
+   "clause": "cf. Act. 2. 41. In Ps. 105 (104). 18 the Hebr. has 'his soul (i.e. he) came into iron', and so the A.V. 'he was laid in iron', and R.V. 'he was laid in chains of iron'",
+   "quotes": [
+    "his soul (i.e. he) came into iron",
+    "he was laid in iron",
+    "he was laid in chains of iron"
+   ],
+   "lead": "anima :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 39,
+   "verse": 7,
+   "section": 14,
+   "clause": "1 In Ps. 40. 6 (39. 7) ‘mine ears hast thou opened’, the Hebr. is literally ‘ears hast thou digged (or pierced) for me’, and Jerome in his Psalterium iuxta Hebreaos rendered it ‘aures fodisti mihi’",
+   "quotes": [
+    "mine ears hast thou opened",
+    "ears hast thou digged (or pierced) for me",
+    "aures fodisti mihi"
+   ],
+   "lead": "",
+   "in": "footnote"
+  },
+  {
    "text": "3-kings",
    "chapter": 17,
    "verse": 7,
@@ -5575,6 +5690,95 @@
     "heri et nudiustertius"
    ],
    "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 114,
+   "verse": 2,
+   "section": 15,
+   "clause": "the Vulgate frequently follows this use, e. g. 'in diebus meis' (= all my days, as long as I live), Ps. 116 (114). 2",
+   "quotes": [
+    "in diebus meis"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 60,
+   "verse": 7,
+   "section": 15,
+   "clause": "'dies super dies regis adicies' (= prolong his life) Ps. 61. 6 (60. 7)",
+   "quotes": [
+    "dies super dies regis adicies"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 90,
+   "verse": 16,
+   "section": 15,
+   "clause": "'longitudo dierum' (= long life) Ps. 91 (90). 16, 'in longitudinem dierum (= for ever) Ps. 23 (22). 6. 'Post dies et annum' (= for days beyond a year R.V., many days and years A.V.) Isa. 32. 10",
+   "quotes": [
+    "longitudo dierum",
+    "in longitudinem dierum (= for ever) Ps. 23 (22). 6."
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 22,
+   "verse": 6,
+   "section": 15,
+   "clause": "'longitudo dierum' (= long life) Ps. 91 (90). 16, 'in longitudinem dierum (= for ever) Ps. 23 (22). 6. 'Post dies et annum' (= for days beyond a year R.V., many days and years A.V.) Isa. 32. 10",
+   "quotes": [
+    "longitudo dierum",
+    "in longitudinem dierum (= for ever) Ps. 23 (22). 6."
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 33,
+   "verse": 29,
+   "section": 16,
+   "clause": "e. g. 'tribus uicibus' (= oftentimes A.V.) Job 33. 29",
+   "quotes": [
+    "tribus uicibus"
+   ],
+   "lead": "Repetition :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 79,
+   "verse": 6,
+   "section": 16,
+   "clause": "the Hebr. is 'two steps (yea) three', and the R.V. 'twice, yea thrice'. In Ps. 80. 5 (79. 6), however, the 'tripliciter' by which Jerome translated יושפר in his Psalt. iuxta Hebr. , was already turned into the vague term 'in mensura' in the Vulg. Psalter and the LXX",
+   "quotes": [
+    "two steps (yea) three",
+    "twice, yea thrice",
+    "tripliciter",
+    "in mensura"
+   ],
+   "lead": "Repetition :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 80,
+   "verse": 17,
+   "section": 16,
+   "clause": "adeps : 'adeps frumenti' (= the finest wheat) Ps. 81 (80). 17, 147. 14.",
+   "quotes": [
+    "adeps frumenti"
+   ],
+   "lead": "adeps :",
    "in": "text"
   },
   {
@@ -5604,9 +5808,34 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 117,
+   "verse": 22,
+   "section": 16,
+   "clause": "angulus : 'anguli populorum' (= the chief men) Jud. 20. 2, cf. I Sam. (I Reg.) 14. 38, and 'in caput anguli' Ps. 118 (117). 22",
+   "quotes": [
+    "anguli populorum",
+    "in caput anguli"
+   ],
+   "lead": "angulus :",
+   "in": "text"
+  },
+  {
    "text": "joshua",
    "chapter": 17,
    "verse": 5,
+   "section": 16,
+   "clause": "so 'funes ceciderunt mihi in praeclaris' Ps. 16 (15). 6, cf. Jos. 17. 5",
+   "quotes": [
+    "funes ceciderunt mihi in praeclaris"
+   ],
+   "lead": "funis and funiculus :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 15,
+   "verse": 6,
    "section": 16,
    "clause": "so 'funes ceciderunt mihi in praeclaris' Ps. 16 (15). 6, cf. Jos. 17. 5",
    "quotes": [
@@ -5623,6 +5852,18 @@
    "clause": "mare : usually = the West (the Mediterranean), cf. 'mare et meridiem possidebit' Dt. 33. 23",
    "quotes": [
     "mare et meridiem possidebit"
+   ],
+   "lead": "mare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 106,
+   "verse": 3,
+   "section": 16,
+   "clause": "but = the South 'ab aquilone et mari' Ps. 107 (106). 3, though some critics doubt the text here.",
+   "quotes": [
+    "ab aquilone et mari"
    ],
    "lead": "mare :",
    "in": "text"
@@ -5674,6 +5915,18 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 94,
+   "verse": 4,
+   "section": 17,
+   "clause": "In the poetical books many abstract nouns are used in the plur. in concrete sense, e. g. altitudines (Ps. 95 (94). 4 'altitudines montium' = the peaks of the mountains), benedictiones, misericordiae, salutes , etc. We cannot say that these are un-Latin, but only that their origin in each particular case is Hebrew.",
+   "quotes": [
+    "altitudines montium"
+   ],
+   "lead": "Hebraisms in number.",
+   "in": "text"
+  },
+  {
    "text": "2-kings",
    "chapter": 16,
    "verse": 7,
@@ -5684,6 +5937,93 @@
     "uir sanguinum"
    ],
    "lead": "But there are other plurals which are not really Latin at all, but are simply literal renderings of the Hebrew, e. g. carnes Lev. 4. II, uir sanguinum II Sam. (II Reg.) 16. 7.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 26,
+   "verse": 4,
+   "section": 18,
+   "clause": "Fem. for neut.: ' unam petii a Domino, hanc requiram' Ps. 27 (26). 4",
+   "quotes": [
+    "unam petii a Domino, hanc requiram"
+   ],
+   "lead": "Hebraisms in gender.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 31,
+   "verse": 6,
+   "section": 18,
+   "clause": "cf. 'pro hac ' Ps. 32 (31). 6, and also Ps. 119 (118). 50, 56",
+   "quotes": [
+    "pro hac"
+   ],
+   "lead": "Hebraisms in gender.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 50,
+   "section": 18,
+   "clause": "cf. 'pro hac ' Ps. 32 (31). 6, and also Ps. 119 (118). 50, 56",
+   "quotes": [
+    "pro hac"
+   ],
+   "lead": "Hebraisms in gender.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 56,
+   "section": 18,
+   "clause": "cf. 'pro hac ' Ps. 32 (31). 6, and also Ps. 119 (118). 50, 56",
+   "quotes": [
+    "pro hac"
+   ],
+   "lead": "Hebraisms in gender.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 10,
+   "verse": 5,
+   "section": 19,
+   "clause": "e. g. for nom. pendens see Apoc. 3. 12 ('Qui uicerit, faciam illum'), 6. 4, 8, but also Mt. 10. 32, and in the Old Test. Ps. 11. 4 (10. 5), 18. 30 (17. 31)",
+   "quotes": [
+    "Qui uicerit, faciam illum"
+   ],
+   "lead": "Hebraisms in case.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 17,
+   "verse": 31,
+   "section": 19,
+   "clause": "e. g. for nom. pendens see Apoc. 3. 12 ('Qui uicerit, faciam illum'), 6. 4, 8, but also Mt. 10. 32, and in the Old Test. Ps. 11. 4 (10. 5), 18. 30 (17. 31)",
+   "quotes": [
+    "Qui uicerit, faciam illum"
+   ],
+   "lead": "Hebraisms in case.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 17,
+   "verse": 1,
+   "section": 19,
+   "clause": "e. g. for nom. pendens see Apoc. 3. 12 ('Qui uicerit, faciam illum'), 6. 4, 8, but also Mt. 10. 32, and in the Old Test. Ps. 11. 4 (10. 5), 18. 30 (17. 31); 1 for apposition Apoc. 2. 13 ('in diebus Antipas, testis meus fidelis'), cf. 7. 4, 5, 8. 9, and possibly II Cor. 13. 3. The Hebrew word for 'saying' is also used loosely, and so in the Vulg. we have 'dicens' treated as it indeclinable",
+   "quotes": [
+    "Qui uicerit, faciam illum",
+    "in diebus Antipas, testis meus fidelis",
+    "saying",
+    "dicens"
+   ],
+   "lead": "Hebraisms in case.",
    "in": "text"
   },
   {
@@ -5759,6 +6099,72 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 44,
+   "verse": 7,
+   "section": 20,
+   "clause": "'sons of disobedience' = disobedient men Eph. 2. 2. This construction is frequent in the Psalms, e. g. 'uirga directionis' = an upright sceptre Ps. 45. 6 (44. 7), cf. Hebr. 1. 8, 'brachium uirtutis' = a mighty arm Ps. 89. 10 (88. II), 'mortuos saeculi' = those who have been long dead Ps. 143. 4 (142. 3)",
+   "quotes": [
+    "sons of disobedience",
+    "uirga directionis",
+    "brachium uirtutis",
+    "mortuos saeculi"
+   ],
+   "lead": "Qualitative Genitive.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 142,
+   "verse": 3,
+   "section": 20,
+   "clause": "'sons of disobedience' = disobedient men Eph. 2. 2. This construction is frequent in the Psalms, e. g. 'uirga directionis' = an upright sceptre Ps. 45. 6 (44. 7), cf. Hebr. 1. 8, 'brachium uirtutis' = a mighty arm Ps. 89. 10 (88. II), 'mortuos saeculi' = those who have been long dead Ps. 143. 4 (142. 3)",
+   "quotes": [
+    "sons of disobedience",
+    "uirga directionis",
+    "brachium uirtutis",
+    "mortuos saeculi"
+   ],
+   "lead": "Qualitative Genitive.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 35,
+   "verse": 7,
+   "section": 20,
+   "clause": "so 'montes Dei' = goodly mountains Ps. 36. 6 (35. 7), cf. 80. 10 (79. 11)",
+   "quotes": [
+    "montes Dei"
+   ],
+   "lead": "Qualitative Genitive.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 79,
+   "verse": 11,
+   "section": 20,
+   "clause": "so 'montes Dei' = goodly mountains Ps. 36. 6 (35. 7), cf. 80. 10 (79. 11)",
+   "quotes": [
+    "montes Dei"
+   ],
+   "lead": "Qualitative Genitive.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 78,
+   "verse": 11,
+   "section": 20,
+   "clause": "'filii mortificatorum' = those that are appointed to death Ps. 79 (78). 11",
+   "quotes": [
+    "filii mortificatorum"
+   ],
+   "lead": "Qualitative Genitive.",
+   "in": "text"
+  },
+  {
    "text": "exodus",
    "chapter": 32,
    "verse": 1,
@@ -5781,6 +6187,48 @@
    ],
    "lead": "",
    "in": "footnote"
+  },
+  {
+   "text": "psalms",
+   "chapter": 13,
+   "verse": 5,
+   "section": 21,
+   "clause": "§ 21. The Hebrew Cognate Accusative is frequently translated by the abl., e. g. 'trepidauerunt timore' (= 'they feared a fear', Hebr.) Ps. 14 (13). 5, 53. 5 (52. 6), 'scrutantes scrutinio' (= a diligent search) Ps. 64. 6 (63. 7).",
+   "quotes": [
+    "trepidauerunt timore",
+    "they feared a fear",
+    "scrutantes scrutinio"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 52,
+   "verse": 6,
+   "section": 21,
+   "clause": "§ 21. The Hebrew Cognate Accusative is frequently translated by the abl., e. g. 'trepidauerunt timore' (= 'they feared a fear', Hebr.) Ps. 14 (13). 5, 53. 5 (52. 6), 'scrutantes scrutinio' (= a diligent search) Ps. 64. 6 (63. 7).",
+   "quotes": [
+    "trepidauerunt timore",
+    "they feared a fear",
+    "scrutantes scrutinio"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 63,
+   "verse": 7,
+   "section": 21,
+   "clause": "§ 21. The Hebrew Cognate Accusative is frequently translated by the abl., e. g. 'trepidauerunt timore' (= 'they feared a fear', Hebr.) Ps. 14 (13). 5, 53. 5 (52. 6), 'scrutantes scrutinio' (= a diligent search) Ps. 64. 6 (63. 7).",
+   "quotes": [
+    "trepidauerunt timore",
+    "they feared a fear",
+    "scrutantes scrutinio"
+   ],
+   "lead": "",
+   "in": "text"
   },
   {
    "text": "genesis",
@@ -5831,6 +6279,42 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 2,
+   "verse": 11,
+   "section": 22,
+   "clause": "'seruite Domino in timore' Ps. 2. 11.",
+   "quotes": [
+    "seruite Domino in timore"
+   ],
+   "lead": "through the Greek, 'in gladio' Lk. 22. 49; 'seruite Domino in timore' Ps. 2. 11.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 8,
+   "verse": 7,
+   "section": 22,
+   "clause": "(3) a with abl. , in comparison: 'minuisti eum paulo minus ab angelis' (= a little lower than) Ps. 8. 5 (7), Hebr. 2. 7",
+   "quotes": [
+    "minuisti eum paulo minus ab angelis"
+   ],
+   "lead": "(3) a with abl. , in comparison:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 72,
+   "verse": 25,
+   "section": 22,
+   "clause": "'a te quid uolui' Ps. 73 (72). 25",
+   "quotes": [
+    "a te quid uolui"
+   ],
+   "lead": "(3) a with abl. , in comparison:",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 1,
    "verse": 5,
@@ -5855,6 +6339,45 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 18,
+   "verse": 4,
+   "section": 24,
+   "clause": "and this is reproduced in the Vulgate: e. g. 'sermones quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4), cf. 33 (32). 12, 'ciuitas cuius participatio eius in id ipsum' Ps. 122 (121). 3",
+   "quotes": [
+    "sermones quorum non audiantur uoces eorum",
+    "ciuitas cuius participatio eius in id ipsum"
+   ],
+   "lead": "Redundant Demonstrative.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 32,
+   "verse": 12,
+   "section": 24,
+   "clause": "and this is reproduced in the Vulgate: e. g. 'sermones quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4), cf. 33 (32). 12, 'ciuitas cuius participatio eius in id ipsum' Ps. 122 (121). 3",
+   "quotes": [
+    "sermones quorum non audiantur uoces eorum",
+    "ciuitas cuius participatio eius in id ipsum"
+   ],
+   "lead": "Redundant Demonstrative.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 121,
+   "verse": 3,
+   "section": 24,
+   "clause": "and this is reproduced in the Vulgate: e. g. 'sermones quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4), cf. 33 (32). 12, 'ciuitas cuius participatio eius in id ipsum' Ps. 122 (121). 3",
+   "quotes": [
+    "sermones quorum non audiantur uoces eorum",
+    "ciuitas cuius participatio eius in id ipsum"
+   ],
+   "lead": "Redundant Demonstrative.",
+   "in": "text"
+  },
+  {
    "text": "deuteronomy",
    "chapter": 5,
    "verse": 29,
@@ -5867,6 +6390,72 @@
     "quis dabit"
    ],
    "lead": "The interrogative is sometimes equivalent to a wish; 'who will give?' = 'Oh, that some one would give!' So 'quis det talem eos habere mentem' Dt. 5. 29, 'quis dabit' Ps. 14 (13). 7, 53. 8 (52. 7).",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 13,
+   "verse": 7,
+   "section": 24,
+   "clause": "'who will give?' = 'Oh, that some one would give!' So 'quis det talem eos habere mentem' Dt. 5. 29, 'quis dabit' Ps. 14 (13). 7, 53. 8 (52. 7).",
+   "quotes": [
+    "who will give?",
+    "Oh, that some one would give!",
+    "quis det talem eos habere mentem",
+    "quis dabit"
+   ],
+   "lead": "The interrogative is sometimes equivalent to a wish; 'who will give?' = 'Oh, that some one would give!' So 'quis det talem eos habere mentem' Dt. 5. 29, 'quis dabit' Ps. 14 (13). 7, 53. 8 (52. 7).",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 52,
+   "verse": 7,
+   "section": 24,
+   "clause": "'who will give?' = 'Oh, that some one would give!' So 'quis det talem eos habere mentem' Dt. 5. 29, 'quis dabit' Ps. 14 (13). 7, 53. 8 (52. 7).",
+   "quotes": [
+    "who will give?",
+    "Oh, that some one would give!",
+    "quis det talem eos habere mentem",
+    "quis dabit"
+   ],
+   "lead": "The interrogative is sometimes equivalent to a wish; 'who will give?' = 'Oh, that some one would give!' So 'quis det talem eos habere mentem' Dt. 5. 29, 'quis dabit' Ps. 14 (13). 7, 53. 8 (52. 7).",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 143,
+   "verse": 13,
+   "section": 24,
+   "clause": "ex hoc in illud (Hebr. from kind to kind) = all kinds of: so 'promptuaria . . . eructantia ex hoc in illud' (= affording all manner of store) Ps. 144 (143). 13.",
+   "quotes": [
+    "promptuaria . . . eructantia ex hoc in illud"
+   ],
+   "lead": "ex hoc in illud (Hebr. from kind to kind) = all kinds of:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 2,
+   "verse": 9,
+   "section": 25,
+   "clause": "and so finally to curse! so 'benedic Deo et morere' Job 2. 9, cf. 1. 5, and I Kgs. (III Reg.) 21. 10, 13.",
+   "quotes": [
+    "benedic Deo et morere"
+   ],
+   "lead": "benedicere , to bless, then to say farewell to, then to have nothing to do with, to renounce; and so finally to curse! so 'benedic Deo et morere' Job 2. 9, cf. 1. 5, and I Kgs. (III Reg.) 21. 10, 13.",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 1,
+   "verse": 5,
+   "section": 25,
+   "clause": "and so finally to curse! so 'benedic Deo et morere' Job 2. 9, cf. 1. 5, and I Kgs. (III Reg.) 21. 10, 13.",
+   "quotes": [
+    "benedic Deo et morere"
+   ],
+   "lead": "benedicere , to bless, then to say farewell to, then to have nothing to do with, to renounce; and so finally to curse! so 'benedic Deo et morere' Job 2. 9, cf. 1. 5, and I Kgs. (III Reg.) 21. 10, 13.",
    "in": "text"
   },
   {
@@ -5922,6 +6511,54 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 105,
+   "verse": 13,
+   "section": 25,
+   "clause": "facere : 'cito fecerunt, obliti sunt' (= they soon forgot) Ps. 106 (105). 13",
+   "quotes": [
+    "cito fecerunt, obliti sunt"
+   ],
+   "lead": "facere :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 17,
+   "verse": 46,
+   "section": 25,
+   "clause": "mentiri : lie, then offer feigned, because forced, submission, and so to submit: Ps. 18. 44 (17. 46), 66. 2 (65. 3), 81 (80). 16.",
+   "quotes": [
+    "mentiri"
+   ],
+   "lead": "mentiri :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 65,
+   "verse": 3,
+   "section": 25,
+   "clause": "mentiri : lie, then offer feigned, because forced, submission, and so to submit: Ps. 18. 44 (17. 46), 66. 2 (65. 3), 81 (80). 16.",
+   "quotes": [
+    "mentiri"
+   ],
+   "lead": "mentiri :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 80,
+   "verse": 16,
+   "section": 25,
+   "clause": "mentiri : lie, then offer feigned, because forced, submission, and so to submit: Ps. 18. 44 (17. 46), 66. 2 (65. 3), 81 (80). 16.",
+   "quotes": [
+    "mentiri"
+   ],
+   "lead": "mentiri :",
+   "in": "text"
+  },
+  {
    "text": "1-kings",
    "chapter": 17,
    "verse": 55,
@@ -5969,6 +6606,19 @@
    "in": "text"
   },
   {
+   "text": "esther",
+   "chapter": 2,
+   "verse": 17,
+   "section": 27,
+   "clause": "The Hebrew hiphil (active), and hophal (passive)—the causative voice—is expressed in Latin by facere or dare : e.g. 'fecitque eam regnare' Esth. 2. 17, cf. Mt. 21. 7, Apoc. 3. 9, 'nec dabis sancturn tuum uidere corruptionem' Ps. 16 (15). 10, cf. Act. 2. 27, 13. 35",
+   "quotes": [
+    "fecitque eam regnare",
+    "nec dabis sancturn tuum uidere corruptionem"
+   ],
+   "lead": "(b) Causative.",
+   "in": "text"
+  },
+  {
    "text": "3-kings",
    "chapter": 2,
    "verse": 24,
@@ -5976,6 +6626,31 @@
    "clause": "also by conlocare (= set, causative of sit) I Kgs. (III Reg.) 2. 24.",
    "quotes": [
     "conlocare"
+   ],
+   "lead": "(b) Causative.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 15,
+   "verse": 10,
+   "section": 27,
+   "clause": "The Hebrew hiphil (active), and hophal (passive)—the causative voice—is expressed in Latin by facere or dare : e.g. 'fecitque eam regnare' Esth. 2. 17, cf. Mt. 21. 7, Apoc. 3. 9, 'nec dabis sancturn tuum uidere corruptionem' Ps. 16 (15). 10, cf. Act. 2. 27, 13. 35",
+   "quotes": [
+    "fecitque eam regnare",
+    "nec dabis sancturn tuum uidere corruptionem"
+   ],
+   "lead": "(b) Causative.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 66,
+   "verse": 2,
+   "section": 27,
+   "clause": "and by an unusual construction 'inluminet uultum suum super nos' Ps. 67 1 (66. 2)",
+   "quotes": [
+    "inluminet uultum suum super nos"
    ],
    "lead": "(b) Causative.",
    "in": "text"
@@ -6007,6 +6682,18 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 17,
+   "section": 28,
+   "clause": "adposuerunt adhuc peccare' (= sinned yet more) Ps. 78. 18 (77. 17), cf. Act. 12. 3. We similarly say in English, 'He added sin to sin'.",
+   "quotes": [
+    "(= sinned yet more) Ps. 78. 18 (77. 17), cf. Act. 12. 3. We similarly say in English,"
+   ],
+   "lead": "(c) Repeated action :",
+   "in": "text"
+  },
+  {
    "text": "ruth",
    "chapter": 1,
    "verse": 17,
@@ -6030,6 +6717,179 @@
     "haec mihi faciat Dominus et haec addat"
    ],
    "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 11,
+   "verse": 5,
+   "section": 28,
+   "clause": "magnificare : 'linguam nostram magnificabimus' (= with our tongue will we prevail) Ps. 12. 4 (11. 5), cf. Obad. (Abd.) 12",
+   "quotes": [
+    "linguam nostram magnificabimus"
+   ],
+   "lead": "magnificare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 17,
+   "verse": 51,
+   "section": 28,
+   "clause": "'magnificans salutes' (= giving great salvation to) Ps. 18 (17). 51",
+   "quotes": [
+    "magnificans salutes"
+   ],
+   "lead": "magnificare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 40,
+   "verse": 10,
+   "section": 28,
+   "clause": "'magnificauit super me supplantationem' LXX ἐμεγάλυνεν ἐπ' ἐμὲ πτερνισμόν , Hebr. 'has made great against me (his) heel', P.B. 'laid great wait', Ps. 41. 9 (40. 10)",
+   "quotes": [
+    "magnificauit super me supplantationem",
+    "ἐμὲ πτερνισμόν , Hebr."
+   ],
+   "lead": "magnificare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 35,
+   "verse": 8,
+   "section": 28,
+   "clause": "multiplicare : 'multiplicasti misericordiam' Ps. 36. 7 (35. 8), 1 'm. magnificentiam' Ps. 71. 19 (70. 21)",
+   "quotes": [
+    "multiplicasti misericordiam",
+    "m. magnificentiam"
+   ],
+   "lead": "multiplicare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 35,
+   "verse": 1,
+   "section": 28,
+   "clause": "multiplicare : 'multiplicasti misericordiam' Ps. 36. 7 (35. 8), 1 'm. magnificentiam' Ps. 71. 19 (70. 21)",
+   "quotes": [
+    "multiplicasti misericordiam",
+    "m. magnificentiam"
+   ],
+   "lead": "multiplicare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 70,
+   "verse": 21,
+   "section": 28,
+   "clause": "multiplicare : 'multiplicasti misericordiam' Ps. 36. 7 (35. 8), 1 'm. magnificentiam' Ps. 71. 19 (70. 21)",
+   "quotes": [
+    "multiplicasti misericordiam",
+    "m. magnificentiam"
+   ],
+   "lead": "multiplicare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 64,
+   "verse": 10,
+   "section": 28,
+   "clause": "'m. locupletare (terram)' Ps. 65. 9 (64. 10)",
+   "quotes": [
+    "m. locupletare (terram)"
+   ],
+   "lead": "multiplicare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 105,
+   "verse": 29,
+   "section": 28,
+   "clause": "in pass. 'multiplicata est in eis ruina' Ps. 106 (105). 29.",
+   "quotes": [
+    "multiplicata est in eis ruina"
+   ],
+   "lead": "multiplicare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 62,
+   "verse": 9,
+   "section": 29,
+   "clause": "adhaerere post : 'adhaesit anima mea post te' Ps. 63 (62). 9. admirari super : 'admirabatur super doctrina' Mk. 11. 18, cf. Mt. 7. 28, Ezek. 26. 16.",
+   "quotes": [
+    "adhaesit anima mea post te",
+    "admirabatur super doctrina"
+   ],
+   "lead": "adhaerere post :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 43,
+   "verse": 22,
+   "section": 29,
+   "clause": "aestimare : 'aestimati sumus sicut oues occisionis' Ps. 44 (43). 22.",
+   "quotes": [
+    "aestimati sumus sicut oues occisionis"
+   ],
+   "lead": "aestimare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 132,
+   "section": 29,
+   "clause": "aspicere in : 'aspice in me' Ps. 119 (118). 132.",
+   "quotes": [
+    "aspice in me"
+   ],
+   "lead": "aspicere in :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 81,
+   "section": 29,
+   "clause": "'defecit in salutare tuum anima mea' Ps. 119 (118). 81, cf. 82, 123.",
+   "quotes": [
+    "defecit in salutare tuum anima mea"
+   ],
+   "lead": "deficere in :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 82,
+   "section": 29,
+   "clause": "'defecit in salutare tuum anima mea' Ps. 119 (118). 81, cf. 82, 123.",
+   "quotes": [
+    "defecit in salutare tuum anima mea"
+   ],
+   "lead": "deficere in :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 123,
+   "section": 29,
+   "clause": "'defecit in salutare tuum anima mea' Ps. 119 (118). 81, cf. 82, 123.",
+   "quotes": [
+    "defecit in salutare tuum anima mea"
+   ],
+   "lead": "deficere in :",
    "in": "text"
   },
   {
@@ -6085,6 +6945,45 @@
    "in": "text"
   },
   {
+   "text": "nehemiah",
+   "chapter": 4,
+   "verse": 14,
+   "section": 29,
+   "clause": "cf. Joh. 10. 13, 12. 6 (through the Greek). respicere ad : 'respexit Dominus ad Abel' Gen. 4. 4. timere a : 'timere a facie' Neh. (II Esdr.) 4. 14",
+   "quotes": [
+    "respexit Dominus ad Abel",
+    "timere a facie"
+   ],
+   "lead": "pauere a :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 120,
+   "section": 29,
+   "clause": "'a iudiciis . . . timui' Ps. 119 (118). 120. uelle in : 'in mandatis eius uolet nimis' (= greatly delight in) Ps. 112 (111). 1.",
+   "quotes": [
+    "a iudiciis . . . timui",
+    "in mandatis eius uolet nimis"
+   ],
+   "lead": "pauere a :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 111,
+   "verse": 1,
+   "section": 29,
+   "clause": "'a iudiciis . . . timui' Ps. 119 (118). 120. uelle in : 'in mandatis eius uolet nimis' (= greatly delight in) Ps. 112 (111). 1.",
+   "quotes": [
+    "a iudiciis . . . timui",
+    "in mandatis eius uolet nimis"
+   ],
+   "lead": "pauere a :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 16,
    "verse": 14,
@@ -6093,6 +6992,18 @@
    "quotes": [
     "propterea appellauit puteum illum",
     "Gen. 16. 14,"
+   ],
+   "lead": "Indefinite subject.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 86,
+   "verse": 5,
+   "section": 30,
+   "clause": "so 'ad Sion dicetur' Psalt. iuxta Hebr. ) Ps. 87 (86). 5",
+   "quotes": [
+    "ad Sion dicetur"
    ],
    "lead": "Indefinite subject.",
    "in": "text"
@@ -6109,6 +7020,45 @@
     "paulatim atque per partes"
    ],
    "lead": "Emphasis is produced by repetition :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 67,
+   "verse": 13,
+   "section": 31,
+   "clause": "cf. also Ezek. 46. 14, 15, Ps. 68. 12 (67. 13) where the 'dilecti dilecti' translates the LXX τοῦ ἀγαπητοῦ τοῦ ἀγαπητοῦ rather than the Hebr., which means 'they flee, they flee' (i. e. they flee apace). On the other hand Dt. 7. 22 ַּיְהִר ַּיְהִר (little by little) is paraphrased, not translated, by the Vulg. 'paulatim atque per partes'",
+   "quotes": [
+    "dilecti dilecti",
+    "they flee, they flee",
+    "paulatim atque per partes"
+   ],
+   "lead": "Emphasis is produced by repetition :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 11,
+   "verse": 3,
+   "section": 31,
+   "clause": "Repetition with et : 'pondus et pondus, mensura et men sura' (= a double weight . . . measure) Prov. 20. 10, 'in corde et corde' (= with a double heart) Ps. 12. 2 (11. 3)",
+   "quotes": [
+    "pondus et pondus, mensura et men sura",
+    "in corde et corde"
+   ],
+   "lead": "Repetition with et :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 144,
+   "verse": 4,
+   "section": 31,
+   "clause": "'generatio et generatio laudabit opera tua' (= one generation shall praise thy works unto another) Ps. 145 (144). 4",
+   "quotes": [
+    "generatio et generatio laudabit opera tua"
+   ],
+   "lead": "Repetition with et :",
    "in": "text"
   },
   {
@@ -6136,6 +7086,18 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 134,
+   "verse": 8,
+   "section": 32,
+   "clause": "thus 'ab homine usque ad animantia' Gen. 6. 7, cf. Ps. 135 (134). 8",
+   "quotes": [
+    "ab homine usque ad animantia"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "4-kings",
    "chapter": 9,
    "verse": 26,
@@ -6146,6 +7108,93 @@
     "nisi domus multae desertae fuerint"
    ],
    "lead": "si. In emphatic speech, especially in adjurations, si = a negative, si . . . non or nisi = an affirmative:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 88,
+   "verse": 36,
+   "section": 32,
+   "clause": "si. In emphatic speech, especially in adjurations, si = a negative, si . . . non or nisi = an affirmative: thus 'semel iuraui in sancto meo, si Dauid mentiar' (= I will not lie unto David) Ps. 89. 34 (88. 36), 'si introibunt in requiem meam' (= they shall not enter into my rest) Ps. 95 (94). 11, cf. Hebr. 4. 3",
+   "quotes": [
+    "semel iuraui in sancto meo, si Dauid mentiar",
+    "si introibunt in requiem meam"
+   ],
+   "lead": "si. In emphatic speech, especially in adjurations, si = a negative, si . . . non or nisi = an affirmative:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 94,
+   "verse": 11,
+   "section": 32,
+   "clause": "si. In emphatic speech, especially in adjurations, si = a negative, si . . . non or nisi = an affirmative: thus 'semel iuraui in sancto meo, si Dauid mentiar' (= I will not lie unto David) Ps. 89. 34 (88. 36), 'si introibunt in requiem meam' (= they shall not enter into my rest) Ps. 95 (94). 11, cf. Hebr. 4. 3",
+   "quotes": [
+    "semel iuraui in sancto meo, si Dauid mentiar",
+    "si introibunt in requiem meam"
+   ],
+   "lead": "si. In emphatic speech, especially in adjurations, si = a negative, si . . . non or nisi = an affirmative:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 131,
+   "verse": 3,
+   "section": 32,
+   "clause": "see also Ps. 132 (131). 3, 4, Mk. 8. 12. On the other hand 'si non . . . reddam tibi' (= I will surely require thee) II Kgs. (IV Reg.) 9. 26, 'nisi domus multae desertae fuerint' (= of a truth many houses shall be deserted) Isa. 5. 9, cf. Jer. 49. 20. This si is not really a negative.",
+   "quotes": [
+    "si non . . . reddam tibi",
+    "nisi domus multae desertae fuerint"
+   ],
+   "lead": "si. In emphatic speech, especially in adjurations, si = a negative, si . . . non or nisi = an affirmative:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 131,
+   "verse": 4,
+   "section": 32,
+   "clause": "see also Ps. 132 (131). 3, 4, Mk. 8. 12. On the other hand 'si non . . . reddam tibi' (= I will surely require thee) II Kgs. (IV Reg.) 9. 26, 'nisi domus multae desertae fuerint' (= of a truth many houses shall be deserted) Isa. 5. 9, cf. Jer. 49. 20. This si is not really a negative.",
+   "quotes": [
+    "si non . . . reddam tibi",
+    "nisi domus multae desertae fuerint"
+   ],
+   "lead": "si. In emphatic speech, especially in adjurations, si = a negative, si . . . non or nisi = an affirmative:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 125,
+   "verse": 1,
+   "section": 34,
+   "clause": "καί ἡ γλῶσσα ἡμῶν ἀγαλλιάσεως et lingua nostra exsultatione (Ps. 126 [125]. 1, 2).",
+   "quotes": [],
+   "lead": "καί ἡ γλῶσσα ἡμῶν ἀγαλλιάσεως et lingua nostra exsultatione (Ps. 126 [125]. 1, 2).",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 125,
+   "verse": 2,
+   "section": 34,
+   "clause": "καί ἡ γλῶσσα ἡμῶν ἀγαλλιάσεως et lingua nostra exsultatione (Ps. 126 [125]. 1, 2).",
+   "quotes": [],
+   "lead": "καί ἡ γλῶσσα ἡμῶν ἀγαλλιάσεως et lingua nostra exsultatione (Ps. 126 [125]. 1, 2).",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 1,
+   "verse": 1,
+   "section": 35,
+   "clause": "so ‘principium sapientiae timor Domini’ Prov. 9. 10, ‘beatus uir qui’ Ps. 1. 1, ‘beati mundo corde’ Mt. 5. 6, ‘ecce filius tuus’ Joh. 19. 26, cf. 27",
+   "quotes": [
+    "principium sapientiae timor Domini",
+    "beatus uir qui",
+    "beati mundo corde",
+    "ecce filius tuus"
+   ],
+   "lead": "",
    "in": "text"
   },
   {
@@ -6165,6 +7214,18 @@
    "section": 38,
    "clause": "abyssus, agon, arrhabo (Gen. 38. 17, 18",
    "quotes": [],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 30,
+   "verse": 30,
+   "section": 38,
+   "clause": "but in N.T. pignus is employed), botrus, cataclysmus, cataractae, cathedra, cauma (Job 30. 30) cidaris (= κίδαρις , a mitre), colaphus, cophinus, crater, crypta (Jer. 43. 9), exedra (= a hall with seats",
+   "quotes": [
+    "pignus"
+   ],
    "lead": "",
    "in": "text"
   },
@@ -6209,6 +7270,39 @@
    "in": "text"
   },
   {
+   "text": "judith",
+   "chapter": 13,
+   "verse": 12,
+   "section": 41,
+   "clause": "see Gen. 30. 32, II Sam. (II Reg.) 5. 23, Judith 13. 12, I Macc. 13. 20, Ecclus. 29. 25, 43. 13",
+   "quotes": [],
+   "lead": "More frequent than adjectives:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 73,
+   "verse": 17,
+   "section": 41,
+   "clause": "§ 41. More frequent than adjectives: e.g. apostatare (Ecclus. 10. 14, 19. 2, the Gk. is ἀφισταμένου and ἀποστήσουσιν ), cataplasmare (Isa. 38. 21), also plasmare (Ps. 74 [73]. 17: but Gk. ἐποίησας ), gyrare (intrans. and trans.",
+   "quotes": [],
+   "lead": "More frequent than adjectives:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 72,
+   "verse": 3,
+   "section": 41,
+   "clause": "but also with prep. ' zelaui super iniquos' = ' I was envious at the wicked' Ps. 73 [72]. 3",
+   "quotes": [
+    "zelaui super iniquos",
+    "I was envious at the wicked"
+   ],
+   "lead": "More frequent than adjectives:",
+   "in": "text"
+  },
+  {
    "text": "leviticus",
    "chapter": 11,
    "verse": 19,
@@ -6239,6 +7333,36 @@
    "in": "text"
   },
   {
+   "text": "esther",
+   "chapter": 16,
+   "verse": 14,
+   "section": 43,
+   "clause": "Acc. plur. periscelidas Isa. 3. 20 (but -des Num. 31. 50), Macedonas Esth. 16. 14 (but -nes II Cor. 9. 2).",
+   "quotes": [],
+   "lead": "Acc. plur.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 12,
+   "section": 43,
+   "clause": "Genitive: Taneos Ps. 78 (77.) 12, 43, Isa. 19. II, 13.",
+   "quotes": [],
+   "lead": "Genitive:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 43,
+   "section": 43,
+   "clause": "Genitive: Taneos Ps. 78 (77.) 12, 43, Isa. 19. II, 13.",
+   "quotes": [],
+   "lead": "Genitive:",
+   "in": "text"
+  },
+  {
    "text": "3-kings",
    "chapter": 15,
    "verse": 23,
@@ -6252,6 +7376,30 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 117,
+   "verse": 8,
+   "section": 46,
+   "clause": "§ 46. Positive for Comparative , with quam = ħ : ‘bonum tibi est . . . quam’ Mt. 18. 9 (= it is better . . . than), cf. Ps. 118 (117). 8, 9, Ecclus. 16. 4, 20. 1",
+   "quotes": [
+    "bonum tibi est . . . quam"
+   ],
+   "lead": "Positive for Comparative , with quam = ħ :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 117,
+   "verse": 9,
+   "section": 46,
+   "clause": "§ 46. Positive for Comparative , with quam = ħ : ‘bonum tibi est . . . quam’ Mt. 18. 9 (= it is better . . . than), cf. Ps. 118 (117). 8, 9, Ecclus. 16. 4, 20. 1",
+   "quotes": [
+    "bonum tibi est . . . quam"
+   ],
+   "lead": "Positive for Comparative , with quam = ħ :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 1,
    "verse": 15,
@@ -6261,6 +7409,43 @@
     "inluminare"
    ],
    "lead": "inluminare :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 12,
+   "verse": 10,
+   "section": 47,
+   "clause": "suadere : 'suade Hebracam illam' Judith 12. 10, 'in conspectu eius suadebimus corda nostra' I Joh. 3. 19 (= πείσομεν τὴν καρδίαν ήμων ).",
+   "quotes": [
+    "suade Hebracam illam",
+    "in conspectu eius suadebimus corda nostra"
+   ],
+   "lead": "suadere :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 9,
+   "verse": 3,
+   "section": 47,
+   "clause": "with cognate acc., as Hebr., 'zelando zelum Dei' I Macc. 2. 54, cf. Judith 9. 3.",
+   "quotes": [
+    "zelando zelum Dei"
+   ],
+   "lead": "zelare :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 36,
+   "verse": 1,
+   "section": 47,
+   "clause": "zelare : 'zelaueris facientes iniquitatem' Ps. 37 (36.) 1, cf. Joel 2. 18, Zach. 1. 14, 8. 2, Ecclus. 9. 16",
+   "quotes": [
+    "zelaueris facientes iniquitatem"
+   ],
+   "lead": "zelare :",
    "in": "text"
   },
   {
@@ -6334,6 +7519,40 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 44,
+   "verse": 2,
+   "section": 47,
+   "clause": "similarly dicere with dat. Ps. 45 1 (44. 2), 110 (109). 1, Mt. 5. 22, etc.",
+   "quotes": [
+    "dicere"
+   ],
+   "lead": "loqui :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 109,
+   "verse": 1,
+   "section": 47,
+   "clause": "similarly dicere with dat. Ps. 45 1 (44. 2), 110 (109). 1, Mt. 5. 22, etc.",
+   "quotes": [
+    "dicere"
+   ],
+   "lead": "loqui :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 50,
+   "verse": 6,
+   "section": 49,
+   "clause": "§ 49. It is sometimes hard to tell whether a Greek verb is Middle or Passive: e. g. έν τῶ κρίνεσθαί σε Ps. 51. 4 (50. 6) the verb is most probably middle (= when thou comest into judgement",
+   "quotes": [],
+   "lead": "It is sometimes hard to tell whether a Greek verb is Middle or Passive:",
+   "in": "text"
+  },
+  {
    "text": "4-kings",
    "chapter": 12,
    "verse": 8,
@@ -6358,8 +7577,83 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 18,
+   "verse": 4,
+   "section": 54,
+   "clause": "§ 54. The Relative is frequently followed by a redundant Demonstrative : 'cuius non sum dignus... soluere corrigiam calciamentorum eius' Mk. 1. 7, 'quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4)",
+   "quotes": [
+    "cuius non sum dignus... soluere corrigiam calciamentorum eius",
+    "quorum non audiantur uoces eorum"
+   ],
+   "lead": "The Relative is frequently followed by a redundant Demonstrative :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 32,
+   "verse": 12,
+   "section": 54,
+   "clause": "§ 54. The Relative is frequently followed by a redundant Demonstrative : 'cuius non sum dignus... soluere corrigiam calciamentorum eius' Mk. 1. 7, 'quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4); so 33 (32). 12, 40 (39). 5, 144 (143). 15, 146. 4 (145. 5)",
+   "quotes": [
+    "cuius non sum dignus... soluere corrigiam calciamentorum eius",
+    "quorum non audiantur uoces eorum"
+   ],
+   "lead": "The Relative is frequently followed by a redundant Demonstrative :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 39,
+   "verse": 5,
+   "section": 54,
+   "clause": "§ 54. The Relative is frequently followed by a redundant Demonstrative : 'cuius non sum dignus... soluere corrigiam calciamentorum eius' Mk. 1. 7, 'quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4); so 33 (32). 12, 40 (39). 5, 144 (143). 15, 146. 4 (145. 5)",
+   "quotes": [
+    "cuius non sum dignus... soluere corrigiam calciamentorum eius",
+    "quorum non audiantur uoces eorum"
+   ],
+   "lead": "The Relative is frequently followed by a redundant Demonstrative :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 143,
+   "verse": 15,
+   "section": 54,
+   "clause": "§ 54. The Relative is frequently followed by a redundant Demonstrative : 'cuius non sum dignus... soluere corrigiam calciamentorum eius' Mk. 1. 7, 'quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4); so 33 (32). 12, 40 (39). 5, 144 (143). 15, 146. 4 (145. 5)",
+   "quotes": [
+    "cuius non sum dignus... soluere corrigiam calciamentorum eius",
+    "quorum non audiantur uoces eorum"
+   ],
+   "lead": "The Relative is frequently followed by a redundant Demonstrative :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 145,
+   "verse": 5,
+   "section": 54,
+   "clause": "§ 54. The Relative is frequently followed by a redundant Demonstrative : 'cuius non sum dignus... soluere corrigiam calciamentorum eius' Mk. 1. 7, 'quorum non audiantur uoces eorum' Ps. 19. 3 (18. 4); so 33 (32). 12, 40 (39). 5, 144 (143). 15, 146. 4 (145. 5)",
+   "quotes": [
+    "cuius non sum dignus... soluere corrigiam calciamentorum eius",
+    "quorum non audiantur uoces eorum"
+   ],
+   "lead": "The Relative is frequently followed by a redundant Demonstrative :",
+   "in": "text"
+  },
+  {
    "text": "2-kings",
    "chapter": 22,
+   "verse": 3,
+   "section": 62,
+   "clause": "§ 62. Masculine: (a) Agents in -sor , -tor , thus (of God) circumspector Ecclus. 7. 12, conspector 36. 19, eleuator II Sam. (II Reg.) 22. 3, operator Job 36. 3, Prov. 22. 2, proeliator Isa. 42. 13, redditor Ecclus. 5. 4, susceptor Ps. 3. 4 etc. Also, of men, ascensor Ex. 15. 1 etc. (= rider",
+   "quotes": [],
+   "lead": "Masculine:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 36,
    "verse": 3,
    "section": 62,
    "clause": "§ 62. Masculine: (a) Agents in -sor , -tor , thus (of God) circumspector Ecclus. 7. 12, conspector 36. 19, eleuator II Sam. (II Reg.) 22. 3, operator Job 36. 3, Prov. 22. 2, proeliator Isa. 42. 13, redditor Ecclus. 5. 4, susceptor Ps. 3. 4 etc. Also, of men, ascensor Ex. 15. 1 etc. (= rider",
@@ -6378,9 +7672,33 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 28,
+   "verse": 8,
+   "section": 62,
+   "clause": "Classical term would be eques , which also occurs frequently in the Vulgate), belligerator I Macc. 15. 13, 16. 4, institor Job 28. 8 etc., malleator Gen. 4. 22, Job 41. 15, pollinctor Ezek. 39. 15, prospector Ecclus. 3. 34, 11. 32, repromissor Ecclus. 29. 21, 22, separator Zach. 9. 6 (= a stranger), somniator Gen. 37. 19 etc., subsannator Ecclus. 33. 6, susurrator Ecclus. 5. 17.",
+   "quotes": [
+    "eques"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 4,
    "verse": 22,
+   "section": 62,
+   "clause": "Classical term would be eques , which also occurs frequently in the Vulgate), belligerator I Macc. 15. 13, 16. 4, institor Job 28. 8 etc., malleator Gen. 4. 22, Job 41. 15, pollinctor Ezek. 39. 15, prospector Ecclus. 3. 34, 11. 32, repromissor Ecclus. 29. 21, 22, separator Zach. 9. 6 (= a stranger), somniator Gen. 37. 19 etc., subsannator Ecclus. 33. 6, susurrator Ecclus. 5. 17.",
+   "quotes": [
+    "eques"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 41,
+   "verse": 15,
    "section": 62,
    "clause": "Classical term would be eques , which also occurs frequently in the Vulgate), belligerator I Macc. 15. 13, 16. 4, institor Job 28. 8 etc., malleator Gen. 4. 22, Job 41. 15, pollinctor Ezek. 39. 15, prospector Ecclus. 3. 34, 11. 32, repromissor Ecclus. 29. 21, 22, separator Zach. 9. 6 (= a stranger), somniator Gen. 37. 19 etc., subsannator Ecclus. 33. 6, susurrator Ecclus. 5. 17.",
    "quotes": [
@@ -6432,6 +7750,26 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 119,
+   "verse": 5,
+   "section": 62,
+   "clause": "also O.T.), incolatus Ps. 120. 4 (119. 5), mancipatus, nuptus, obductus, ornatus, etc.",
+   "quotes": [],
+   "lead": "(c) Abstracts of 4th Declension in -us :",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 17,
+   "verse": 15,
+   "section": 63,
+   "clause": "(d) adbreuiatio, absconsio, contritio Isa. 59. 7, Rom. 3. 16 (= destruction), conculcatio, conflatio Jer. 51. 17 (= a molten image), custoditio, defunctio, deminoratio Ecclus. 22. 3 (= disgrace), demoratio, desponsatio, dormitatio, euasio, exauditio, inconsummatio Wisd. (Sap.) 3. 16 (= incompleteness), increpatio, inspiratio, iussio, messio, praestolatio Job 17. 15 (= expectation).",
+   "quotes": [],
+   "lead": "(d) adbreuiatio, absconsio, contritio Isa. 59. 7, Rom. 3. 16 (= destruction), conculcatio, conflatio Jer. 51. 17 (= a molten image), custoditio, defunctio, deminoratio Ecclus.",
+   "in": "text"
+  },
+  {
    "text": "3-kings",
    "chapter": 7,
    "verse": 26,
@@ -6439,6 +7777,26 @@
    "clause": "( f ) Abstracts in -do and -go : disertitudo Isa. 33. 19, grossitudo I Kgs. (III Reg.) 7. 26, Jer. 52. 21, inquietudo Judith 14. 9, nigredo Nah. 2. 10, pigredo Prov. 19. 15, pinguedo, putredo, salsugo.",
    "quotes": [],
    "lead": "( f ) Abstracts in -do and -go :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 14,
+   "verse": 9,
+   "section": 63,
+   "clause": "( f ) Abstracts in -do and -go : disertitudo Isa. 33. 19, grossitudo I Kgs. (III Reg.) 7. 26, Jer. 52. 21, inquietudo Judith 14. 9, nigredo Nah. 2. 10, pigredo Prov. 19. 15, pinguedo, putredo, salsugo.",
+   "quotes": [],
+   "lead": "( f ) Abstracts in -do and -go :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 15,
+   "verse": 10,
+   "section": 63,
+   "clause": "( g ) Abstracts in -antia and -entia : concupiscentia, extollentia Ecclus. 23. 5, 26. 12, fraudulentia, honorificentia Judith 15. 10, inoboedientia, sufferentia, sufficientia, sustinentia.",
+   "quotes": [],
+   "lead": "( g ) Abstracts in -antia and -entia :",
    "in": "text"
   },
   {
@@ -6462,9 +7820,59 @@
    "in": "text"
   },
   {
+   "text": "2-chronicles",
+   "chapter": 5,
+   "verse": 5,
+   "section": 63,
+   "clause": "alligatura, assatura II Sam. (II Reg.) 6. 19, capillatura I Pet. 3. 3, combustura Lev. 13. 28, creatura, delatura, fixura Joh. 20. 25, laesura (= hurtfulness), ligatura, paratura II Chron. 5. 5, percussura, pressura, rasura.",
+   "quotes": [],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 9,
+   "verse": 5,
+   "section": 64,
+   "clause": "adiuramentum Tob. 9. 5, adsumentum, deliramentum, exsecramentum Ecclus. 15. 13, figmentum, indumentum, inquinamentum, odoramentum, operimentum, spiramentum Job 26. 4, tutamentum.",
+   "quotes": [],
+   "lead": "adiuramentum Tob. 9. 5, adsumentum, deliramentum, exsecramentum Ecclus.",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 26,
+   "verse": 4,
+   "section": 64,
+   "clause": "adiuramentum Tob. 9. 5, adsumentum, deliramentum, exsecramentum Ecclus. 15. 13, figmentum, indumentum, inquinamentum, odoramentum, operimentum, spiramentum Job 26. 4, tutamentum.",
+   "quotes": [],
+   "lead": "adiuramentum Tob. 9. 5, adsumentum, deliramentum, exsecramentum Ecclus.",
+   "in": "text"
+  },
+  {
    "text": "3-kings",
    "chapter": 7,
    "verse": 2,
+   "section": 64,
+   "clause": "( l ) Other forms: cremium Ps. 102. 3 (101. 4), deambulacrum I Kgs. (III Reg.) 7. 2, fundibulum I Macc. 6. 51, gaudimonium Bar. 4. 34, sanctificium Ps. 78 (77). 69, uestibulum.",
+   "quotes": [],
+   "lead": "( l ) Other forms:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 101,
+   "verse": 4,
+   "section": 64,
+   "clause": "( l ) Other forms: cremium Ps. 102. 3 (101. 4), deambulacrum I Kgs. (III Reg.) 7. 2, fundibulum I Macc. 6. 51, gaudimonium Bar. 4. 34, sanctificium Ps. 78 (77). 69, uestibulum.",
+   "quotes": [],
+   "lead": "( l ) Other forms:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 69,
    "section": 64,
    "clause": "( l ) Other forms: cremium Ps. 102. 3 (101. 4), deambulacrum I Kgs. (III Reg.) 7. 2, fundibulum I Macc. 6. 51, gaudimonium Bar. 4. 34, sanctificium Ps. 78 (77). 69, uestibulum.",
    "quotes": [],
@@ -6542,6 +7950,26 @@
    "in": "text"
   },
   {
+   "text": "esther",
+   "chapter": 2,
+   "verse": 18,
+   "section": 75,
+   "clause": "§ 75. Adjectives compounded with prepositions : cum : coequalis, commendaticius II Cor. 3. 1, complacitus Ps. 77. 7 (76. 8 complacitior), concorporalis Eph. 3. 6, condignus, conducticius I Mac. 6. 29, configuratus, conformis Rom. 8. 29, coniugalis Ruth 1. 12, consanguineus. per : perantiquus Jos. 9. 5, pergrandis Jos. 24. 26, perlucidus Apoc. 21. 21, permagnificus Esth. 2. 18, permodicus II Chron. 24. 24, perpaucus, persenilis Jos. 23. 1, perualidus Isa. 30. 14.",
+   "quotes": [],
+   "lead": "Adjectives compounded with prepositions :",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 24,
+   "verse": 24,
+   "section": 75,
+   "clause": "§ 75. Adjectives compounded with prepositions : cum : coequalis, commendaticius II Cor. 3. 1, complacitus Ps. 77. 7 (76. 8 complacitior), concorporalis Eph. 3. 6, condignus, conducticius I Mac. 6. 29, configuratus, conformis Rom. 8. 29, coniugalis Ruth 1. 12, consanguineus. per : perantiquus Jos. 9. 5, pergrandis Jos. 24. 26, perlucidus Apoc. 21. 21, permagnificus Esth. 2. 18, permodicus II Chron. 24. 24, perpaucus, persenilis Jos. 23. 1, perualidus Isa. 30. 14.",
+   "quotes": [],
+   "lead": "Adjectives compounded with prepositions :",
+   "in": "text"
+  },
+  {
    "text": "joshua",
    "chapter": 23,
    "verse": 1,
@@ -6564,6 +7992,16 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 16,
+   "verse": 9,
+   "section": 76,
+   "clause": "§ 76. Adjectives compounded with other words : animaequus, falsiloquus Job 16. 9, longaeuus, longanimis, omnimodus Isa. 66. 11, primogenitus, pusillanimis, secundoprimus Lk. 6. 1, unanimis, unicolor Gen. 30. 35, unicornis, unigenitus, unoculus Mt. 18. 9.",
+   "quotes": [],
+   "lead": "Adjectives compounded with other words :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 30,
    "verse": 35,
@@ -6571,6 +8009,66 @@
    "clause": "§ 76. Adjectives compounded with other words : animaequus, falsiloquus Job 16. 9, longaeuus, longanimis, omnimodus Isa. 66. 11, primogenitus, pusillanimis, secundoprimus Lk. 6. 1, unanimis, unicolor Gen. 30. 35, unicornis, unigenitus, unoculus Mt. 18. 9.",
    "quotes": [],
    "lead": "Adjectives compounded with other words :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 143,
+   "verse": 12,
+   "section": 77,
+   "clause": "§ 77. Participles used as adjectives 1 : benedictus, beneplacitus, circumornatus Ps. 144 (143). 12, compositus, conelectus I Pet. 5. 13, discalceatus, inargentatus Baruch 6. 7, 50, 56, 70, insensatus, placitus, sensatus, superadultus I Cor. 7. 36, timoratus.",
+   "quotes": [],
+   "lead": "Participles used as adjectives 1 :",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 41,
+   "verse": 22,
+   "section": 78,
+   "clause": "§ 78. (a) Simple: bullire Job 41. 22 (cf. It. bollire, Fr. bouillir), cudere Isa. 41. 7 (to strike), minare (cf. It. minare, Fr. mener), plicare, se tricare Ecclus. 32. 15 (to linger).",
+   "quotes": [],
+   "lead": "(a) Simple:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 24,
+   "verse": 11,
+   "section": 79,
+   "clause": "(i) From nouns: aeruginare, angustiare, baiulare, buccinare Ps. 81. 3 (80. 4), compedire, crapulari Ps. 78 (77). 65, dulcorare Prov. 27. 9, hereditare, mensurare, meridiare Job 24. 11, plagare Zach. 13. 6 (= to smite), saginare, sagittare, scopare, sponsare, tribulare, triturare.",
+   "quotes": [],
+   "lead": "(i) From nouns:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 80,
+   "verse": 4,
+   "section": 79,
+   "clause": "(i) From nouns: aeruginare, angustiare, baiulare, buccinare Ps. 81. 3 (80. 4), compedire, crapulari Ps. 78 (77). 65, dulcorare Prov. 27. 9, hereditare, mensurare, meridiare Job 24. 11, plagare Zach. 13. 6 (= to smite), saginare, sagittare, scopare, sponsare, tribulare, triturare.",
+   "quotes": [],
+   "lead": "(i) From nouns:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 65,
+   "section": 79,
+   "clause": "(i) From nouns: aeruginare, angustiare, baiulare, buccinare Ps. 81. 3 (80. 4), compedire, crapulari Ps. 78 (77). 65, dulcorare Prov. 27. 9, hereditare, mensurare, meridiare Job 24. 11, plagare Zach. 13. 6 (= to smite), saginare, sagittare, scopare, sponsare, tribulare, triturare.",
+   "quotes": [],
+   "lead": "(i) From nouns:",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 15,
+   "verse": 7,
+   "section": 79,
+   "clause": "1. 19, obuiare, onustare Judith 15. 7, pigritari Act. 9. 38, principari Mk. 10. 42, propitiari, similari Hebr. 2. 17, tristari, ueterare Hebr. 8. 13.",
+   "quotes": [],
+   "lead": "1. 19, obuiare, onustare Judith 15. 7, pigritari Act. 9. 38, principari Mk. 10. 42, propitiari, similari Hebr. 2. 17, tristari, ueterare Hebr. 8. 13.",
    "in": "text"
   },
   {
@@ -6594,6 +8092,16 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 31,
+   "verse": 9,
+   "section": 80,
+   "clause": "ad : adaquare Gen. 29. 2, addecimare I Kgs. (III Reg.) 8. 15, adimplere, adleuiare, adpretiare, adpropiare, adproximare Ps. 32. 10 (31. 9), adunare.",
+   "quotes": [],
+   "lead": "ad :",
+   "in": "text"
+  },
+  {
    "text": "exodus",
    "chapter": 36,
    "verse": 32,
@@ -6604,6 +8112,16 @@
    "in": "text"
   },
   {
+   "text": "esther",
+   "chapter": 2,
+   "verse": 1,
+   "section": 80,
+   "clause": "de : decaluare, decantare, decertare, decollare (= behead), deferuere Esth. 2. 1, defraudare, deglutire, dehonestare Prov. 25. 8, denigrare, despumare Jude 13, desternere Gen. 24. 32 (= ungird), deuiare, deuitare (= avoid).",
+   "quotes": [],
+   "lead": "de :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 24,
    "verse": 32,
@@ -6611,6 +8129,26 @@
    "clause": "de : decaluare, decantare, decertare, decollare (= behead), deferuere Esth. 2. 1, defraudare, deglutire, dehonestare Prov. 25. 8, denigrare, despumare Jude 13, desternere Gen. 24. 32 (= ungird), deuiare, deuitare (= avoid).",
    "quotes": [],
    "lead": "de :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 10,
+   "verse": 3,
+   "section": 80,
+   "clause": "dis : diffamare, diffugere, disceptare, discooperire, discriminare Judith 10. 3.",
+   "quotes": [],
+   "lead": "dis :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 5,
+   "verse": 15,
+   "section": 80,
+   "clause": "ob : obdulcare Judith 5. 15, obdurare, obfirmare, obmutescere, obstupescere, obtenebrare, obturare, obumbrare.",
+   "quotes": [],
+   "lead": "ob :",
    "in": "text"
   },
   {
@@ -6722,6 +8260,98 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 67,
+   "verse": 19,
+   "section": 83,
+   "clause": "cf. Ps. 68. 18 (67. 19) etc. desiderium = thing desired: Ps. 21 (20). 3, 78. 30 (77. 29). indictio = men forming a levy: I Kgs. (III Reg.) 5. 13, 14. obligatio = bond: Act. 8. 23. sanctificatio = sanctuary: Ps. 114 (113). 2. transmigratio = captives: Ezek. 3. 11, 15 etc. Abstract nouns are constantly used in the Plural—especially in the Pss.—to denote concrete instances",
+   "quotes": [
+    "desiderium",
+    "indictio",
+    "obligatio",
+    "sanctificatio",
+    "transmigratio"
+   ],
+   "lead": "redemptor = redeemer (Hebr. gō'ēl ):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 20,
+   "verse": 3,
+   "section": 83,
+   "clause": "cf. Ps. 68. 18 (67. 19) etc. desiderium = thing desired: Ps. 21 (20). 3, 78. 30 (77. 29). indictio = men forming a levy: I Kgs. (III Reg.) 5. 13, 14. obligatio = bond: Act. 8. 23. sanctificatio = sanctuary: Ps. 114 (113). 2. transmigratio = captives: Ezek. 3. 11, 15 etc. Abstract nouns are constantly used in the Plural—especially in the Pss.—to denote concrete instances",
+   "quotes": [
+    "desiderium",
+    "indictio",
+    "obligatio",
+    "sanctificatio",
+    "transmigratio"
+   ],
+   "lead": "redemptor = redeemer (Hebr. gō'ēl ):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 29,
+   "section": 83,
+   "clause": "cf. Ps. 68. 18 (67. 19) etc. desiderium = thing desired: Ps. 21 (20). 3, 78. 30 (77. 29). indictio = men forming a levy: I Kgs. (III Reg.) 5. 13, 14. obligatio = bond: Act. 8. 23. sanctificatio = sanctuary: Ps. 114 (113). 2. transmigratio = captives: Ezek. 3. 11, 15 etc. Abstract nouns are constantly used in the Plural—especially in the Pss.—to denote concrete instances",
+   "quotes": [
+    "desiderium",
+    "indictio",
+    "obligatio",
+    "sanctificatio",
+    "transmigratio"
+   ],
+   "lead": "redemptor = redeemer (Hebr. gō'ēl ):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 113,
+   "verse": 2,
+   "section": 83,
+   "clause": "cf. Ps. 68. 18 (67. 19) etc. desiderium = thing desired: Ps. 21 (20). 3, 78. 30 (77. 29). indictio = men forming a levy: I Kgs. (III Reg.) 5. 13, 14. obligatio = bond: Act. 8. 23. sanctificatio = sanctuary: Ps. 114 (113). 2. transmigratio = captives: Ezek. 3. 11, 15 etc. Abstract nouns are constantly used in the Plural—especially in the Pss.—to denote concrete instances",
+   "quotes": [
+    "desiderium",
+    "indictio",
+    "obligatio",
+    "sanctificatio",
+    "transmigratio"
+   ],
+   "lead": "redemptor = redeemer (Hebr. gō'ēl ):",
+   "in": "text"
+  },
+  {
+   "text": "esther",
+   "chapter": 1,
+   "verse": 6,
+   "section": 84,
+   "clause": "aerius = sky-blue: Esth. 1. 6, 8. 15. contrarius = on the way to: Ecclus. 23. 12 (15). modicus = small, of time etc. 1",
+   "quotes": [
+    "aerius",
+    "contrarius",
+    "modicus"
+   ],
+   "lead": "aerius = sky-blue:",
+   "in": "text"
+  },
+  {
+   "text": "esther",
+   "chapter": 8,
+   "verse": 15,
+   "section": 84,
+   "clause": "aerius = sky-blue: Esth. 1. 6, 8. 15. contrarius = on the way to: Ecclus. 23. 12 (15). modicus = small, of time etc. 1",
+   "quotes": [
+    "aerius",
+    "contrarius",
+    "modicus"
+   ],
+   "lead": "aerius = sky-blue:",
+   "in": "text"
+  },
+  {
    "text": "numbers",
    "chapter": 13,
    "verse": 21,
@@ -6735,6 +8365,42 @@
     "saecularis"
    ],
    "lead": "aerius = sky-blue:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 67,
+   "verse": 16,
+   "section": 84,
+   "clause": "paruus rarely (only once in the New Test., Act. 12. 18). pacificus = a peace-offering (with uictima or hostia). pinguis = fruitful: Num. 13. 21, Ps. 68. 15 (67. 16) etc. rudis = undressed (of cloth): Mt. 9. 16, Mk. 2. 21. saecularis = eternal (of times): II Tim. 1. 9, Tit. 1. 2",
+   "quotes": [
+    "paruus",
+    "pacificus",
+    "pinguis",
+    "rudis",
+    "saecularis"
+   ],
+   "lead": "aerius = sky-blue:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 1,
+   "verse": 19,
+   "section": 85,
+   "clause": "abire = go (simply): Mt. 12. 1 etc. abnegare = reject, deny. accipere = take (simply). adhaerere, aedificare : used in figurative sense. aemulari = desire: I Cor. 12. 31, 14. 1, 39. colligere = entertain: Mt. 25. 35, 38, 43. communicare = defile. compungere : in pass. = to feel remorse: Act. 2. 37. concutere = strike: Job. 1. 19, Lk. 3. 14.",
+   "quotes": [
+    "abire",
+    "abnegare",
+    "accipere",
+    "adhaerere, aedificare",
+    "aemulari",
+    "colligere",
+    "communicare",
+    "compungere",
+    "concutere"
+   ],
+   "lead": "abire = go (simply):",
    "in": "text"
   },
   {
@@ -6843,6 +8509,32 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 111,
+   "verse": 1,
+   "section": 85,
+   "clause": "frequent in Pss. uelle : intrans. = delight: Ps. 112 (111). 1",
+   "quotes": [
+    "uelle"
+   ],
+   "lead": "deferre = respect, defer to:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 79,
+   "verse": 14,
+   "section": 85,
+   "clause": "2 In Ps. 80. 13 (79. 14) occurs the expression singularis ferus = the wild boar Ital. cinghiale , French sanglier ).",
+   "quotes": [
+    "singularis ferus",
+    "cinghiale",
+    "sanglier"
+   ],
+   "lead": "In Ps. 80. 13 (79. 14) occurs the expression singularis ferus = the wild boar Ital. cinghiale , French sanglier ).",
+   "in": "footnote"
+  },
+  {
    "text": "deuteronomy",
    "chapter": 31,
    "verse": 20,
@@ -6852,6 +8544,55 @@
     "conuertere"
    ],
    "lead": "(a) Transitives used intransitively:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 88,
+   "verse": 47,
+   "section": 86,
+   "clause": "(a) Transitives used intransitively: auertere : Ps. 89. 45 (88. 47)",
+   "quotes": [
+    "auertere"
+   ],
+   "lead": "(a) Transitives used intransitively:",
+   "in": "text"
+  },
+  {
+   "text": "nehemiah",
+   "chapter": 13,
+   "verse": 29,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
    "in": "text"
   },
   {
@@ -7188,6 +8929,265 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 54,
+   "verse": 8,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 117,
+   "verse": 25,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 34,
+   "verse": 14,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 35,
+   "verse": 9,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 39,
+   "verse": 14,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 138,
+   "verse": 12,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 76,
+   "verse": 3,
+   "section": 86,
+   "clause": "elongare = be far: Ps. 55. 7 (54. 8). mediare : Joh. 7. 14. prosperare : Ps. 118 (117). 25. recordari ( aduersum ): Neh. (II Esdr.) 13. 29. retardare : Ecclus. 16. 14, 51. 32. (b) Intransitives as transitives: complacere : Ps. 35 (34). 14. emanare : Jac. 3. 11 (emanat . . . aquam). germinare : Gen. 1. 11, 3. 18 etc. pluere : Ex. 9. 18, 23, Lk. 17. 29 etc. potare : Ps. 36. 8 (35. 9), Apoc. 14. 8 etc. reclinare : Judg. 16. 19, Mt. 8. 20, Lk. 2. 7. transmigrare : Lam. 4. 22. tremere (sermones meos): Isa. 66. 2. (c) Personal as impersonal: capit = it is possible: Lk. 13. 33. complacet = it is a pleasant thing to: Ps. 40. 16 (39. 14), Lk. 12. 32 etc. (d) Impersonal as personal: paenitere : Mk. 1. 15, Apoc. 2. 21 etc. taedere : II Kgs. (IV Reg.) 10. 32, Mk. 14. 33. (e) Active as deponent, i. e. used in passive form with active meaning: certari : Ecclus. 11. 9. murmurari : Ex. 16. 8, Num. 14. 2. obscurari = hide: Ps. 139. 11 (138. 12). (f) Deponent used in active form: gratificare : Eph. 1. 6. lamentare : Mt. 11. 17, Lk. 7. 32. (g) Deponent with passive meaning: admirari = be admired: Ecclus 24. 3. consolari : II Sam. (II Reg.) 13. 39, Ps. 77. 2 (76. 3) etc. demoliri : Ezek. 6. 6, Joel 1. 17, 2. 8.",
+   "quotes": [
+    "elongare",
+    "mediare",
+    "prosperare",
+    "recordari",
+    "aduersum",
+    "retardare",
+    "complacere",
+    "emanare",
+    "germinare",
+    "pluere",
+    "potare",
+    "reclinare",
+    "transmigrare",
+    "tremere",
+    "capit",
+    "complacet",
+    "paenitere",
+    "taedere",
+    "certari",
+    "murmurari",
+    "obscurari",
+    "gratificare",
+    "lamentare",
+    "admirari",
+    "consolari",
+    "demoliri"
+   ],
+   "lead": "elongare = be far:",
+   "in": "text"
+  },
+  {
    "text": "exodus",
    "chapter": 14,
    "verse": 4,
@@ -7224,6 +9224,148 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 9,
+   "verse": 25,
+   "section": 86,
+   "clause": "laudari : frequent in Pss. in the sense of 'boast oneself, glory', see Pss. 10. 3 (9. 25), 34. 2 (33. 3), 44 (43). 9, 63 (62). 12, 64. 10 (63. 11), 105 (104). 3, 106 (105). 5.",
+   "quotes": [
+    "boast oneself, glory"
+   ],
+   "lead": "laudari :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 33,
+   "verse": 3,
+   "section": 86,
+   "clause": "laudari : frequent in Pss. in the sense of 'boast oneself, glory', see Pss. 10. 3 (9. 25), 34. 2 (33. 3), 44 (43). 9, 63 (62). 12, 64. 10 (63. 11), 105 (104). 3, 106 (105). 5.",
+   "quotes": [
+    "boast oneself, glory"
+   ],
+   "lead": "laudari :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 43,
+   "verse": 9,
+   "section": 86,
+   "clause": "laudari : frequent in Pss. in the sense of 'boast oneself, glory', see Pss. 10. 3 (9. 25), 34. 2 (33. 3), 44 (43). 9, 63 (62). 12, 64. 10 (63. 11), 105 (104). 3, 106 (105). 5.",
+   "quotes": [
+    "boast oneself, glory"
+   ],
+   "lead": "laudari :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 62,
+   "verse": 12,
+   "section": 86,
+   "clause": "laudari : frequent in Pss. in the sense of 'boast oneself, glory', see Pss. 10. 3 (9. 25), 34. 2 (33. 3), 44 (43). 9, 63 (62). 12, 64. 10 (63. 11), 105 (104). 3, 106 (105). 5.",
+   "quotes": [
+    "boast oneself, glory"
+   ],
+   "lead": "laudari :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 63,
+   "verse": 11,
+   "section": 86,
+   "clause": "laudari : frequent in Pss. in the sense of 'boast oneself, glory', see Pss. 10. 3 (9. 25), 34. 2 (33. 3), 44 (43). 9, 63 (62). 12, 64. 10 (63. 11), 105 (104). 3, 106 (105). 5.",
+   "quotes": [
+    "boast oneself, glory"
+   ],
+   "lead": "laudari :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 104,
+   "verse": 3,
+   "section": 86,
+   "clause": "laudari : frequent in Pss. in the sense of 'boast oneself, glory', see Pss. 10. 3 (9. 25), 34. 2 (33. 3), 44 (43). 9, 63 (62). 12, 64. 10 (63. 11), 105 (104). 3, 106 (105). 5.",
+   "quotes": [
+    "boast oneself, glory"
+   ],
+   "lead": "laudari :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 105,
+   "verse": 5,
+   "section": 86,
+   "clause": "laudari : frequent in Pss. in the sense of 'boast oneself, glory', see Pss. 10. 3 (9. 25), 34. 2 (33. 3), 44 (43). 9, 63 (62). 12, 64. 10 (63. 11), 105 (104). 3, 106 (105). 5.",
+   "quotes": [
+    "boast oneself, glory"
+   ],
+   "lead": "laudari :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 19,
+   "verse": 6,
+   "section": 86,
+   "clause": "magnificari = exalt oneself: Ps. 20. 5 (19. 6), Ezek. 38. 23, Dan. 11. 36.",
+   "quotes": [
+    "magnificari"
+   ],
+   "lead": "magnificari = exalt oneself:",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 20,
+   "verse": 33,
+   "section": 87,
+   "clause": "with negative = not yet: II Chr. 20. 33, Prov. 8. 26, Mk. 11. 2, Hebr. 11. 7",
+   "quotes": [],
+   "lead": "adhuc = yet, still:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 91,
+   "verse": 15,
+   "section": 87,
+   "clause": "so in comparison, adhuc excellentiorem uiam (still more excellent) I Cor. 12. 31, cf. Ps. 92. 13 (91. 15), Hebr. 7. 15",
+   "quotes": [
+    "adhuc"
+   ],
+   "lead": "adhuc = yet, still:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 80,
+   "verse": 15,
+   "section": 87,
+   "clause": "forsitan, forte = ἄν : Ps. 81 (80). 15, 119 (118). 92, Mt. 11. 23.",
+   "quotes": [
+    "forsitan, forte"
+   ],
+   "lead": "forsitan, forte = ἄν :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 92,
+   "section": 87,
+   "clause": "forsitan, forte = ἄν : Ps. 81 (80). 15, 119 (118). 92, Mt. 11. 23.",
+   "quotes": [
+    "forsitan, forte"
+   ],
+   "lead": "forsitan, forte = ἄν :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 41,
    "verse": 35,
@@ -7236,6 +9378,16 @@
    "in": "text"
   },
   {
+   "text": "nehemiah",
+   "chapter": 13,
+   "verse": 9,
+   "section": 87,
+   "clause": "ueniens ibi: II Macc. 2. 5, cf. Neh. (II Esdr.) 13. 9",
+   "quotes": [],
+   "lead": "ibi for eo , and ubi for quo , after verbs of motion; ueniens ibi:",
+   "in": "text"
+  },
+  {
    "text": "1-kings",
    "chapter": 9,
    "verse": 19,
@@ -7245,6 +9397,66 @@
     "mane"
    ],
    "lead": "mane = to-morrow:",
+   "in": "text"
+  },
+  {
+   "text": "1-chronicles",
+   "chapter": 1,
+   "verse": 22,
+   "section": 87,
+   "clause": "necnon = also: I Chr. 1. 22, II Chr. 35. 9.",
+   "quotes": [
+    "necnon"
+   ],
+   "lead": "necnon = also:",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 35,
+   "verse": 9,
+   "section": 87,
+   "clause": "necnon = also: I Chr. 1. 22, II Chr. 35. 9.",
+   "quotes": [
+    "necnon"
+   ],
+   "lead": "necnon = also:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 93,
+   "verse": 17,
+   "section": 87,
+   "clause": "paulominus = almost (minimum abfuit quin): Pss. 94 (93). 17, 119 (118). 87.",
+   "quotes": [
+    "paulominus"
+   ],
+   "lead": "paulominus = almost (minimum abfuit quin):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 118,
+   "verse": 87,
+   "section": 87,
+   "clause": "paulominus = almost (minimum abfuit quin): Pss. 94 (93). 17, 119 (118). 87.",
+   "quotes": [
+    "paulominus"
+   ],
+   "lead": "paulominus = almost (minimum abfuit quin):",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 1,
+   "verse": 19,
+   "section": 87,
+   "clause": "prout = according as: Tob. 1. 19, Mk. 4. 33, Act. 2. 45.",
+   "quotes": [
+    "prout"
+   ],
+   "lead": "prout = according as:",
    "in": "text"
   },
   {
@@ -7318,6 +9530,28 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 57,
+   "verse": 2,
+   "section": 88,
+   "clause": "utique = yea, indeed: Ps. 58. 1 (57. 2)",
+   "quotes": [
+    "utique"
+   ],
+   "lead": "utique = yea, indeed:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 50,
+   "verse": 18,
+   "section": 88,
+   "clause": "in apodosis, si . . . dedissem u.: Ps. 51. 16 (50. 18)",
+   "quotes": [],
+   "lead": "utique = yea, indeed:",
+   "in": "text"
+  },
+  {
    "text": "2-kings",
    "chapter": 6,
    "verse": 19,
@@ -7335,6 +9569,36 @@
    "clause": "pauos I Kgs. (III Reg.) 10. 22",
    "quotes": [],
    "lead": "Second for third :",
+   "in": "text"
+  },
+  {
+   "text": "1-chronicles",
+   "chapter": 20,
+   "verse": 3,
+   "section": 91,
+   "clause": "First for second : tribulas I Chron. 20. 3, 21. 23.",
+   "quotes": [],
+   "lead": "First for second :",
+   "in": "text"
+  },
+  {
+   "text": "1-chronicles",
+   "chapter": 21,
+   "verse": 23,
+   "section": 91,
+   "clause": "First for second : tribulas I Chron. 20. 3, 21. 23.",
+   "quotes": [],
+   "lead": "First for second :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 76,
+   "verse": 8,
+   "section": 92,
+   "clause": "§ 92. ( a ) Irregular comparison: 1 complacitior Ps. 77. 7 (76. 8)",
+   "quotes": [],
+   "lead": "( a ) Irregular comparison:",
    "in": "text"
   },
   {
@@ -7408,9 +9672,49 @@
    "in": "text"
   },
   {
+   "text": "1-chronicles",
+   "chapter": 16,
+   "verse": 3,
+   "section": 93,
+   "clause": "frixus II Sam. (II Reg.) 6. 19, 17. 28, I Chron. 16. 3",
+   "quotes": [],
+   "lead": "Ecclus.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 59,
+   "verse": 8,
+   "section": 93,
+   "clause": "metibor Ps. 60. 6 (59. 8).",
+   "quotes": [],
+   "lead": "Ecclus.",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 18,
+   "verse": 1,
+   "section": 94,
+   "clause": "( d ) Superlative expressed by multum, or nimis, with positive: inclitus multum II Chron. 18. 1, multum misericors Ps. 103 (102). 8, iustus multum Eccl. 7. 17, pulchra nimis Gen. 12. 14.",
+   "quotes": [],
+   "lead": "( d ) Superlative expressed by multum, or nimis, with positive:",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 12,
    "verse": 14,
+   "section": 94,
+   "clause": "( d ) Superlative expressed by multum, or nimis, with positive: inclitus multum II Chron. 18. 1, multum misericors Ps. 103 (102). 8, iustus multum Eccl. 7. 17, pulchra nimis Gen. 12. 14.",
+   "quotes": [],
+   "lead": "( d ) Superlative expressed by multum, or nimis, with positive:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 102,
+   "verse": 8,
    "section": 94,
    "clause": "( d ) Superlative expressed by multum, or nimis, with positive: inclitus multum II Chron. 18. 1, multum misericors Ps. 103 (102). 8, iustus multum Eccl. 7. 17, pulchra nimis Gen. 12. 14.",
    "quotes": [],
@@ -7425,6 +9729,26 @@
    "clause": "or with factum est, as factum est uespere Gen. 1. 8, f. e. sero Mt. 20. 8.",
    "quotes": [],
    "lead": "(b) With verbs:",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 11,
+   "verse": 6,
+   "section": 95,
+   "clause": "such phrases are:— a longe Tob. 11. 6, a modo, ab ante, ab intus Ps. 45. 13 (44. 14) Mk. 7. 23",
+   "quotes": [],
+   "lead": "(c) With prepositions:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 44,
+   "verse": 14,
+   "section": 95,
+   "clause": "such phrases are:— a longe Tob. 11. 6, a modo, ab ante, ab intus Ps. 45. 13 (44. 14) Mk. 7. 23",
+   "quotes": [],
+   "lead": "(c) With prepositions:",
    "in": "text"
   },
   {
@@ -7465,6 +9789,18 @@
    "text": "4-kings",
    "chapter": 23,
    "verse": 4,
+   "section": 95,
+   "clause": "foris : f. Hierusalem II Kgs. (IV Reg.) 23. 4, Neh. (II Esdr.) 13. 20 and often, f. templum Apoc. 11. 2. The distinction between foras and foris is not always observed.",
+   "quotes": [
+    "foris"
+   ],
+   "lead": "foris :",
+   "in": "text"
+  },
+  {
+   "text": "nehemiah",
+   "chapter": 13,
+   "verse": 20,
    "section": 95,
    "clause": "foris : f. Hierusalem II Kgs. (IV Reg.) 23. 4, Neh. (II Esdr.) 13. 20 and often, f. templum Apoc. 11. 2. The distinction between foras and foris is not always observed.",
    "quotes": [
@@ -7556,6 +9892,16 @@
    "in": "text"
   },
   {
+   "text": "tobit",
+   "chapter": 8,
+   "verse": 15,
+   "section": 96,
+   "clause": "secum pariter dormientes, Tob. 8. 15.",
+   "quotes": [],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "2-kings",
    "chapter": 14,
    "verse": 6,
@@ -7573,6 +9919,26 @@
    "clause": "alter ad alterum, dixerunt, Num. 14. 4",
    "quotes": [],
    "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 11,
+   "verse": 18,
+   "section": 96,
+   "clause": "dicebant, Judith 11. 18",
+   "quotes": [],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 12,
+   "verse": 8,
+   "section": 97,
+   "clause": "orabat Dominum . . . ut dirigeret uiam eius . . . Judith 12. 8.",
+   "quotes": [],
+   "lead": "ne reuerearis proximum tuum in casu suo, Ecclus.",
    "in": "text"
   },
   {
@@ -7598,6 +9964,38 @@
     "the fear of you",
     "in remembrance of me"
    ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 94,
+   "verse": 10,
+   "section": 99,
+   "clause": "see Act. 9. 15, 16, Ps. 95 (94). 10, Apoc. 22. 20.",
+   "quotes": [],
+   "lead": "Thus in the Acts we have is, ille, iste, hic used promiscuously, and often of the same person; see Act. 9. 15, 16, Ps. 95 (94). 10, Apoc. 22. 20.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 99,
+   "verse": 3,
+   "section": 99,
+   "clause": "Ipse is used emphatically, e. g. ipse fecit nos, et non ipsi nos Ps. 100 (99). 3, see also Mt. 17. 5, Joh. 8. 28, Rom. 12. 16, II Thess. 3. 9.",
+   "quotes": [
+    "Ipse"
+   ],
+   "lead": "Ipse is used emphatically, e. g. ipse fecit nos, et non ipsi nos Ps. 100 (99). 3, see also Mt. 17. 5, Joh. 8. 28, Rom. 12. 16, II Thess.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 121,
+   "verse": 3,
+   "section": 99,
+   "clause": "and adverbially Act. 2. 47, cf. Ps. 4. 9, and especially ciuitas cuius participatio eius in idipsum = a city which is compact together Ps. 122 (121). 3.",
+   "quotes": [],
    "lead": "",
    "in": "text"
   },
@@ -7633,6 +10031,38 @@
     "unus",
     "alter",
     "alter"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 18,
+   "verse": 19,
+   "section": 99,
+   "clause": "in II Chron. 18. 19 we have cumque diceret unus hoc modo et alter alio, alter being used loosely",
+   "quotes": [
+    "alter",
+    "unus",
+    "unus",
+    "unus",
+    "unus",
+    "alter",
+    "alter"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "esther",
+   "chapter": 1,
+   "verse": 7,
+   "section": 99,
+   "clause": "alius and alius Ecclus. 14. 19, aliis atque aliis uasis = in various kinds of vessels Esth. 1. 7",
+   "quotes": [
+    "alius",
+    "alius",
+    "alius"
    ],
    "lead": "",
    "in": "text"
@@ -7677,6 +10107,28 @@
    "in": "text"
   },
   {
+   "text": "tobit",
+   "chapter": 9,
+   "verse": 8,
+   "section": 105,
+   "clause": "‘inuenit Tobiam . . . et exsiliens osculati sunt se inuicem ' Tob. 9. 8",
+   "quotes": [
+    "inuenit Tobiam . . . et exsiliens osculati sunt se inuicem"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 117,
+   "verse": 22,
+   "section": 105,
+   "clause": "lapidem quem reprobauerunt aedificantes ' Ps. 118 (117). 22",
+   "quotes": [],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 19,
    "verse": 1,
@@ -7716,6 +10168,32 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 113,
+   "verse": 18,
+   "section": 107,
+   "clause": "Reproduced by hic : In the Old Testament in the phrase ' ex hoc nunc ' = ἀπὸ τοῦ νῶν , see Pss. 115 (113) 18, 121 (120.) 8, 131. 4, (130. 3). In the New Testament δ κόσμος is frequently rendered ' hic mundus', cf. Joh. 9. 39 etc.",
+   "quotes": [
+    "ex hoc nunc",
+    "hic mundus"
+   ],
+   "lead": "Reproduced by hic :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 120,
+   "verse": 8,
+   "section": 107,
+   "clause": "Reproduced by hic : In the Old Testament in the phrase ' ex hoc nunc ' = ἀπὸ τοῦ νῶν , see Pss. 115 (113) 18, 121 (120.) 8, 131. 4, (130. 3). In the New Testament δ κόσμος is frequently rendered ' hic mundus', cf. Joh. 9. 39 etc.",
+   "quotes": [
+    "ex hoc nunc",
+    "hic mundus"
+   ],
+   "lead": "Reproduced by hic :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 24,
    "verse": 24,
@@ -7727,6 +10205,19 @@
     "ipsi"
    ],
    "lead": "Reproduced by ipse :",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 18,
+   "verse": 33,
+   "section": 107,
+   "clause": "II Chron. 18. 33, 'unus e populo' = 'a certain man'",
+   "quotes": [
+    "unus e populo",
+    "a certain man"
+   ],
+   "lead": "So Lk. 9. 19, 'propheta unus' = προφήτης τις ; 1 Dan. 6. 17, 'allatusque est lapis unus' = 'a stone was brought'; II Chron.",
    "in": "text"
   },
   {
@@ -7816,6 +10307,78 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 17,
+   "verse": 14,
+   "section": 109,
+   "clause": "They are in use (1) to denote natural phenomena (rain, lightning, thunder). These are used personally, for if the Greeks originally said Zeûs, Θεός, ὑει , and the Romans spoke of 'Iuppiter tonans', 1 or 'pluuius', much more did the Chosen People refer such phenomena to the direct action of God. Thus we get the full expression 'pluit Dominus', etc., frequently (Gen. 2. 5, 19. 24, Ex. 9. 23 etc.), as also 'intonuit Dominus' (I Sam. [I Reg.] 7. 10, Ps. 18. 13 [17. 14], 29 [28.] 3, Eccles. 46. 20), and the appeal to God 'Fulgura coruscationem' Ps. 144 (148). 6",
+   "quotes": [
+    "Iuppiter tonans",
+    "pluuius",
+    "pluit Dominus",
+    "intonuit Dominus",
+    "Fulgura coruscationem"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 28,
+   "verse": 3,
+   "section": 109,
+   "clause": "They are in use (1) to denote natural phenomena (rain, lightning, thunder). These are used personally, for if the Greeks originally said Zeûs, Θεός, ὑει , and the Romans spoke of 'Iuppiter tonans', 1 or 'pluuius', much more did the Chosen People refer such phenomena to the direct action of God. Thus we get the full expression 'pluit Dominus', etc., frequently (Gen. 2. 5, 19. 24, Ex. 9. 23 etc.), as also 'intonuit Dominus' (I Sam. [I Reg.] 7. 10, Ps. 18. 13 [17. 14], 29 [28.] 3, Eccles. 46. 20), and the appeal to God 'Fulgura coruscationem' Ps. 144 (148). 6",
+   "quotes": [
+    "Iuppiter tonans",
+    "pluuius",
+    "pluit Dominus",
+    "intonuit Dominus",
+    "Fulgura coruscationem"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 148,
+   "verse": 6,
+   "section": 109,
+   "clause": "They are in use (1) to denote natural phenomena (rain, lightning, thunder). These are used personally, for if the Greeks originally said Zeûs, Θεός, ὑει , and the Romans spoke of 'Iuppiter tonans', 1 or 'pluuius', much more did the Chosen People refer such phenomena to the direct action of God. Thus we get the full expression 'pluit Dominus', etc., frequently (Gen. 2. 5, 19. 24, Ex. 9. 23 etc.), as also 'intonuit Dominus' (I Sam. [I Reg.] 7. 10, Ps. 18. 13 [17. 14], 29 [28.] 3, Eccles. 46. 20), and the appeal to God 'Fulgura coruscationem' Ps. 144 (148). 6",
+   "quotes": [
+    "Iuppiter tonans",
+    "pluuius",
+    "pluit Dominus",
+    "intonuit Dominus",
+    "Fulgura coruscationem"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 9,
+   "verse": 21,
+   "section": 109,
+   "clause": "taedet : used normally, Job 9. 21 'taedebit me uitae meae', cf. Eccl. 2. 17, and Job 10. 1",
+   "quotes": [
+    "taedebit me uitae meae"
+   ],
+   "lead": "taedet :",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 10,
+   "verse": 1,
+   "section": 109,
+   "clause": "taedet : used normally, Job 9. 21 'taedebit me uitae meae', cf. Eccl. 2. 17, and Job 10. 1",
+   "quotes": [
+    "taedebit me uitae meae"
+   ],
+   "lead": "taedet :",
+   "in": "text"
+  },
+  {
    "text": "numbers",
    "chapter": 21,
    "verse": 4,
@@ -7853,6 +10416,18 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 64,
+   "verse": 2,
+   "section": 109,
+   "clause": "Ps. 65. 1 (64.-2) 'te decet hymnus', cf. 93 (92). 5",
+   "quotes": [
+    "te decet hymnus"
+   ],
+   "lead": "decet :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 16,
    "verse": 6,
@@ -7863,6 +10438,30 @@
     "passer quo libet uadens"
    ],
    "lead": "libet :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 67,
+   "verse": 19,
+   "section": 110,
+   "clause": "'captiuam duxit captiuitatem' Eph. 4. 8, from Ps. 68. 18 (67. 19)",
+   "quotes": [
+    "captiuam duxit captiuitatem"
+   ],
+   "lead": "(2) The Cognate Object (usually with epithet) akin in meaning to the verb:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 97,
+   "verse": 1,
+   "section": 110,
+   "clause": "'cantate Domino canticum nouum' Ps. 98 (97). 1.",
+   "quotes": [
+    "cantate Domino canticum nouum"
+   ],
+   "lead": "(2) The Cognate Object (usually with epithet) akin in meaning to the verb:",
    "in": "text"
   },
   {
@@ -7945,6 +10544,18 @@
    "clause": "'factus est sermo Domini ad' I Kgs. (III Reg.) 12. 22, Jerem. 13. 3, Ezek. 6. 1 and often",
    "quotes": [
     "factus est sermo Domini ad"
+   ],
+   "lead": "ad (1) = to :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 3,
+   "verse": 5,
+   "section": 111,
+   "clause": "'clamare ad Dominum' Ps. 3. 4 (5) and often",
+   "quotes": [
+    "clamare ad Dominum"
    ],
    "lead": "ad (1) = to :",
    "in": "text"
@@ -8046,6 +10657,18 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 41,
+   "verse": 7,
+   "section": 111,
+   "clause": "'ad meisum' (within me) Ps. 42. 6 (41. 7)",
+   "quotes": [
+    "ad meisum"
+   ],
+   "lead": "(7) = apud :",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 30,
    "verse": 38,
@@ -8097,6 +10720,19 @@
     "ante unum et alterum diem"
    ],
    "lead": "Of time:",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 10,
+   "verse": 11,
+   "section": 111,
+   "clause": "'circa mediam noctem' ( κατά with acc.) Act. 27. 27, 'circa ortum diei' Judith 10. 11",
+   "quotes": [
+    "circa mediam noctem",
+    "circa ortum diei"
+   ],
+   "lead": "circa, circum, circiter = around, about, concerned with:",
    "in": "text"
   },
   {
@@ -8384,9 +11020,45 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 8,
+   "verse": 3,
+   "section": 111,
+   "clause": "In Pss. = ἐνεκα: e. g. 'propter inimicos tuos' Ps. 8. 2 (3) etc.: = είς (for the purpose of)",
+   "quotes": [
+    "propter inimicos tuos"
+   ],
+   "lead": "In Pss. = ἐνεκα:",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 1,
    "verse": 12,
+   "section": 111,
+   "clause": "so 'secundum speciem suam' Gen. 1. 12, cf. Ps. 51. 1 (50. 3), 95 8 (94. 9)",
+   "quotes": [
+    "secundum speciem suam"
+   ],
+   "lead": "secundum (lit. 'following'):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 50,
+   "verse": 3,
+   "section": 111,
+   "clause": "so 'secundum speciem suam' Gen. 1. 12, cf. Ps. 51. 1 (50. 3), 95 8 (94. 9)",
+   "quotes": [
+    "secundum speciem suam"
+   ],
+   "lead": "secundum (lit. 'following'):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 94,
+   "verse": 9,
    "section": 111,
    "clause": "so 'secundum speciem suam' Gen. 1. 12, cf. Ps. 51. 1 (50. 3), 95 8 (94. 9)",
    "quotes": [
@@ -8672,6 +11344,19 @@
    "in": "text"
   },
   {
+   "text": "nehemiah",
+   "chapter": 4,
+   "verse": 4,
+   "section": 112,
+   "clause": "In the predication just mentioned the Dative is used instead of the Nominative to denote what a person or thing is regarded as being or becoming: thus 'oneri esse' I Thess. 2. 7 'to be burdensome, cf. 'facti sumus despectui' Neh. (II Esdr.) 4. 4. 1",
+   "quotes": [
+    "oneri esse",
+    "to be burdensome, cf."
+   ],
+   "lead": "In the predication just mentioned the Dative is used instead of the Nominative to denote what a person or thing is regarded as being or becoming:",
+   "in": "text"
+  },
+  {
    "text": "3-kings",
    "chapter": 21,
    "verse": 2,
@@ -8790,6 +11475,58 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 23,
+   "verse": 14,
+   "section": 112,
+   "clause": "the adverb praesto may take a dative, 'multa similia praesto sunt ei' Job 23. 14, 'nullus altario praesto fuit' Hebr. 7. 13, 'cui enim non praesto sunt haec' II Pet. 1. 9 (these three are the only instances in the Vulgate).",
+   "quotes": [
+    "multa similia praesto sunt ei",
+    "nullus altario praesto fuit",
+    "cui enim non praesto sunt haec"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 144,
+   "verse": 18,
+   "section": 112,
+   "clause": "II Macc. 9. 12, 'mihi proprior est rex' II Sam. (II Reg.) 19. 42, 'his qui ei proximi sunt' Num. 27. 11, cf. Dt. 1. 7, Hebr. 6. 8, 'prope est Dominus omnibus inuocantibus eum' Ps. 145 (144). 18, cf. Jer. 12. 2",
+   "quotes": [
+    "mihi proprior est rex",
+    "his qui ei proximi sunt",
+    "prope est Dominus omnibus inuocantibus eum"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 50,
+   "verse": 19,
+   "section": 112,
+   "clause": "'Sacrificium Deo spiritus contribulatus' Ps. 51. 17 (50. 19) from the LXX τφ Θεφ",
+   "quotes": [
+    "Sacrificium Deo spiritus contribulatus"
+   ],
+   "lead": "'Sacrificium Deo spiritus contribulatus' Ps. 51. 17 (50. 19) from the LXX τφ Θεφ; in the Psalt.",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 5,
+   "verse": 27,
+   "section": 112,
+   "clause": "'comitetur ei' Tob. 5. 27.",
+   "quotes": [
+    "comitetur ei"
+   ],
+   "lead": "'comitetur ei' Tob. 5. 27.",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 30,
    "verse": 6,
@@ -8805,6 +11542,42 @@
    "text": "leviticus",
    "chapter": 19,
    "verse": 15,
+   "section": 112,
+   "clause": "'iudicauit mihi Dominus' Gen. 30. 6, cf. Lev. 19. 15, Ezr. (I Esdr.) 7. 25, Ps. 10. 20 (9. 43), 82 (81). 3, Isa. 1. 17, 23.",
+   "quotes": [
+    "iudicauit mihi Dominus"
+   ],
+   "lead": "'iudicauit mihi Dominus' Gen. 30. 6, cf. Lev. 19. 15, Ezr. (I Esdr.) 7. 25, Ps. 10. 20 (9. 43), 82 (81). 3, Isa. 1. 17, 23.",
+   "in": "text"
+  },
+  {
+   "text": "ezra",
+   "chapter": 7,
+   "verse": 25,
+   "section": 112,
+   "clause": "'iudicauit mihi Dominus' Gen. 30. 6, cf. Lev. 19. 15, Ezr. (I Esdr.) 7. 25, Ps. 10. 20 (9. 43), 82 (81). 3, Isa. 1. 17, 23.",
+   "quotes": [
+    "iudicauit mihi Dominus"
+   ],
+   "lead": "'iudicauit mihi Dominus' Gen. 30. 6, cf. Lev. 19. 15, Ezr. (I Esdr.) 7. 25, Ps. 10. 20 (9. 43), 82 (81). 3, Isa. 1. 17, 23.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 9,
+   "verse": 43,
+   "section": 112,
+   "clause": "'iudicauit mihi Dominus' Gen. 30. 6, cf. Lev. 19. 15, Ezr. (I Esdr.) 7. 25, Ps. 10. 20 (9. 43), 82 (81). 3, Isa. 1. 17, 23.",
+   "quotes": [
+    "iudicauit mihi Dominus"
+   ],
+   "lead": "'iudicauit mihi Dominus' Gen. 30. 6, cf. Lev. 19. 15, Ezr. (I Esdr.) 7. 25, Ps. 10. 20 (9. 43), 82 (81). 3, Isa. 1. 17, 23.",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 81,
+   "verse": 3,
    "section": 112,
    "clause": "'iudicauit mihi Dominus' Gen. 30. 6, cf. Lev. 19. 15, Ezr. (I Esdr.) 7. 25, Ps. 10. 20 (9. 43), 82 (81). 3, Isa. 1. 17, 23.",
    "quotes": [
@@ -8964,6 +11737,18 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 138,
+   "verse": 9,
+   "section": 113,
+   "clause": "‘in extremis maris’ Ps. 139. 8 (138. 9) etc., but the classical use is also frequently found.",
+   "quotes": [
+    "in extremis maris"
+   ],
+   "lead": "So, too, the Genitive is used after medius , extremus , etc., which in classical Latin are treated as simple adjectives:",
+   "in": "text"
+  },
+  {
    "text": "leviticus",
    "chapter": 7,
    "verse": 1,
@@ -8986,6 +11771,38 @@
    ],
    "lead": "The Genitive as Object with Verbs signifying to remember , to forget , to pity , and with Nouns and Adjectives akin to Verbs, the reference being often to God or Christ:",
    "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 50,
+   "verse": 1,
+   "section": 114,
+   "clause": "‘miserere mei’ Ps. 51 (50). 1 and often",
+   "quotes": [
+    "miserere mei"
+   ],
+   "lead": "The Genitive as Object with Verbs signifying to remember , to forget , to pity , and with Nouns and Adjectives akin to Verbs, the reference being often to God or Christ:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 28,
+   "verse": 4,
+   "section": 114,
+   "clause": "see Ecclus. 41. 5, Isa. 46. 8, Ps. 42. 4 (41. 5), II Cor. 7. 15, Job 28. 4 etc.",
+   "quotes": [],
+   "lead": "Memini, recordor, reminiscor, obliuiscor, are occasionally followed by the Accus.; see Ecclus.",
+   "in": "footnote"
+  },
+  {
+   "text": "psalms",
+   "chapter": 41,
+   "verse": 5,
+   "section": 114,
+   "clause": "see Ecclus. 41. 5, Isa. 46. 8, Ps. 42. 4 (41. 5), II Cor. 7. 15, Job 28. 4 etc.",
+   "quotes": [],
+   "lead": "Memini, recordor, reminiscor, obliuiscor, are occasionally followed by the Accus.; see Ecclus.",
+   "in": "footnote"
   },
   {
    "text": "genesis",
@@ -9113,6 +11930,26 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 15,
+   "verse": 2,
+   "section": 116,
+   "clause": "we also have the Greek Genitive, 'nullius egeo', Apoc. 8. 17, cf. I Cor. 12. 24, Ps. 16 (15). 2, and other renderings, 'debere', Mt. 3. 14, 'desiderare', Mk. 14. 63 (cf. 'operam desiderare' Lk. 19. 31) 'necesse habere', Mt. 14. 16 ('necessarium habere', Lk. 19. 34), 'necessitatem pati', Eph. 4. 28, 'necesse est', I Thess. 1. 8, cf. 'Domino necessarius est' (ὸ Κ. χρείαν αὐτοῦ ἐχει ), Mk. 11. 3",
+   "quotes": [
+    "nullius egeo",
+    "debere",
+    "desiderare",
+    "operam desiderare",
+    "necesse habere",
+    "necessarium habere",
+    "necessitatem pati",
+    "necesse est",
+    "Domino necessarius est"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "numbers",
    "chapter": 12,
    "verse": 16,
@@ -9138,6 +11975,18 @@
    "in": "text"
   },
   {
+   "text": "esther",
+   "chapter": 9,
+   "verse": 16,
+   "section": 116,
+   "clause": "'quem persecuti comprehenderunt caesis summitatibus manuum eius et pedum' (= they pursued after him and caught him, and cut off his thumbs and his great toes') Jud. 1. 6, cf. Esth. 9. 16.",
+   "quotes": [
+    "quem persecuti comprehenderunt caesis summitatibus manuum eius et pedum"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 19,
    "verse": 1,
@@ -9147,6 +11996,48 @@
     "et sedente Lot"
    ],
    "lead": "Also irregularly:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 5,
+   "verse": 11,
+   "section": 117,
+   "clause": "'decidant a cogitationibus suis' ('let them fall by their own counsels' A. and R.V., 'from their counsels' mg.) Ps. 5. 10 (11)",
+   "quotes": [
+    "decidant a cogitationibus suis",
+    "let them fall by their own counsels",
+    "from their counsels"
+   ],
+   "lead": "A, ab (= from, on the side of ; with agents, by ):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 11,
+   "verse": 5,
+   "section": 117,
+   "clause": "'labia nostra a nobis sunt' ('our lips are our own' A. and R.V., 'are with us' mg., and 'nobiscum sunt' Psalt. iuxta Hebr. ) Ps. 12. 4 (11. 5)",
+   "quotes": [
+    "labia nostra a nobis sunt",
+    "our lips are our own",
+    "are with us",
+    "nobiscum sunt"
+   ],
+   "lead": "A, ab (= from, on the side of ; with agents, by ):",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 43,
+   "verse": 17,
+   "section": 117,
+   "clause": "'a uoce exprobantis' ('for the voice of the slanderer', i. e. arising from, because of) Ps. 44. 16 (43. 17).",
+   "quotes": [
+    "a uoce exprobantis",
+    "for the voice of the slanderer"
+   ],
+   "lead": "A, ab (= from, on the side of ; with agents, by ):",
    "in": "text"
   },
   {
@@ -9304,6 +12195,20 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 44,
+   "verse": 3,
+   "section": 117,
+   "clause": "and, with negative, 'for', 'owing to': so 'differentius prae illis nomen' Hebr. 1. 4, cf. 3. 3, Ps. 45 (44). 3, II Cor. 12. 13",
+   "quotes": [
+    "for",
+    "owing to",
+    "differentius prae illis nomen"
+   ],
+   "lead": "prae = 'in comparison with'; and, with negative, 'for', 'owing to':",
+   "in": "text"
+  },
+  {
    "text": "4-kings",
    "chapter": 5,
    "verse": 2,
@@ -9351,6 +12256,16 @@
     "in pythone"
    ],
    "lead": "(3) instrumental, see Hebraisms, § 22:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 15,
+   "verse": 10,
+   "section": 117,
+   "clause": "2. 27, 31 (είς ἄδου), quoting Ps. 16 (15). 10 (where the LXX is είς ἄδην)",
+   "quotes": [],
+   "lead": "2. 27, 31 (είς ἄδου), quoting Ps. 16 (15). 10 (where the LXX is είς ἄδην); 'in domo' (ἐπὶ τὸν οὔκον) Lk. 1. 33; 'in manu factis sanctis' (manufacta Sancta ŠC) Hebr. 9. 24 (είς χειροποίητα ἄγια).",
    "in": "text"
   },
   {
@@ -9431,6 +12346,18 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 94,
+   "verse": 8,
+   "section": 124,
+   "clause": "Most frequent in the dependent clause of a complex sentence, when the verb of the main clause is in the Future, or in the Imperative: 'hodie, si uocem eius audieritis, nolite' = if ye shall (not will ) hear his voice, etc. Ps. 95 (94). 8 = Hebr. 3. 7.",
+   "quotes": [
+    "hodie, si uocem eius audieritis, nolite"
+   ],
+   "lead": "Future Perfect.",
+   "in": "text"
+  },
+  {
    "text": "judges",
    "chapter": 7,
    "verse": 17,
@@ -9438,6 +12365,18 @@
    "clause": "The English idiom often requires the Future Perfect to be translated by the Present: 'quod fecero sectamini' (as I do so shall ye do) Jud. 7. 17",
    "quotes": [
     "quod fecero sectamini"
+   ],
+   "lead": "The English idiom often requires the Future Perfect to be translated by the Present:",
+   "in": "text"
+  },
+  {
+   "text": "esther",
+   "chapter": 5,
+   "verse": 13,
+   "section": 124,
+   "clause": "'nihil me habere puto quamdiu uidero' (I think I have nothing so long as I see ) Esth. 5. 13 etc.",
+   "quotes": [
+    "nihil me habere puto quamdiu uidero"
    ],
    "lead": "The English idiom often requires the Future Perfect to be translated by the Present:",
    "in": "text"
@@ -9480,9 +12419,80 @@
    "in": "text"
   },
   {
+   "text": "2-chronicles",
+   "chapter": 6,
+   "verse": 1,
+   "section": 127,
+   "clause": "Polliceor is found with simple Infinitive in Mt. 14. 7 ('pollicitus est ei dare'), but also with ut and Subjunctive, 'pollicitus sum ut non facerem' Jud. 2. 1, cf. II Chron. 6. 1, 20, and more often absolutely or with Accusative of the Relative.",
+   "quotes": [
+    "pollicitus est ei dare",
+    "pollicitus sum ut non facerem"
+   ],
+   "lead": "(6) Infinitive with Verbs of hoping, fearing, promising, swearing (instead of Accusative and Infinitive, or ut or ne with the Subjunctive):",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 6,
+   "verse": 20,
+   "section": 127,
+   "clause": "Polliceor is found with simple Infinitive in Mt. 14. 7 ('pollicitus est ei dare'), but also with ut and Subjunctive, 'pollicitus sum ut non facerem' Jud. 2. 1, cf. II Chron. 6. 1, 20, and more often absolutely or with Accusative of the Relative.",
+   "quotes": [
+    "pollicitus est ei dare",
+    "pollicitus sum ut non facerem"
+   ],
+   "lead": "(6) Infinitive with Verbs of hoping, fearing, promising, swearing (instead of Accusative and Infinitive, or ut or ne with the Subjunctive):",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 7,
+   "verse": 10,
+   "section": 127,
+   "clause": "Similar is the use of promitto , see Tob. 7. 10, Judith 9. 11, II Kgs. (IV Reg.) 8. 19, II Chron. 21. 7. Iuro is found with the Infinitive in Hebr. 3. 18 (iurauit non introire), but also with ut , ne , quod , and the Subjunctive, or absolutely or with Accusative of the Relative.",
+   "quotes": [
+    "quod",
+    "promitto",
+    "Iuro",
+    "quod"
+   ],
+   "lead": "(6) Infinitive with Verbs of hoping, fearing, promising, swearing (instead of Accusative and Infinitive, or ut or ne with the Subjunctive):",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 9,
+   "verse": 11,
+   "section": 127,
+   "clause": "Similar is the use of promitto , see Tob. 7. 10, Judith 9. 11, II Kgs. (IV Reg.) 8. 19, II Chron. 21. 7. Iuro is found with the Infinitive in Hebr. 3. 18 (iurauit non introire), but also with ut , ne , quod , and the Subjunctive, or absolutely or with Accusative of the Relative.",
+   "quotes": [
+    "quod",
+    "promitto",
+    "Iuro",
+    "quod"
+   ],
+   "lead": "(6) Infinitive with Verbs of hoping, fearing, promising, swearing (instead of Accusative and Infinitive, or ut or ne with the Subjunctive):",
+   "in": "text"
+  },
+  {
    "text": "4-kings",
    "chapter": 8,
    "verse": 19,
+   "section": 127,
+   "clause": "Similar is the use of promitto , see Tob. 7. 10, Judith 9. 11, II Kgs. (IV Reg.) 8. 19, II Chron. 21. 7. Iuro is found with the Infinitive in Hebr. 3. 18 (iurauit non introire), but also with ut , ne , quod , and the Subjunctive, or absolutely or with Accusative of the Relative.",
+   "quotes": [
+    "quod",
+    "promitto",
+    "Iuro",
+    "quod"
+   ],
+   "lead": "(6) Infinitive with Verbs of hoping, fearing, promising, swearing (instead of Accusative and Infinitive, or ut or ne with the Subjunctive):",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 21,
+   "verse": 7,
    "section": 127,
    "clause": "Similar is the use of promitto , see Tob. 7. 10, Judith 9. 11, II Kgs. (IV Reg.) 8. 19, II Chron. 21. 7. Iuro is found with the Infinitive in Hebr. 3. 18 (iurauit non introire), but also with ut , ne , quod , and the Subjunctive, or absolutely or with Accusative of the Relative.",
    "quotes": [
@@ -9533,8 +12543,48 @@
    "in": "text"
   },
   {
+   "text": "1-chronicles",
+   "chapter": 11,
+   "verse": 24,
+   "section": 128,
+   "clause": "ἀγαπητός is rendered 'dilectissimus' Rom. 16. 8, Hebr. 6. 9, Jac. 1. 16, 2. 5 (but not 1. 19 in the Oxford edition), 'nominatissimus' I Chron. 11. 24, cf. pp. 67, 68",
+   "quotes": [
+    "dilectissimus",
+    "nominatissimus"
+   ],
+   "lead": "When so used, the Participle admits of comparison:",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 13,
+   "verse": 16,
+   "section": 128,
+   "clause": "Comparatives are 'eminentior' Judith 13. 16, 'excellentior' I Cor. 12. 31, 'honoratior' Lk. 14. 8.",
+   "quotes": [
+    "eminentior",
+    "excellentior",
+    "honoratior"
+   ],
+   "lead": "When so used, the Participle admits of comparison:",
+   "in": "text"
+  },
+  {
    "text": "numbers",
    "chapter": 16,
+   "verse": 5,
+   "section": 128,
+   "clause": "'auditum facere', 'notum facere' are frequent in the Old Test, see Num. 16. 5, Ecclus. 45. 11, 46. 20 etc., Ps. 39. 4 (38. 5) etc.",
+   "quotes": [
+    "auditum facere",
+    "notum facere"
+   ],
+   "lead": "This Participle is also used analytically, especially with habere and facere :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 38,
    "verse": 5,
    "section": 128,
    "clause": "'auditum facere', 'notum facere' are frequent in the Old Test, see Num. 16. 5, Ecclus. 45. 11, 46. 20 etc., Ps. 39. 4 (38. 5) etc.",
@@ -9754,6 +12804,19 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 5,
+   "verse": 7,
+   "section": 132,
+   "clause": "in proverbial sayings, 'homo nascitur ad laborem et auis ad uolatum (as the bird for flight) Job 5. 7. Occasionally in the New Testament, as 'erat hora tertia, et crucifixerunt eum ( when they crucified him) Mk. 15. 25 'quid uultis mihi dare, et ego eum uobis tradam' ( if I betray him to you) Mt. 26. 15",
+   "quotes": [
+    "homo nascitur ad laborem et auis ad uolatum (as the bird for flight) Job 5. 7. Occasionally in the New Testament, as",
+    "quid uultis mihi dare, et ego eum uobis tradam"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "judges",
    "chapter": 4,
    "verse": 12,
@@ -9925,6 +12988,18 @@
    "in": "text"
   },
   {
+   "text": "2-chronicles",
+   "chapter": 6,
+   "verse": 1,
+   "section": 134,
+   "clause": "'promiserat ei ut daret' II Kgs. (IV Reg.) 8. 19, cf. II Chron. 6. 1",
+   "quotes": [
+    "promiserat ei ut daret"
+   ],
+   "lead": "",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 27,
    "verse": 42,
@@ -10033,6 +13108,18 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 14,
+   "verse": 14,
+   "section": 134,
+   "clause": "'intellexit ergo Heli quia Dominus uocaret puerum' I Sam. (I Reg.) 3. 9, cf. Ps. 73. (72). 16, Jud. 15. 2, I Sam. (I Reg.) 18. 11, II Kgs. (IV Reg.) 5. 11, Job 14. 14",
+   "quotes": [
+    "intellexit ergo Heli quia Dominus uocaret puerum"
+   ],
+   "lead": "(2) After Verbs denoting some activity of the senses or mind—seeing, hearing, knowing ( Verba sentiendi ):",
+   "in": "text"
+  },
+  {
    "text": "joshua",
    "chapter": 23,
    "verse": 13,
@@ -10108,6 +13195,30 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 7,
+   "verse": 7,
+   "section": 134,
+   "clause": "In other statements: 'memento quia uentus est uita mea' Job 7. 7",
+   "quotes": [
+    "memento quia uentus est uita mea"
+   ],
+   "lead": "In other statements:",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 6,
+   "verse": 14,
+   "section": 134,
+   "clause": "'audio quod tradita est septem uiris' Tob. 6. 14",
+   "quotes": [
+    "audio quod tradita est septem uiris"
+   ],
+   "lead": "In other statements:",
+   "in": "text"
+  },
+  {
    "text": "genesis",
    "chapter": 17,
    "verse": 17,
@@ -10115,6 +13226,30 @@
    "clause": "so with putasne ? used parenthetically Gen. 17. 17, Job 17. 16, Ezek. 37. 3",
    "quotes": [
     "putasne"
+   ],
+   "lead": "In other statements:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 17,
+   "verse": 16,
+   "section": 134,
+   "clause": "so with putasne ? used parenthetically Gen. 17. 17, Job 17. 16, Ezek. 37. 3",
+   "quotes": [
+    "putasne"
+   ],
+   "lead": "In other statements:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 49,
+   "verse": 21,
+   "section": 134,
+   "clause": "'existimasti inique 1 quod ero tui similis' Ps. 50 (49). 21",
+   "quotes": [
+    "existimasti inique 1 quod ero tui similis"
    ],
    "lead": "In other statements:",
    "in": "text"
@@ -10504,6 +13639,18 @@
    "in": "text"
   },
   {
+   "text": "job",
+   "chapter": 6,
+   "verse": 28,
+   "section": 135,
+   "clause": "'uidete an mentiar' Job 6. 28",
+   "quotes": [
+    "uidete an mentiar"
+   ],
+   "lead": "Alternative Questions :",
+   "in": "text"
+  },
+  {
    "text": "1-kings",
    "chapter": 17,
    "verse": 22,
@@ -10533,6 +13680,30 @@
     "tu nostri quanta fecerit Saul et quo modo eraserit magos"
    ],
    "lead": "Quantus :",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 65,
+   "verse": 15,
+   "section": 135,
+   "clause": "'narrabo quanta fecit (Deus) animae meae' Ps. 66. 14 (65. 15)",
+   "quotes": [
+    "narrabo quanta fecit (Deus) animae meae"
+   ],
+   "lead": "Quantus :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 5,
+   "verse": 3,
+   "section": 135,
+   "clause": "Qualis : 'dicite mihi ... quae, et quales, et quantae sint ciuitates eorum' Judith 5. 3",
+   "quotes": [
+    "dicite mihi ... quae, et quales, et quantae sint ciuitates eorum"
+   ],
+   "lead": "Qualis :",
    "in": "text"
   },
   {
@@ -10581,6 +13752,78 @@
    "clause": "'petiuit animae suae ut moreretur' ib. 19. 4, cf. II Sam. (II Reg.) 12. 20, Tob. 3. 15, 4. 20, 9. 1, 12. 4, Judith 12. 5, Jon. 4. 8, Act. 7. 46, 13. 28",
    "quotes": [
     "petiuit animae suae ut moreretur"
+   ],
+   "lead": "Peto :",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 3,
+   "verse": 15,
+   "section": 137,
+   "clause": "'petiuit animae suae ut moreretur' ib. 19. 4, cf. II Sam. (II Reg.) 12. 20, Tob. 3. 15, 4. 20, 9. 1, 12. 4, Judith 12. 5, Jon. 4. 8, Act. 7. 46, 13. 28",
+   "quotes": [
+    "petiuit animae suae ut moreretur"
+   ],
+   "lead": "Peto :",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 4,
+   "verse": 20,
+   "section": 137,
+   "clause": "'petiuit animae suae ut moreretur' ib. 19. 4, cf. II Sam. (II Reg.) 12. 20, Tob. 3. 15, 4. 20, 9. 1, 12. 4, Judith 12. 5, Jon. 4. 8, Act. 7. 46, 13. 28",
+   "quotes": [
+    "petiuit animae suae ut moreretur"
+   ],
+   "lead": "Peto :",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 9,
+   "verse": 1,
+   "section": 137,
+   "clause": "'petiuit animae suae ut moreretur' ib. 19. 4, cf. II Sam. (II Reg.) 12. 20, Tob. 3. 15, 4. 20, 9. 1, 12. 4, Judith 12. 5, Jon. 4. 8, Act. 7. 46, 13. 28",
+   "quotes": [
+    "petiuit animae suae ut moreretur"
+   ],
+   "lead": "Peto :",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 12,
+   "verse": 4,
+   "section": 137,
+   "clause": "'petiuit animae suae ut moreretur' ib. 19. 4, cf. II Sam. (II Reg.) 12. 20, Tob. 3. 15, 4. 20, 9. 1, 12. 4, Judith 12. 5, Jon. 4. 8, Act. 7. 46, 13. 28",
+   "quotes": [
+    "petiuit animae suae ut moreretur"
+   ],
+   "lead": "Peto :",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 12,
+   "verse": 5,
+   "section": 137,
+   "clause": "'petiuit animae suae ut moreretur' ib. 19. 4, cf. II Sam. (II Reg.) 12. 20, Tob. 3. 15, 4. 20, 9. 1, 12. 4, Judith 12. 5, Jon. 4. 8, Act. 7. 46, 13. 28",
+   "quotes": [
+    "petiuit animae suae ut moreretur"
+   ],
+   "lead": "Peto :",
+   "in": "text"
+  },
+  {
+   "text": "tobit",
+   "chapter": 5,
+   "verse": 19,
+   "section": 137,
+   "clause": "with ne : 'peto ne irascaris' Tob. 5. 19.",
+   "quotes": [
+    "peto ne irascaris"
    ],
    "lead": "Peto :",
    "in": "text"
@@ -10696,6 +13939,18 @@
    "in": "text"
   },
   {
+   "text": "2-chronicles",
+   "chapter": 18,
+   "verse": 2,
+   "section": 137,
+   "clause": "Persuadeo (rare): 'persuasitque illi ut ascenderet' II Chron. 18. 2",
+   "quotes": [
+    "persuasitque illi ut ascenderet"
+   ],
+   "lead": "Persuadeo (rare):",
+   "in": "text"
+  },
+  {
    "text": "judges",
    "chapter": 14,
    "verse": 15,
@@ -10718,9 +13973,33 @@
    "in": "text"
   },
   {
+   "text": "2-chronicles",
+   "chapter": 35,
+   "verse": 2,
+   "section": 137,
+   "clause": "Hortor : 'hortatusque est eos ut ministrarent' II Chron. 35. 2, cf. II Mac. 13. 12",
+   "quotes": [
+    "hortatusque est eos ut ministrarent"
+   ],
+   "lead": "Hortor :",
+   "in": "text"
+  },
+  {
    "text": "judges",
    "chapter": 11,
    "verse": 14,
+   "section": 137,
+   "clause": "Impero (rare): 'imperauit eis ut dicerent' Jud. 11. 14, cf. Esth. 8. 11.",
+   "quotes": [
+    "imperauit eis ut dicerent"
+   ],
+   "lead": "Impero (rare):",
+   "in": "text"
+  },
+  {
+   "text": "esther",
+   "chapter": 8,
+   "verse": 11,
    "section": 137,
    "clause": "Impero (rare): 'imperauit eis ut dicerent' Jud. 11. 14, cf. Esth. 8. 11.",
    "quotes": [
@@ -10937,6 +14216,78 @@
    "in": "text"
   },
   {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 3,
+   "section": 138,
+   "clause": "'quanta audiuimus et cognouimus ea' Ps. 78 (77). 3, cf. 5",
+   "quotes": [
+    "quanta audiuimus et cognouimus ea"
+   ],
+   "lead": "Quicumque occurs frequently:",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 77,
+   "verse": 5,
+   "section": 138,
+   "clause": "'quanta audiuimus et cognouimus ea' Ps. 78 (77). 3, cf. 5",
+   "quotes": [
+    "quanta audiuimus et cognouimus ea"
+   ],
+   "lead": "Quicumque occurs frequently:",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 6,
+   "verse": 13,
+   "section": 142,
+   "clause": "Future perfect, = cum , when, 'dum uicerit filios Israel' Judith 6. 13, cf. 6.",
+   "quotes": [
+    "dum uicerit filios Israel"
+   ],
+   "lead": "(i) Indicative:",
+   "in": "text"
+  },
+  {
+   "text": "judith",
+   "chapter": 6,
+   "verse": 6,
+   "section": 142,
+   "clause": "Future perfect, = cum , when, 'dum uicerit filios Israel' Judith 6. 13, cf. 6.",
+   "quotes": [
+    "dum uicerit filios Israel"
+   ],
+   "lead": "(i) Indicative:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 32,
+   "verse": 12,
+   "section": 143,
+   "clause": "very rare in the Old Testament, but 'donec putabam' (as long as I thought) Job 32. 12, cf. Ezek. 28. 15, Dan. 2. 34, 4. 5.",
+   "quotes": [
+    "donec putabam"
+   ],
+   "lead": "(i) Indicative of Past event:",
+   "in": "text"
+  },
+  {
+   "text": "job",
+   "chapter": 19,
+   "verse": 4,
+   "section": 143,
+   "clause": "(i) with Indicative: only once in the Old Test., 'et si ignoraui, mecum erit ignorantia' Job 19. 4",
+   "quotes": [
+    "et si ignoraui, mecum erit ignorantia"
+   ],
+   "lead": "(i) with Indicative:",
+   "in": "text"
+  },
+  {
    "text": "judges",
    "chapter": 15,
    "verse": 7,
@@ -10958,6 +14309,18 @@
     "nisi asina declinasset de uia"
    ],
    "lead": "(ii) Subjunctive:",
+   "in": "text"
+  },
+  {
+   "text": "2-chronicles",
+   "chapter": 6,
+   "verse": 39,
+   "section": 143,
+   "clause": "not with Verb, 'dimittas populo tuo, quamuis peccatori' II Chron. 6. 39",
+   "quotes": [
+    "dimittas populo tuo, quamuis peccatori"
+   ],
+   "lead": "quamuis = although:",
    "in": "text"
   },
   {
@@ -11010,6 +14373,18 @@
     "nullus te prohibere potuit quin . . . sepelias"
    ],
    "lead": "",
+   "in": "text"
+  },
+  {
+   "text": "psalms",
+   "chapter": 93,
+   "verse": 15,
+   "section": 143,
+   "clause": "'quoad usque iustitia conuertatur in iudicium' Ps. 94 (93). 15 etc.",
+   "quotes": [
+    "quoad usque iustitia conuertatur in iudicium"
+   ],
+   "lead": "(i) Indicative of past event:",
    "in": "text"
   },
   {

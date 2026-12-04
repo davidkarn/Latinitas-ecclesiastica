@@ -32,6 +32,15 @@ BOOKS = {
     "Liber Secundus Regum": ("2Kings", "2Rg"),
     "Liber Tertius Regum": ("3Kings", "3Rg"),
     "Liber Quartus Regum": ("4Kings", "4Rg"),
+    "Liber Primus Paralipomenon": ("1Chronicles", "1Par"),
+    "Liber Secundus Paralipomenon": ("2Chronicles", "2Par"),
+    "Liber Esdræ": ("Ezra", "Esr"),
+    "Liber Nehemiæ": ("Nehemiah", "Neh"),
+    "Liber Tobiæ": ("Tobit", "Tob"),
+    "Liber Judith": ("Judith", "Jdt"),
+    "Liber Esther": ("Esther", "Est"),
+    "Liber Job": ("Job", "Job"),
+    "Liber Psalmorum": ("Psalms", "Ps"),           # the recording stops at Psalm 108
 }
 SR = 16000
 PAD_PRE, PAD_POST = 0.25, 0.45  # seconds of padding around each verse (capped at midpoint of gap)
@@ -131,7 +140,18 @@ def process(mp3, model, tokenizer, aligner):
     book = BOOKS[title_book][0]
     verses = [v for v in load_book(title_book) if c0 <= v["chapter"] <= c1]
     print(f"== {mp3.name}: {title} ({len(verses)} verses)", flush=True)
+    align_part(mp3, verses, book, OUT_DIR, model, tokenizer, group=lambda v: v["chapter"],
+               meta={"title": title, "book": book, "chapters": [c0, c1],
+                     "text_source": "Clementine Vulgate (vulsearch.sourceforge.net, via github.com/BibleGet-I-O/Clementine-Vulgate)"},
+               tags={"artist": "Vulgata Clementina", "album": "Biblia Sacra"})
 
+
+def align_part(mp3, verses, book, out_dir, model, tokenizer, group, meta, tags, anchors=None):
+    """Align `verses` (dicts with chapter, verse, text, words; optional ref) to one audio part and cut a clip per
+    verse into out_dir/book/, writing out_dir/<part>.json. Each run of verses with the same group(v) (a chapter,
+    a section of a work) is aligned in its own window between Whisper anchors, with wildcards at both ends
+    to absorb what is read between them (headings, announcements, LibriVox intros)."""
+    mp3 = pathlib.Path(mp3)
     wav = decode(mp3, SR)
     dur = len(wav) / SR
     emission, spf = compute_emissions(model, wav)
@@ -139,12 +159,13 @@ def process(mp3, model, tokenizer, aligner):
 
     # flatten reference words, remember (verse idx, word idx)
     flat = [(vi, wi, w) for vi, v in enumerate(verses) for wi, w in enumerate(v["words"])]
-    anchors = whisper_anchors(mp3.stem, [w for _, _, w in flat])
+    if anchors is None:
+        anchors = whisper_anchors(mp3.stem, [w for _, _, w in flat])
     print(f"   whisper anchors: {len(anchors)}/{len(flat)} words", flush=True)
 
     word_times = {}  # (vi, wi) -> (start, end, score)
-    for ch in range(c0, c1 + 1):
-        idx = [i for i, (vi, _, _) in enumerate(flat) if verses[vi]["chapter"] == ch]
+    for ch in dict.fromkeys(group(v) for v in verses):   # groups in reading order
+        idx = [i for i, (vi, _, _) in enumerate(flat) if group(verses[vi]) == ch]
         a, b = idx[0], idx[-1] + 1
         prev = [anchors[i][1] for i in anchors if i < a]
         nxt = [anchors[i][0] for i in anchors if i >= b]
@@ -159,7 +180,7 @@ def process(mp3, model, tokenizer, aligner):
         spans = torchaudio.functional.merge_tokens(ali[0], scores[0].exp())
         spans = spans[1:-1] if len(spans) == len(tokens) else None
         if spans is None:
-            raise RuntimeError(f"chapter {ch}: alignment produced wrong span count")
+            raise RuntimeError(f"{ch}: alignment produced wrong span count")
         k = 0
         for i, w in zip(range(a, b), words):
             if not w:
@@ -170,16 +191,16 @@ def process(mp3, model, tokenizer, aligner):
             e = (f0 + sp[-1].end) * spf
             sc = float(sum(x.score * (x.end - x.start) for x in sp) / sum(x.end - x.start for x in sp))
             word_times[flat[i][:2]] = (s, e, sc)
-        print(f"   ch {ch}: window {t0:7.1f}-{t1:7.1f}s, {len(keep)} words", flush=True)
+        print(f"   {ch}: window {t0:7.1f}-{t1:7.1f}s, {len(keep)} words", flush=True)
 
     # verse spans and cut points
     spans_v = []
     for vi, v in enumerate(verses):
         ts = [word_times[(vi, wi)] for wi in range(len(v["words"])) if (vi, wi) in word_times]
         spans_v.append((ts[0][0], ts[-1][1]))
-    book_dir = OUT_DIR / book
+    book_dir = out_dir / book
     book_dir.mkdir(parents=True, exist_ok=True)
-    full = OUT_DIR.parent / "work_full.wav"
+    full = out_dir.parent / "work_full.wav"
     decode(mp3, 44100, out=full)  # exact-seek source for cutting
 
     meta_verses = []
@@ -193,10 +214,11 @@ def process(mp3, model, tokenizer, aligner):
             ce = min(ce, (e + spans_v[vi + 1][0]) / 2)
         cs, ce = max(0.0, cs), min(dur, ce)
         name = f"{book}_{v['chapter']:02d}_{v['verse']:02d}.mp3"
+        ref = f"{book} {v.get('ref') or str(v['chapter']) + ':' + str(v['verse'])}"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cs:.3f}", "-to", f"{ce:.3f}", "-i", str(full),
                         "-c:a", "libmp3lame", "-b:a", "128k",
-                        "-metadata", f"title={book} {v['chapter']}:{v['verse']}",
-                        "-metadata", "artist=Vulgata Clementina", "-metadata", "album=Biblia Sacra",
+                        "-metadata", f"title={ref}",
+                        *[x for k, val in tags.items() for x in ("-metadata", f"{k}={val}")],
                         str(book_dir / name)], check=True)
         words = []
         for wi, w in enumerate(v["words"]):
@@ -206,7 +228,7 @@ def process(mp3, model, tokenizer, aligner):
                           "end": round(t[1] - cs, 3) if t else None,
                           "confidence": round(t[2], 3) if t else None})
         meta_verses.append({
-            "ref": f"{book} {v['chapter']}:{v['verse']}", "book": book,
+            "ref": ref, "book": book,
             "chapter": v["chapter"], "verse": v["verse"], "text": v["text"],
             "audio_file": f"{book}/{name}",
             "duration": round(ce - cs, 3),
@@ -215,15 +237,15 @@ def process(mp3, model, tokenizer, aligner):
         })
     full.unlink()
 
-    meta = {
-        "source_audio": mp3.name, "title": title, "book": book, "chapters": [c0, c1],
-        "text_source": "Clementine Vulgate (vulsearch.sourceforge.net, via github.com/BibleGet-I-O/Clementine-Vulgate)",
+    meta_out = {
+        "source_audio": mp3.name, **{k: x for k, x in meta.items() if k != "text_source"},
+        "text_source": meta["text_source"],
         "notes": "Word start/end times are seconds from the start of the verse's audio_file. "
                  "source_start/source_end locate the verse clip in source_audio. "
                  "Timings from forced alignment (torchaudio MMS_FA); confidence is the mean aligner probability.",
         "verses": meta_verses,
     }
-    (OUT_DIR / f"{mp3.stem}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out_dir / f"{mp3.stem}.json").write_text(json.dumps(meta_out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # sanity check: aligned verse starts vs. Whisper anchors on the verse's first word
     off = []

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ChapterFile, GrammarNote, TextIndex, Token, Verse } from "../../src/api/index.ts";
+import { GRAMMARS, isGrammarId, type ChapterFile, type GrammarId, type GrammarNote, type TextIndex, type Token, type Verse } from "../../src/api/index.ts";
 import { getChapter, getTextIndex } from "./api.ts";
 import { loadPosition, savePosition } from "./position.ts";
-import { TopBar } from "./Contents.tsx";
+import { groups, TopBar } from "./Contents.tsx";
 import { VerseNotesPopup } from "./GrammarNotes.tsx";
 import { GrammarPage } from "./GrammarPage.tsx";
 import { PlayerBar } from "./PlayerBar.tsx";
@@ -36,11 +36,19 @@ function startingPoint(): { route: Route; resumeVerse?: number } {
   return { route, ...(here && saved.verse !== undefined ? { resumeVerse: saved.verse } : {}) };
 }
 
-/** undefined: reading a text; null: the grammar's start; n: § n */
-function parseGrammar(): number | null | undefined {
-  const m = /^\/grammar(?:\/(\d+))?\/?$/.exec(location.pathname);
-  return m ? (m[1] ? Number(m[1]) : null) : undefined;
+/** A grammar open at a section (null: its start) */
+export interface GrammarAt { id: GrammarId; section: number | null }
+
+/** /grammar/23 is Plater & White's § 23 (the first grammar, whose links predate the others); /grammar/arts/12 is
+ *  section 12 of Arts. undefined: reading a text. */
+function parseGrammar(): GrammarAt | undefined {
+  const m = /^\/grammar(?:\/([a-z]+))?(?:\/(\d+))?\/?$/.exec(location.pathname);
+  if (!m) return undefined;
+  const id = m[1] ?? "vulgate";
+  return isGrammarId(id) ? { id, section: m[2] ? Number(m[2]) : null } : undefined;
 }
+const grammarUrl = ({ id, section }: GrammarAt) =>
+  `/grammar${id === "vulgate" ? "" : `/${id}`}${section !== null ? `/${section}` : ""}`;
 
 function readFlag(name: string): boolean {
   try { return localStorage.getItem(name) !== "0"; } catch { return true; }
@@ -96,13 +104,15 @@ export function App() {
 
   const text = index?.texts.find(t => t.id === route.text);
   const chapters = text?.chapters.map(c => c.chapter) ?? [];
-  // Previous/next run on across books: Genesis 50 → Exodus 1
-  const all = index?.texts.flatMap(t => t.chapters.map(c => ({ text: t.id, title: t.title, chapter: c.chapter }))) ?? [];
+  const unit = text?.unit ?? "Chapter";   // "Psalm" in the Psalms, "Book" in the works
+  // Previous/next run on across books of one collection (Genesis 50 → Exodus 1), not from the Bible into Boethius
+  const all = index?.texts.filter(t => t.group === text?.group)
+    .flatMap(t => t.chapters.map(c => ({ text: t.id, title: t.title, chapter: c.chapter }))) ?? [];
   const pos = all.findIndex(r => r.text === route.text && r.chapter === route.chapter);
   const prev = pos > 0 ? all[pos - 1] : undefined;
   const next = pos >= 0 && pos < all.length - 1 ? all[pos + 1] : undefined;
   const label = (r: { text: string; title: string; chapter: number }) =>
-    r.text === route.text ? `Chapter ${r.chapter}` : `${r.title} ${r.chapter}`;
+    r.text === route.text ? `${unit} ${r.chapter}` : `${r.title} ${r.chapter}`;
 
   const go = useCallback((r: Route) => {
     history.pushState(null, "", `/${r.text}/${r.chapter}`);
@@ -112,14 +122,19 @@ export function App() {
 
   // Grammar pages opened from the reader count their depth, so "back" returns to the reader in one step
   const readerScroll = useRef(0);
-  const openGrammar = useCallback((section: number) => {
+  const openGrammar = useCallback((id: GrammarId, section: number | null) => {
     const depth = (history.state as { grammarDepth?: number } | null)?.grammarDepth ?? 0;
     if (grammarAt === undefined) readerScroll.current = scrollY;
-    history.pushState({ grammarDepth: grammarAt === undefined ? 1 : depth + (depth ? 1 : 0) }, "", `/grammar/${section}`);
+    const at = { id, section };
+    history.pushState({ grammarDepth: grammarAt === undefined ? 1 : depth + (depth ? 1 : 0) }, "", grammarUrl(at));
     setSelection(null);
     if (audio.playing) audio.toggle();
-    setGrammarAt(section);
+    setGrammarAt(at);
   }, [audio, grammarAt]);
+  // The text's own grammar (Arts for the Confessions), else Plater & White
+  const mainGrammar = (text?.grammars[0] ?? "vulgate") as GrammarId;
+  const grammarIds = [...new Set(index?.texts.flatMap(t => t.grammars) ?? [])].filter(isGrammarId);
+  const openNote = useCallback((n: GrammarNote) => openGrammar(isGrammarId(n.grammar) ? n.grammar : "vulgate", n.section), [openGrammar]);
   const leaveGrammar = useCallback(() => {
     const depth = (history.state as { grammarDepth?: number } | null)?.grammarDepth;
     if (depth) history.go(-depth);
@@ -200,7 +215,7 @@ export function App() {
   }, [current, cue, start]);
 
   if (grammarAt !== undefined) {
-    return <GrammarPage section={grammarAt} onOpen={openGrammar} onBack={leaveGrammar}
+    return <GrammarPage id={grammarAt.id} section={grammarAt.section} onOpen={s => openGrammar(grammarAt.id, s)} onBack={leaveGrammar}
       backLabel={`${text?.title ?? "Back"} ${route.chapter}`} />;
   }
 
@@ -212,7 +227,7 @@ export function App() {
         English
       </button>
       <button className="toggle" role="switch" aria-checked={showNotes} onClick={toggleNotes}
-        title="Mark words the Grammar of the Vulgate comments on (G)">
+        title="Mark words the grammars comment on (G)">
         <span className="toggle-track" aria-hidden="true"><span className="toggle-thumb" /></span>
         Grammar
       </button>
@@ -221,7 +236,8 @@ export function App() {
 
   return (
     <>
-      <TopBar visible={scrolled} texts={index?.texts} route={route} onGo={go} onOpenGrammar={() => openGrammar(1)}>
+      <TopBar visible={scrolled} texts={index?.texts} route={route} onGo={go} grammars={grammarIds}
+        onOpenGrammar={id => openGrammar(id, null)}>
         {switches}
       </TopBar>
       <header className="masthead" ref={masthead}>
@@ -229,7 +245,8 @@ export function App() {
           {text?.aka && <span className="book-aka">{text.aka} {route.chapter}</span>}</h1>
         <div className="masthead-tools">
         {switches}
-        <a className="grammar-link" href="/grammar" onClick={e => { e.preventDefault(); openGrammar(1); }}>§ Grammar</a>
+        <a className="grammar-link" href={grammarUrl({ id: mainGrammar, section: null })} title={GRAMMARS[mainGrammar].title}
+          onClick={e => { e.preventDefault(); openGrammar(mainGrammar, null); }}>§ Grammar</a>
         {index && index.texts.length > 1 && (
           <label className="chapter-select">
             <span className="visually-hidden">Book</span>
@@ -237,15 +254,19 @@ export function App() {
               const t = index.texts.find(x => x.id === e.target.value);
               if (t?.chapters[0]) go({ text: t.id, chapter: t.chapters[0].chapter });
             }}>
-              {index.texts.map(t => <option key={t.id} value={t.id}>{t.aka ? `${t.title} (${t.aka})` : t.title}</option>)}
+              {groups(index.texts).map(([group, ts]) => (
+                <optgroup key={group} label={group}>
+                  {ts.map(t => <option key={t.id} value={t.id}>{t.aka ? `${t.title} (${t.aka})` : t.title}</option>)}
+                </optgroup>
+              ))}
             </select>
           </label>
         )}
         {chapters.length > 0 && (
           <label className="chapter-select">
-            <span className="visually-hidden">Chapter</span>
+            <span className="visually-hidden">{unit}</span>
             <select value={route.chapter} onChange={e => go({ text: route.text, chapter: Number(e.target.value) })}>
-              {chapters.map(c => <option key={c} value={c}>Chapter {c}</option>)}
+              {chapters.map(c => <option key={c} value={c}>{unit} {c}</option>)}
             </select>
           </label>
         )}
@@ -273,6 +294,7 @@ export function App() {
         playing={audio.playing}
         verse={current && audio.verseIndex >= 0 ? current.verses[audio.verseIndex]?.verse : undefined}
         verseCount={current?.verses.length}
+        verseWord={text?.unit === "Book" ? "Section" : "Verse"}
         canPlay={!!current?.verses.some(v => v.audio)}
         onToggle={audio.toggle}
         prev={prev && label(prev)}
@@ -288,7 +310,7 @@ export function App() {
           anchor={selection.anchor}
           words={current.words}
           notes={showNotes ? selection.notes : []}
-          onOpenGrammar={openGrammar}
+          onOpenGrammar={openNote}
           onClose={closePopup}
         />
       )}
@@ -298,7 +320,7 @@ export function App() {
           title={selection.verse.ref}
           notes={selection.verse.notes?.filter(n => !n.tokens.length) ?? []}
           anchor={selection.anchor}
-          onOpen={openGrammar}
+          onOpen={openNote}
           onClose={closePopup}
         />
       )}

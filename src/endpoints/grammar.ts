@@ -1,34 +1,45 @@
 /**
- * grammar.json, plus notes from Plater & White's Grammar of the Vulgate attached to verses:
- *   - "cited": the grammar cites the verse; the Latin it quotes is matched to the verse's words
- *   - "construction": a construction the grammar describes, found by pattern wherever it occurs
+ * The grammars (GRAMMARS), whole, plus their notes attached to verses:
+ *   - "cited": the grammar cites the verse (Plater & White) or a chapter of the Confessions (Arts, who cites
+ *     "Conf. 1, 7"); the Latin it quotes is matched to the words, and for a chapter picks out the unit
+ *   - "construction": a construction Plater & White describe, found by pattern wherever it occurs
  * Every note quotes the book; the reader links to the whole section.
- * Input: resources/text/plater_white/grammar.json (scripts/convert_grammar.py).
+ * Input: resources/text/plater_white/grammar.json (scripts/convert_grammar.py), resources/text/arts/grammar.json
+ * (scripts/convert_arts.py).
  */
 import fs from "node:fs";
 import path from "node:path";
-import { lookupKey, paths, type GrammarFile, type GrammarNote, type Token } from "../api/index.ts";
+import { lookupKey, paths, type GrammarFile, type GrammarId, type GrammarNote, type Token } from "../api/index.ts";
 import type { Output } from "../lib/output.ts";
 
-const FILE = path.resolve(import.meta.dirname, "../../resources/text/plater_white/grammar.json");
+const RES = path.resolve(import.meta.dirname, "../../resources/text");
+const FILES: Record<GrammarId, { file: string; script: string }> = {
+  vulgate: { file: path.join(RES, "plater_white/grammar.json"), script: "scripts/convert_grammar.py" },
+  arts: { file: path.join(RES, "arts/grammar.json"), script: "scripts/convert_arts.py" },
+};
 
 interface Citation {
-  text: string; chapter: number; verse: number; section: number;
+  /** A verse (Plater & White), or a numbered section of the Confessions, "1.7.11" (Arts, who cites the chapter,
+   *  "Conf. 1, 7": scripts/convert_arts.py finds the section with the words of his example) */
+  text: string; chapter: number; verse?: number; ref?: string; section: number;
   clause: string; quotes: string[]; lead: string; in: "text" | "footnote";
 }
-export interface Grammar extends GrammarFile { citations: Citation[] }
+export interface Grammar extends GrammarFile { id: GrammarId; citations: Citation[] }
 
-export function loadGrammar(): Grammar | undefined {
-  if (!fs.existsSync(FILE)) {
-    console.warn(`${FILE} not found: run python3 -I scripts/convert_grammar.py; skipping grammar notes`);
-    return undefined;
-  }
-  return JSON.parse(fs.readFileSync(FILE, "utf8")) as Grammar;
+/** The grammars that have been converted; the rest are skipped with a warning */
+export function loadGrammars(): Grammar[] {
+  return (Object.entries(FILES) as [GrammarId, (typeof FILES)[GrammarId]][]).flatMap(([id, { file, script }]) => {
+    if (!fs.existsSync(file)) {
+      console.warn(`${file} not found: run python3 -I ${script}; skipping the ${id} grammar`);
+      return [];
+    }
+    return [JSON.parse(fs.readFileSync(file, "utf8")) as Grammar];
+  });
 }
 
 export function writeGrammar(out: Output, g: Grammar) {
   const { citations: _, ...file } = g;
-  out.json(paths.grammar(), file satisfies GrammarFile);
+  out.json(paths.grammar(g.id), file satisfies GrammarFile);
 }
 
 const plain = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
@@ -120,6 +131,10 @@ const finite = (t: Tok | undefined) => !!t && t.pos === "verb" && ["first-person
 
 interface Rule {
   id: string;
+  /** Also looked for in the works (Augustine, Boethius): only constructions that hold in their Latin, and the
+   *  matches there that do (a function keeps or drops each match). Most of the patterns are Hebraisms that
+   *  classical-style Latin only seems to have: "in memoriam" isn't factitive in, "non omnia" is "not all". */
+  inWorks?: true | ((t: Tok[], idx: number[]) => boolean);
   section: number;
   label: string;
   /** Excerpt from the section: [from, to] snippets of one paragraph, inclusive ("to" omitted = to the end) */
@@ -178,7 +193,7 @@ const RULES: Rule[] = [
     }),
   },
   {
-    id: "ecce", section: 108, label: "Nominative after ecce",
+    id: "ecce", section: 108, label: "Nominative after ecce", inWorks: true,
     excerpt: [["A similar use of the nominative is found after ecce", "Isa. 8. 18."]],
     match: t => t.flatMap((x, i) => {
       if (x.key !== "ecce" || x.pause) return [];
@@ -188,7 +203,7 @@ const RULES: Rule[] = [
     }),
   },
   {
-    id: "coram", section: 117, label: "coram = before, in the presence of",
+    id: "coram", section: 117, label: "coram = before, in the presence of", inWorks: true,
     excerpt: [["coram = ", "Old Test."]],
     match: t => t.flatMap((x, i) => x.key === "coram" ? [[i]] : []),
   },
@@ -238,6 +253,8 @@ const RULES: Rule[] = [
   },
   {
     id: "verba-sentiendi", section: 134, label: "quod / quia after verbs of seeing and knowing",
+    // "scio quod de me nescio" is a relative clause: in the works only quia and quoniam are sure
+    inWorks: (t, idx) => idx.some(i => t[i]!.key === "quia" || t[i]!.key === "quoniam"),
     excerpt: [["(2) After Verbs denoting some activity of the senses", "( Verba sentiendi )"],
       ["Sometimes the Subject of the Subordinate Clause", "Gen. 1. 4"], ["The Old Testament, as may be seen", "prefers the Subjunctive."]],
     match: t => t.flatMap((x, i) => {
@@ -264,7 +281,27 @@ function tidyClause(c: string): string {
   return t.replace(/^[\s,;:.]+/, "").trim();
 }
 
+/** Where a note would go: a verse of the Vulgate, or a unit of a work */
+export interface NoteSite {
+  text: string;
+  chapter: number;
+  verse: number;
+  /** The unit's numbered section, in works cited "book.chapter.section" (the Confessions: "1.7.11") */
+  ref?: string;
+  /** The unit is one piece of a section split in several (1.10.16, 1.10.16b): a citation of the section goes to
+   *  the piece with the words it quotes */
+  piece?: boolean;
+  /** A work, not the Vulgate: only constructions marked inWorks are looked for */
+  work?: boolean;
+  latin: string;
+  tokens: Token[];
+  /** Shared across a chapter, for once-per-chapter rules */
+  seen: Set<string>;
+}
+
 export class GrammarNotes {
+  readonly id: GrammarId;
+  private rules: Rule[];
   private bySection = new Map<number, string[]>();      // plain paragraphs of each section
   private topic = new Map<number, string>();
   private cited = new Map<string, Citation[]>();
@@ -272,15 +309,17 @@ export class GrammarNotes {
   counts = { cited: 0, citedMatched: 0, construction: 0 };
 
   constructor(g: Grammar) {
+    this.id = g.id;
+    this.rules = g.id === "vulgate" ? RULES : [];   // the constructions are Plater & White's
     for (const s of g.sections) {
       this.topic.set(s.n, s.topic);
       this.bySection.set(s.n, [...s.blocks.map(b => plain(b.html)), ...s.footnotes.map(plain)]);
     }
     for (const c of g.citations) {
-      const k = `${c.text}:${c.chapter}:${c.verse}`;
+      const k = c.verse !== undefined ? `${c.text}:${c.chapter}:${c.verse}` : `${c.text}:${c.ref}`;
       (this.cited.get(k) ?? this.cited.set(k, []).get(k)!).push(c);
     }
-    for (const r of RULES) this.excerpts.set(r.id, r.excerpt.map(([from, to]) => this.find(r.section, from, to)).join(" … "));
+    for (const r of this.rules) this.excerpts.set(r.id, r.excerpt.map(([from, to]) => this.find(r.section, from, to)).join(" … "));
   }
 
   /** Text of a section from `from` through `to`; throws if the OCR text no longer contains them */
@@ -296,9 +335,10 @@ export class GrammarNotes {
     throw new Error(`grammar § ${section}: excerpt "${rawFrom}" … "${rawTo ?? ""}" not found`);
   }
 
-  /** Notes for one verse. `seen` is shared across a chapter (for once-per-chapter rules). */
-  notesFor(text: string, chapter: number, verse: number, latin: string, tokens: Token[], seen: Set<string>): GrammarNote[] {
+  /** Notes for one verse or unit */
+  notesFor({ text, chapter, verse, ref, piece, work, latin, tokens, seen }: NoteSite): GrammarNote[] {
     const notes: GrammarNote[] = [];
+    const grammar = this.id;
     const words = tokens.map(t => norm(t.text));
     const lemmas = tokens.map(t => norm(t.wordId?.split(":")[0] ?? ""));
     // A single cited word ("facies") also matches its other forms in the verse ("faciem")
@@ -309,22 +349,35 @@ export class GrammarNotes {
       return lemmas.flatMap((l, i) => (l && l === k ? [i] : []));
     };
 
-    for (const c of this.cited.get(`${text}:${chapter}:${verse}`) ?? []) {
-      const idx = [...new Set(c.quotes.flatMap(locate))].sort((a, b) => a - b);
+    const cited = [
+      ...(this.cited.get(`${text}:${chapter}:${verse}`) ?? []),
+      ...(ref !== undefined ? this.cited.get(`${text}:${ref}`) ?? [] : []),
+    ];
+    for (const c of cited) {
+      // In a piece of a split section, a quotation must be mostly here: a word or two of it recurs elsewhere
+      const quoteHere = (q: string) => {
+        const idx = locate(q);
+        const n = q.split(/\s+/).filter(w => norm(w)).length;
+        return !piece || idx.length >= Math.max(1, Math.ceil(n * 0.6)) ? idx : [];
+      };
+      const idx = [...new Set(c.quotes.flatMap(quoteHere))].sort((a, b) => a - b);
+      if (piece && !idx.length) continue;   // another piece of the section has it
       const clause = tidyClause(c.clause);
       const lead = c.lead && !clause.includes(c.lead) && !/^[\d(.,;]/.test(c.lead) ? `${c.lead} ` : "";
       let body = `${lead}${clause}`.trim();
       if (body.length > 480) body = `${body.slice(0, 477).replace(/\s+\S*$/, "")}…`;
       const same = notes.find(n => n.section === c.section && n.text === body);
       if (same) { same.tokens = [...new Set([...same.tokens, ...idx])].sort((a, b) => a - b); continue; }
-      notes.push({ section: c.section, topic: this.topic.get(c.section) ?? "", text: body, tokens: idx, source: "cited" });
+      notes.push({ grammar, section: c.section, topic: this.topic.get(c.section) ?? "", text: body, tokens: idx, source: "cited" });
       this.counts.cited++;
       if (idx.length) this.counts.citedMatched++;
     }
 
     const t = toks(tokens, latin);
-    for (const r of RULES) {
+    for (const r of this.rules) {
+      if (work && !r.inWorks) continue;
       for (const idx of r.match(t)) {
+        if (work && typeof r.inWorks === "function" && !r.inWorks(t, idx)) continue;
         if (r.oncePerChapter) {
           const k = r.id;   // e.g. one note on Hebrew names per chapter, on the first one
           if (seen.has(k)) continue;
@@ -337,7 +390,7 @@ export class GrammarNotes {
           continue;
         }
         if (notes.some(n => n.section === r.section && n.tokens.some(i => idx.includes(i)))) continue;
-        notes.push({ section: r.section, topic: this.topic.get(r.section) ?? "", label: r.label,
+        notes.push({ grammar, section: r.section, topic: this.topic.get(r.section) ?? "", label: r.label,
           text: this.excerpts.get(r.id)!, tokens: idx, source: "construction" });
         this.counts.construction++;
       }

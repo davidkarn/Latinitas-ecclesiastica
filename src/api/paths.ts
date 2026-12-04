@@ -8,8 +8,9 @@ export const paths = {
   formShard: (prefix: string) => `forms/${prefix || "_"}.json`,
   texts: () => "texts/index.json",
   chapter: (text: string, chapter: number) => `texts/${text}/${chapter}.json`,
-  /** Plater & White, A Grammar of the Vulgate: every section, for the grammar reader */
-  grammar: () => "grammar.json",
+  /** A grammar, whole, for the grammar reader: Plater & White's at grammar.json (where it always was), others
+   *  at grammar/<id>.json */
+  grammar: (id: string = "vulgate") => (id === "vulgate" ? "grammar.json" : `grammar/${id}.json`),
   /** Audio files keep their source-relative path, e.g. "audio/vulgate/Genesis/Genesis_01_01.mp3" */
   audio: (rel: string) => `audio/${rel}`,
 };

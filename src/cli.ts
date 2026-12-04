@@ -7,9 +7,9 @@
  */
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { API_VERSION, lookupKey, paths, type Manifest } from "./api/index.ts";
+import { API_VERSION, GRAMMARS, lookupKey, paths, type Manifest } from "./api/index.ts";
 import { generateForms } from "./endpoints/forms.ts";
-import { GrammarNotes, loadGrammar, writeGrammar } from "./endpoints/grammar.ts";
+import { GrammarNotes, loadGrammars, writeGrammar } from "./endpoints/grammar.ts";
 import { generateTexts, loadTexts, wantedForms } from "./endpoints/texts.ts";
 import { generateWords, type FormRec } from "./endpoints/words.ts";
 import { Buckets, Output } from "./lib/output.ts";
@@ -55,13 +55,15 @@ try {
   step("forms");
   const formsOut = generateForms(out, forms, idFor, wantedForms(texts));
   step("grammar");
-  const grammar = loadGrammar();
-  const notes = grammar && new GrammarNotes(grammar);
-  if (grammar) writeGrammar(out, grammar);
+  const grammars = loadGrammars();
+  for (const g of grammars) writeGrammar(out, g);
+  const notes = grammars.map(g => new GrammarNotes(g));
   step("texts");
   const textCounts = generateTexts(out, texts, formsOut.wanted, words.summaries, words.weights, notes);
-  const noteCounts = notes ? { grammarNotesCited: notes.counts.cited, grammarNotesCitedOnWords: notes.counts.citedMatched,
-    grammarNotesConstruction: notes.counts.construction } : {} as Record<string, number>;
+  const noteCounts = Object.fromEntries(notes.flatMap(n => [
+    [`grammarNotesCited_${n.id}`, n.counts.cited], [`grammarNotesCitedOnWords_${n.id}`, n.counts.citedMatched],
+    [`grammarNotesConstruction_${n.id}`, n.counts.construction],
+  ]));
 
   const manifest: Manifest = {
     apiVersion: API_VERSION,
@@ -71,8 +73,7 @@ try {
     sources: [
       ...SOURCES,
       { name: "Deferrari, A Lexicon of St. Thomas Aquinas", url: "", license: "unverified: check copyright before publishing" },
-      ...(grammar ? [{ name: "W. E. Plater & H. J. White, A Grammar of the Vulgate (Oxford, 1926); OCR text",
-        url: "", license: "public domain" }] : []),
+      ...grammars.map(g => ({ name: `${GRAMMARS[g.id].citation}; OCR text`, url: "", license: "public domain" })),
       ...texts.flatMap(t => Object.values(t.def.sources).map(name => ({ name, url: "", license: "public domain" }))),
     ],
   };

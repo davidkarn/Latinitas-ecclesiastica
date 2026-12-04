@@ -1,11 +1,13 @@
 """Step 3 (optional): remove background hiss from aligned parts and re-cut their verse clips.
 
-Parts 001-007 (Genesis and Exodus 1-22) carry a flat broadband hiss: in the pauses, 4-16 kHz sits ~10-15 dB
-above the rest of the recording. This denoises a whole part with ffmpeg's FFT denoiser, then re-cuts each verse
+Parts 001-007 (Genesis and Exodus 1-22) and 062-068 (Job 33 to the Psalms) carry a flat broadband hiss: in
+the pauses, 4-16 kHz sits ~10-15 dB above the rest of the recording. Part 058 (Esther 9-16) instead has a
+6-8 kHz noise band for its first 9 1/2 minutes, which the FFT denoiser hardly touches; it gets non-local-means
+denoising over that stretch only (PART_FILTERS). This denoises a whole part with ffmpeg's FFT denoiser, then re-cuts each verse
 at the cut points align_split.py recorded (source_start/source_end), so word timings stay valid as they are.
 Run it after align_split.py; re-aligning a part overwrites the clips with unfiltered ones again.
 
-Usage: .venv/bin/python scripts/denoise_verses.py resources/audio/vulgate/bibliasacra_00[1-7]_128kb.mp3
+Usage: .venv/bin/python scripts/denoise_verses.py resources/audio/vulgate/bibliasacra_0{0[1-7],58,6[2-8]}_*128kb.mp3
        ... --filter none   (re-cut from the original audio, undoing the denoise)
 """
 import argparse, json, os, pathlib, subprocess, tempfile
@@ -15,6 +17,12 @@ OUT_DIR = ROOT / "resources" / "audio" / "vulgate" / "verses"
 # White-noise model, 18 dB reduction, noise floor -42 dB tracked through the file: brings the hiss down to the
 # level of the other parts (-55 dB at 4-16 kHz in pauses) and leaves the voice within ~0.3 dB.
 DEFAULT_FILTER = "afftdn=nt=w:nr=18:nf=-42:tn=1"
+# Parts that need something else. 058: the band ends by 564.7 s (a silent pause), so split there and filter the
+# first piece; -17 dB at 6-8 kHz in pauses, speech unchanged in every band. The total length is kept exactly.
+PART_FILTERS = {
+    "bibliasacra_058_vulgataclementina_128kb": "asplit[a][b];[a]atrim=0:564.7,asetpts=PTS-STARTPTS,anlmdn=s=0.002[a1];"
+                                               "[b]atrim=564.7,asetpts=PTS-STARTPTS[b1];[a1][b1]concat=n=2:v=0:a=1",
+}
 
 
 def process(mp3, af):
@@ -45,11 +53,12 @@ def process(mp3, af):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="+")
-    ap.add_argument("--filter", default=DEFAULT_FILTER, help='ffmpeg audio filter, or "none" for the original audio')
+    ap.add_argument("--filter", help='ffmpeg audio filter for every part given, or "none" for the original audio '
+                                     '(default: PART_FILTERS, else DEFAULT_FILTER)')
     a = ap.parse_args()
-    af = None if a.filter == "none" else a.filter
     for p in a.parts:
-        process(p, af)
+        af = a.filter or PART_FILTERS.get(pathlib.Path(p).stem, DEFAULT_FILTER)
+        process(p, None if af == "none" else af)
 
 
 if __name__ == "__main__":

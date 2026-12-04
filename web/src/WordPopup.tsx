@@ -14,7 +14,7 @@ interface Props {
   words: Record<string, WordSummary>;
   /** Grammar notes on this word */
   notes: GrammarNote[];
-  onOpenGrammar(section: number): void;
+  onOpenGrammar(note: GrammarNote): void;
   onClose(): void;
 }
 

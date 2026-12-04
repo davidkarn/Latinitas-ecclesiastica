@@ -34,3 +34,21 @@ export function lookupCandidates(token: string): string[] {
   }
   return out;
 }
+
+/** Other spellings of a lookup key in editions that write consonantal v as u ("uultus", "seruus", "breui")
+ *  and capital U as V ("Vt", "Vxoris"): the key with v for each u before a vowel (not after q, g or s, as
+ *  in "quae", "sanguis", "suadeo"), and u for v before a consonant. At most 16, the original excluded;
+ *  try them only when the key itself has no hits. */
+export function spellingVariants(key: string): string[] {
+  const k = key.replace(/v(?=[^aeiouy]|$)/g, "u");
+  const at: number[] = [];
+  for (let i = 0; i < k.length - 1; i++) if (k[i] === "u" && /[aeiouy]/.test(k[i + 1]!) && !/[qgs]/.test(k[i - 1] ?? "")) at.push(i);
+  const out = new Set<string>();
+  for (let mask = 0; mask < 1 << Math.min(at.length, 4); mask++) {
+    const cs = [...k];
+    at.forEach((i, b) => { if (mask & (1 << b)) cs[i] = "v"; });
+    out.add(cs.join(""));
+  }
+  out.delete(key);
+  return [...out];
+}

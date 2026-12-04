@@ -30,19 +30,20 @@ export function Reader({ chapter, audio, selectedToken, showEnglish, showNotes, 
   return (
     <article className={`reader${showEnglish ? "" : " latin-only"}`}>
       <div className="columns-head" aria-hidden="true">
-        <div>Latin <span>Vulgata Clementina</span></div>
-        {showEnglish && <div>English <span>Douay–Rheims</span></div>}
+        <div>Latin <span>{chapter.sources.labels.latin}</span></div>
+        {showEnglish && <div>English <span>{chapter.sources.labels.english}</span></div>}
       </div>
 
       {chapter.verses.map((v, i) => {
         const current = i === audio.verseIndex;
         return (
           <section key={v.verse} id={`v-${v.verse}`} ref={el => { rows.current[i] = el; }}
-            className={`verse${current ? " current" : ""}`} aria-label={v.ref}>
+            className={`verse${current ? " current" : ""}${v.poem ? " poem" : ""}`} aria-label={v.ref}>
+            {v.heading && <h2 className="verse-heading" lang="la">{v.heading}</h2>}
             <div className="latin" lang="la">
               <button className="verse-no" onClick={() => audio.playFrom(i)} disabled={!v.audio}
-                title={v.audio ? `Play from verse ${v.verse}` : undefined} aria-label={`Play from verse ${v.verse}`}>
-                {v.verse}
+                title={v.audio ? `Play from verse ${v.number ?? v.verse}` : undefined} aria-label={`Play from verse ${v.number ?? v.verse}`}>
+                {v.number ?? v.verse}
               </button>
               <LatinVerse verse={v}
                 activeToken={current && audio.active?.verse === i ? audio.active.token : -1}
@@ -57,9 +58,9 @@ export function Reader({ chapter, audio, selectedToken, showEnglish, showNotes, 
             {showEnglish && (
               <div className="english" lang="en">
                 <span className="verse-no static" aria-hidden="true">
-                  {v.englishVerses ? `${v.englishVerses[0]}–${v.englishVerses.at(-1)}` : v.verse}
+                  {v.englishVerses ? `${v.englishVerses[0]}–${v.englishVerses.at(-1)}` : v.number ?? v.verse}
                 </span>
-                {v.english || <em className="muted">(no English text)</em>}
+                {v.english ? <p className="verse-text">{v.english}</p> : <em className="muted">(no English text)</em>}
               </div>
             )}
           </section>

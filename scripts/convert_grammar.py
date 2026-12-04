@@ -122,22 +122,62 @@ BOOKS = {"Gen": "genesis", "Gn": "genesis", "Ex": "exodus", "Exod": "exodus", "L
          "Jos": "joshua", "Josh": "joshua", "Jud": "judges", "Judg": "judges", "Ruth": "ruth",   # Judith is never abbreviated
          # Samuel and Kings are cited with both names, "I Sam. (I Reg.) 9. 15", "II Kgs. (IV Reg.) 2. 3"; text ids
          # follow the Vulgate count (src/sources/texts.ts)
-         "I Reg": "1-kings", "II Reg": "2-kings", "III Reg": "3-kings", "IV Reg": "4-kings"}
+         "I Reg": "1-kings", "II Reg": "2-kings", "III Reg": "3-kings", "IV Reg": "4-kings",
+         # "I Chron." / "II Chr."; Ezra and Nehemiah as "Ezr. (I Esdr.)", "Neh. (II Esdr.)"
+         "I Chr": "1-chronicles", "II Chr": "2-chronicles", "I Esdr": "ezra", "II Esdr": "nehemiah",
+         "Ezr": "ezra", "Neh": "nehemiah", "Tob": "tobit", "Judith": "judith", "Esth": "esther", "Job": "job"}
 # Any book abbreviation (to know where a run of references for one book ends)
 ANY_BOOK = r"(?:[1-4I]{1,3}\s+)?[A-Z][a-z]{1,7}\.?(?:\s+\([^)]*\))?"
-REF = re.compile(r"\b(Gen|Gn|Exod|Ex|Lev|Num|Deut|Dt|Josh|Jos|Judg|Jud|Ruth"
+REF = re.compile(r"\b(Gen|Gn|Exod|Ex|Lev|Num|Deut|Dt|Josh|Jos|Judg|Judith|Jud|Ruth|Tob|Esth|Job"
+                 r"|I{1,2}\s+Chr(?:on)?|(?:Ezr|Neh)(?:\.?\s*\(\s*I{1,2}\s+Esdr\.?\s*\))?"
                  r"|(?:I{1,2}\s+(?:Sam|Kgs)\.?\s*\(\s*)?(?:IV|I{1,3})\s+Reg\.?\s*\)?)\.?\s+(\d+)\.\s*(\d+)(?:\s*-\s*(\d+))?")
 
 
 def book_id(abbr):
     """'Gen' → 'genesis'; 'I Kgs. (III Reg.)' and 'III Reg.' → '3-kings' (by the Vulgate name in either form)"""
-    m = re.search(r"\b(IV|I{1,3})\s+Reg", abbr)
-    return BOOKS[f"{m.group(1)} Reg"] if m else BOOKS[abbr]
+    for pat in (r"\b(IV|I{1,3})\s+(Reg)", r"\b(I{1,2})\s+(Esdr)", r"^(I{1,2})\s+(Chr)"):
+        if m := re.search(pat, abbr):
+            return BOOKS[f"{m.group(1)} {m.group(2)}"]
+    return BOOKS[abbr]
+
+
+# Psalms are cited by the Hebrew (English) number with the Vulgate's in brackets, either whole,
+# "Ps. 48. 13 (47. 14)", or just the psalm, "Ps. 105 (104). 18", or just the verse, "Ps. 8. 5 (7)" (psalms 1-8
+# and 148-150 share numbers). Only the Vulgate numbers are kept; a citation without them is used only for
+# psalms 1 and 2, which have no title verse to shift the count.
+PS = re.compile(r"\bPss?\.\s+")
+PS_ITEM = re.compile(r"(\d+)(?:\.?\s*(\d+))?\s*(?:[(\[]\s*(\d+)(?:\.?\s*-?\s*(\d+))?\s*\.?\s*[)\]](?:\.?\s*(\d+))?)?")
+PS_SEP = re.compile(r"\s*(?:,|;)?\s*(?:cf\.|and|so)?\s*")
+
+
+def psalm_refs(text):
+    """[('psalms', chapter, verse, start, end)] in Vulgate numbering, following runs like
+    'Ps. 22. 20 (21. 21), 49. 15 (48. 16)' and 'Ps. 119 (118). 81, cf. 82, 123'."""
+    out = []
+    for m in PS.finditer(text):
+        pos, last = m.end(), None
+        while (it := PS_ITEM.match(text, pos)) and it.end() > pos:
+            h, hv, v1, v2, after = (int(x) if x else None for x in it.groups())
+            if v1 is not None and hv is not None:      # "48. 13 (47. 14)" or "8. 5 (7)"
+                ch, v = (v1, v2) if v2 is not None else (h, v1)
+            elif v1 is not None and after is not None:  # "105 (104). 18"
+                ch, v = v1, after
+            elif v1 is None and last and hv is None:    # a bare verse continuing the last psalm: "81, cf. 82"
+                ch, v = last, h
+            elif v1 is None and hv is not None and h in (1, 2):
+                ch, v = h, hv
+            else:
+                break
+            if not (1 <= ch <= 150 and 1 <= v <= 176):
+                break
+            out.append(("psalms", ch, v, m.start(), it.end()))
+            last, pos = ch, PS_SEP.match(text, it.end()).end()
+    return out
 CONT = re.compile(r"\s*(?:,|;|,?\s*cf\.|and)\s*(?:cf\.\s*)?(\d+)(?:\.\s*(\d+))?(?:\s*-\s*(\d+))?(?![\d.]*\s*[A-Z])")
 
 
 def refs_in(text):
-    """[(book, chapter, verse, start, end)] for every verse cited from Genesis–4 Kings, following runs like
+    """[(book, chapter, verse, start, end)] for every verse cited from Genesis–Psalms, following runs like
     'Gen. 1. 26, 27, 2. 5, cf. 13. 10' (bare numbers continue the chapter; 'n. m' starts a new one)."""
     out = []
     for m in REF.finditer(text):
@@ -157,7 +197,7 @@ def refs_in(text):
                 break
             out += [(book, ch, x, m.start(), c.end()) for x in range(v, hi + 1)]
             pos = c.end()
-    return out
+    return out + psalm_refs(text)
 
 
 # Clause breaks: ';' or a real sentence end (a lowercase word of 4+ letters before the full stop, so
@@ -270,7 +310,7 @@ def main():
         out_sections.append({"n": n, "chapter": chap, "topic": title, "blocks": s["blocks"],
                              "footnotes": [f["html"] for f in s["footnotes"]]})
 
-    # Citations of Pentateuch verses
+    # Citations of verses in the app's books
     citations = []
     for s in out_sections:
         texts = [(b["html"], "text") for b in s["blocks"] if b["type"] in ("p", "list")]
@@ -294,7 +334,11 @@ def main():
             uniq.append(c)
 
     out = {
+        "id": "vulgate",
         "title": "A Grammar of the Vulgate, being an Introduction to the Study of the Latinity of the Vulgate Bible",
+        "note": "Text from an OCR scan of the 1926 edition. Greek and Hebrew in particular may be garbled; the page "
+                "references in the original are omitted.",
+        "numbered": True,
         "authors": ["W. E. Plater", "H. J. White"],
         "published": "Oxford: Clarendon Press, 1926",
         "license": "Public domain (published 1926; authors d. 1933 and 1934)",
@@ -308,7 +352,7 @@ def main():
     (OUT_DIR / "grammar.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     nums = [s["n"] for s in out_sections if s["n"]]
     missing = sorted(set(range(1, 145)) - set(nums))
-    print(f"{len(nums)} sections (missing {missing}), {len(uniq)} citations (Genesis–4 Kings) "
+    print(f"{len(nums)} sections (missing {missing}), {len(uniq)} citations (Genesis–Psalms) "
           f"on {len({(c['text'], c['chapter'], c['verse']) for c in uniq})} verses")
 
 

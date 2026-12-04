@@ -3,6 +3,8 @@ interface Props {
   playing: boolean;
   verse?: number;
   verseCount?: number;
+  /** What a verse is called: "Verse", or "Section" in the works */
+  verseWord?: string;
   canPlay: boolean;
   onToggle(): void;
   /** Labels of the previous/next chapter ("Chapter 4", "Exodus 1"), if any */
@@ -12,7 +14,7 @@ interface Props {
   onNext(): void;
 }
 
-export function PlayerBar({ title, playing, verse, verseCount, canPlay, onToggle, prev, next, onPrev, onNext }: Props) {
+export function PlayerBar({ title, playing, verse, verseCount, verseWord = "Verse", canPlay, onToggle, prev, next, onPrev, onNext }: Props) {
   return (
     <nav className="player-bar" aria-label="Chapter navigation and audio">
       <button className="nav-btn prev" disabled={prev === undefined} onClick={onPrev}
@@ -30,7 +32,7 @@ export function PlayerBar({ title, playing, verse, verseCount, canPlay, onToggle
         </button>
         <div className="player-status" aria-live="polite">
           <span className="player-title">{title}</span>
-          <span className="player-verse">{verse !== undefined ? `Verse ${verse} of ${verseCount}` : canPlay ? "Ready" : "No audio"}</span>
+          <span className="player-verse">{verse !== undefined ? `${verseWord} ${verse} of ${verseCount}` : canPlay ? "Ready" : "No audio"}</span>
         </div>
       </div>
 

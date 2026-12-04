@@ -22,12 +22,15 @@ npm run generate          # ~25 s → web/dist/api   (add -- --gzip to precompre
 npm test && npm run typecheck
 ```
 
-Texts and audio (Genesis to 4 Kings: the Pentateuch, Joshua, Judges, Ruth and the four books of Kings,
-which modern Bibles call 1–2 Samuel and 1–2 Kings). The Latin is the Clementine Vulgate
-(`resources/text/vulgate/{Gn,Ex,Lv,Nm,Dt,Jos,Jdc,Rt,1Rg,2Rg,3Rg,4Rg}.txt`, from
-BibleGet-I-O/Clementine-Vulgate `src/iso-encoded`, converted from cp1252), the English the Douay-Rheims
-(whose verse numbering matches the Latin exactly in these books), and the audio the LibriVox
-*Biblia Sacra Vulgata Clementina* parts 001–042 (archive.org item `Vulgata_Clementina`, saved to
+Texts and audio, Genesis to the Psalms: the Pentateuch, Joshua, Judges, Ruth, the four books of Kings
+(which modern Bibles call 1–2 Samuel and 1–2 Kings), 1–2 Paralipomenon (Chronicles), Esdras and Nehemias,
+Tobias, Judith, Esther, Job, and Psalms 1–108, where the recording so far ends. The Latin is the Clementine
+Vulgate (`resources/text/vulgate/*.txt`, from BibleGet-I-O/Clementine-Vulgate `src/iso-encoded`, converted
+from cp1252). The English is the Douay-Rheims 1899 (`resources/text/douay_rheims/dra.json`, plus Tobias and
+Judith in `dra_tobias_judith.json`, made from eBible.org's `engDRA_vpl.txt` by `scripts/dr_deuterocanon.py`).
+Its verse numbering matches the Latin except in a few psalms and Judith 4, where one English verse covers two
+Latin ones. The audio is the LibriVox *Biblia Sacra Vulgata Clementina*, read by Bedwere, parts 001–068
+(archive.org item `Vulgata_Clementina`, saved to
 `resources/audio/vulgate/`). Verse clips and word
 timings come from a Python 3 venv with `mlx-whisper`, `torch` and `torchaudio`:
 
@@ -36,21 +39,69 @@ timings come from a Python 3 venv with `mlx-whisper`, `torch` and `torchaudio`:
 .venv/bin/python scripts/align_split.py resources/audio/vulgate/bibliasacra_0*_128kb.mp3   # → resources/audio/vulgate/verses
 ```
 
-Both skip parts already done. Parts 001–007 (Genesis and Exodus 1–22) have a broadband hiss the rest of
-the recording doesn't; after aligning, clean them and re-cut their clips at the same points (word timings are
+Both skip parts already done. Parts 001–007 (Genesis and Exodus 1–22) and 062–068 (Job 33–Psalms) have a
+broadband hiss, and 058 a noise band in its first minutes, that the rest of the recording doesn't; after
+aligning, clean them (each part gets its filter from `denoise_verses.py`) and re-cut their clips at the same points (word timings are
 unchanged; `--filter none` restores the original audio):
 
 ```sh
-.venv/bin/python scripts/denoise_verses.py resources/audio/vulgate/bibliasacra_00[1-7]_vulgataclementina_128kb.mp3
+.venv/bin/python scripts/denoise_verses.py resources/audio/vulgate/bibliasacra_0{0[1-7],58,6[2-8]}_vulgataclementina_128kb.mp3
 ```
 
 Re-aligning a part overwrites its clips with unfiltered ones, so run the denoise again after.
 
 To add a book, add it to `BOOKS` in `align_split.py` and to `TEXTS` in `src/sources/texts.ts`; books without aligned verses are skipped by `npm run generate`.
 
+Two other works Bedwere read for LibriVox are listed under their authors, with each of their books as a
+chapter:
+
+- Boethius, *De Consolatione Philosophiae* (archive.org `de_consolatione_philosophiae_1606_librivox`, 11
+  parts, saved to `resources/audio/boethius/`). Text: the Loeb edition of 1918 (Rand's Latin facing "I.T."'s
+  English of 1609 revised by Stewart; Project Gutenberg #13316, `resources/text/boethius/`). One unit per
+  metrum and per paragraph of a prosa, under "Metrum I", "Prosa I" headings.
+- Augustine, *Confessiones* (archive.org `confessionsofaugustine_1310_librivox`, 31 parts, saved to
+  `resources/audio/augustine/`). Latin from The Latin Library, English from Pilkington's translation in the
+  Nicene and Post-Nicene Fathers (CCEL `npnf101.xml`; `resources/text/augustine/`). One unit per numbered
+  section (1.1.1, 1.2.2, …), under chapter headings. Section 9.30 has no English of its own; Pilkington
+  runs it into 9.29.
+
+Prose units over 200 words (a long Loeb paragraph, a long section of the Confessions) are cut at sentence
+ends into pieces of about 120 words, so no clip runs much past two minutes; a split Confessions section is
+numbered 12, 12b, 12c. The English is cut at the sentence end nearest the same point, so its pairing with
+the Latin pieces is close but approximate. Where a prosa's Latin and English paragraphs don't correspond,
+its English is shared out among the Latin pieces sentence by sentence in the same way.
+
+`build_works.py` turns the sources into `resources/text/works/*.json`; `align_work.py` shares each book's
+units out among its parts by the Whisper transcript, then aligns and cuts them like `align_split.py` (whose
+aligner it uses) into `resources/audio/works/verses/`:
+
+```sh
+python3 -I scripts/build_works.py
+.venv/bin/python scripts/transcribe.py resources/audio/{boethius,augustine}/*_128kb.mp3
+.venv/bin/python scripts/align_work.py consolation confessions
+```
+
+Of the grammar notes below, the works get only the constructions that hold in their Latin (`inWorks` in
+`RULES`): *ecce* with a nominative, *coram*, and *quia*/*quoniam* after verbs of knowing. The rest are
+Hebraisms that Augustine's and Boethius's Latin only seems to have ("in memoriam" isn't a factitive *in*).
+
+The Confessions also have notes from M. R. Arts, *The Syntax of the Confessions of Saint Augustine*
+(Catholic University of America Patristic Studies 14, 1927; public domain in the US; archive.org
+`syntaxofconfessi00arts`, saved as `resources/text/arts/arts_1927.pdf`), OCR'd with Surya
+(`resources/text/arts/surya.json`). `scripts/convert_arts.py` turns it into a grammar file of headed sections
+(`resources/text/arts/grammar.json`), served at `grammar/arts.json` and read at `/grammar/arts`. Arts cites
+his examples by book and chapter ("fonte *lactis*, Conf. 1, 7"); the script places each in the section of the
+chapter that has its words (1,138 of 1,200), and the reader marks the words he italicizes. It needs
+`resources/text/works/confessions.json`, so run it after `build_works.py`:
+
+```sh
+surya_ocr resources/text/arts/arts_1927.pdf --output_dir <dir>   # → <dir>/arts_1927/results.json
+python3 -I scripts/convert_arts.py [<dir>/arts_1927/results.json]
+```
+
 Grammar notes come from W. E. Plater & H. J. White, *A Grammar of the Vulgate* (Oxford, 1926; public
 domain), OCR'd with Surya. `scripts/convert_grammar.py` turns the OCR output
-(`resources/text/plater_white/surya.json`) into sections and citations of Genesis–4 Kings
+(`resources/text/plater_white/surya.json`) into sections and citations of Genesis–Psalms (psalms by their Vulgate number, given in brackets)
 (`resources/text/plater_white/grammar.json`); the generator then writes `grammar.json` and attaches
 `notes` to verses: the book's own remarks on verses it cites, matched to the words it quotes, and the
 constructions it describes (`RULES` in `src/endpoints/grammar.ts`) wherever they occur.
@@ -93,6 +144,7 @@ nginx keeps serving the previous build until the new one is complete.
 | `audio/vulgate/Genesis/*.mp3` | — | one clip per verse (hard-linked from `resources/audio`) |
 | `words/{slug}.json` | `WordFile` | Wiktionary entries (full paradigms), Lewis & Short and Lexicon of St. Thomas entries for one lookup key; a token's `wordId` is a `WiktionaryEntry.id` in `words/{summary.file}` |
 | `grammar.json` | `GrammarFile` | Plater & White, *A Grammar of the Vulgate*: every section (§ 1–144), for the grammar reader |
+| `grammar/arts.json` | `GrammarFile` | Arts, *The Syntax of the Confessions*: every section, for the grammar reader (notes name their grammar: `GRAMMARS` in `src/api/grammars.ts`) |
 | `forms/_shards.json` | `FormShardList` | shard prefixes for form lookup |
 | `forms/{prefix}.json` | `FormShard` | inflected form → lemma(s) with grammatical analyses |
 
