@@ -65,11 +65,11 @@ chapter:
   section (1.1.1, 1.2.2, …), under chapter headings. Section 9.30 has no English of its own; Pilkington
   runs it into 9.29.
 
-In the Consolation, prose units over 200 words (a long Loeb paragraph) are cut at sentence ends into pieces
-of about 120 words, so no clip runs much past two minutes. The English is cut at the sentence end nearest
-the same point, so its pairing with the Latin pieces is close but approximate. Where a prosa's Latin and
-English paragraphs don't correspond, its English is shared out among the Latin pieces sentence by sentence in
-the same way.
+The Consolation is read two lines of verse at a time (a poem's odd last line joins the couplet before) and
+in prose pieces of 10-40 words. A couplet's English is the lines of the translation at the same point in the
+poem (its long lines halved at a comma where the English has fewer lines than the Latin has couplets).
+Where a prosa's Latin and English paragraphs don't correspond, its English is shared out among the Latin
+pieces clause by clause.
 
 The Confessions are read in short pieces: each section is cut into pieces of 10-40 words (`FINE_MIN`,
 `FINE_MAX` in `build_works.py`) at the strongest break available (a sentence end, then ; or :, then a comma),

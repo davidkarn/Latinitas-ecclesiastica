@@ -163,6 +163,43 @@ def fine_english(la, english):
     return en
 
 
+def fine_pieces(latin, english):
+    """[(latin, english)]: a unit cut into pieces of 10-40 words"""
+    la = fine_latin(latin)
+    return list(zip(la, fine_english(la, english)))
+
+
+def couplets(latin, english):
+    """A poem two lines at a time (a last odd line joins the couplet before), each with the lines of the English
+    verse at the same point in the poem: the translation has its own line count, so the pairing is by position"""
+    la = [x for x in latin.split("\n") if x.strip()]
+    groups = [la[i:i + 2] for i in range(0, len(la), 2)]
+    if len(groups) > 1 and len(groups[-1]) == 1:
+        groups[-2] += groups.pop()
+    en = [x for x in english.split("\n") if x.strip()]
+    # long English lines, fewer than the couplets: halve the longest at a comma near its middle until each couplet
+    # can have a part
+    mid_commas = lambda line: [m.end() for m in re.finditer(r",\s+", line) if 0.25 < m.end() / len(line) < 0.75]
+    while 0 < len(en) < len(groups):
+        can = [j for j in range(len(en)) if mid_commas(en[j])]
+        if not can:
+            break
+        i = max(can, key=lambda j: len(en[j]))
+        c = min(mid_commas(en[i]), key=lambda x: abs(x - len(en[i]) / 2))
+        en[i:i + 1] = [en[i][:c].rstrip(), en[i][c:].strip()]
+    # where each couplet's English starts: the same point in the poem, rounded, each after the one before while
+    # there are lines enough
+    G, total, starts, at = len(groups), len(la), [], 0
+    for k, g in enumerate(groups):
+        a = round(at / total * len(en))
+        if len(en) >= G:
+            a = min(max(a, starts[-1] + 1 if starts else 0), len(en) - (G - k))
+        starts.append(a)
+        at += len(g)
+    ends = starts[1:] + [len(en)]
+    return [("\n".join(g), "\n".join(en[a:b])) for g, a, b in zip(groups, starts, ends)]
+
+
 def piece_label(s, k):
     """12, 12b, 12c, … 12z, 12aa, 12ab: the section number, and a letter for each piece after the first"""
     if k == 0:
@@ -243,27 +280,27 @@ def boethius():
         if poem:
             la, en = ["\n".join(la)], ["\n\n".join(en)]
         if poem:
-            pieces = [(la[0], en[0])]
+            pieces = couplets(la[0], en[0])
         elif len(la) == len(en):
-            # paragraphs pair up: a very short one (a line of Greek, "Tum ego:") joins the next, then long ones
-            # are cut at sentence ends
+            # paragraphs pair up: a very short one (a line of Greek, "Tum ego:") joins the next, then each is cut
+            # into pieces of 10-40 words, its English at the nearest clause breaks
             pairs = []
             for l, e in zip(la, en):
                 if pairs and len(pairs[-1][0].split()) < SHORT_PARAGRAPH:
                     pairs[-1] = (pairs[-1][0] + " " + l, pairs[-1][1] + " " + e)
                 else:
                     pairs.append((l, e))
-            pieces = [x for l, e in pairs for x in split_prose(l, e)]
+            pieces = [x for l, e in pairs for x in fine_pieces(l, e)]
         else:
-            # they don't: cut the Latin, then share the section's English out among the pieces sentence by sentence
+            # they don't: cut the Latin, then share the section's English out among the pieces clause by clause
             chunks = []
             for l in la:
                 if chunks and len(chunks[-1].split()) < SHORT_PARAGRAPH:
                     chunks[-1] += " " + l
                 else:
                     chunks.append(l)
-            la_pieces = [x for l in chunks for x in chunk_latin(l)]
-            pieces = list(zip(la_pieces, cut_english(la_pieces, " ".join(en))))
+            la_pieces = [x for l in chunks for x in fine_latin(l)]
+            pieces = list(zip(la_pieces, fine_english(la_pieces, " ".join(en))))
         for k, (pl, pe) in enumerate(pieces):
             units.append({"chapter": s["book"], "latin": pl, "english": pe,
                           **({"heading": f"{kind} {s['n']}"} if k == 0 else {}), **({"poem": True} if poem else {})})

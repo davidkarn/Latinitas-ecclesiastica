@@ -256,7 +256,9 @@ export function App() {
             }}>
               {groups(index.texts).map(([group, ts]) => (
                 <optgroup key={group} label={group}>
-                  {ts.map(t => <option key={t.id} value={t.id}>{t.aka ? `${t.title} (${t.aka})` : t.title}</option>)}
+                  {/* The works' English names are long ("The Consolation of Philosophy") and widen the menu; the title
+                      under the heading still gives them */}
+                  {ts.map(t => <option key={t.id} value={t.id}>{t.aka && t.group === "Biblia Sacra" ? `${t.title} (${t.aka})` : t.title}</option>)}
                 </optgroup>
               ))}
             </select>
