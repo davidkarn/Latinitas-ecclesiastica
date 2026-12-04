@@ -3,6 +3,8 @@ interface Props {
   playing: boolean;
   verse?: number;
   verseCount?: number;
+  /** The unit's own number, where the text has one ("1b" in the Confessions): shown instead of "N of M" */
+  verseNumber?: string;
   /** What a verse is called: "Verse", or "Section" in the works */
   verseWord?: string;
   canPlay: boolean;
@@ -14,7 +16,7 @@ interface Props {
   onNext(): void;
 }
 
-export function PlayerBar({ title, playing, verse, verseCount, verseWord = "Verse", canPlay, onToggle, prev, next, onPrev, onNext }: Props) {
+export function PlayerBar({ title, playing, verse, verseCount, verseNumber, verseWord = "Verse", canPlay, onToggle, prev, next, onPrev, onNext }: Props) {
   return (
     <nav className="player-bar" aria-label="Chapter navigation and audio">
       <button className="nav-btn prev" disabled={prev === undefined} onClick={onPrev}
@@ -32,7 +34,7 @@ export function PlayerBar({ title, playing, verse, verseCount, verseWord = "Vers
         </button>
         <div className="player-status" aria-live="polite">
           <span className="player-title">{title}</span>
-          <span className="player-verse">{verse !== undefined ? `${verseWord} ${verse} of ${verseCount}` : canPlay ? "Ready" : "No audio"}</span>
+          <span className="player-verse">{verse !== undefined ? (verseNumber ? `${verseWord} ${verseNumber}` : `${verseWord} ${verse} of ${verseCount}`) : canPlay ? "Ready" : "No audio"}</span>
         </div>
       </div>
 

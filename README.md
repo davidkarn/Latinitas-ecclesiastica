@@ -65,11 +65,16 @@ chapter:
   section (1.1.1, 1.2.2, …), under chapter headings. Section 9.30 has no English of its own; Pilkington
   runs it into 9.29.
 
-Prose units over 200 words (a long Loeb paragraph, a long section of the Confessions) are cut at sentence
-ends into pieces of about 120 words, so no clip runs much past two minutes; a split Confessions section is
-numbered 12, 12b, 12c. The English is cut at the sentence end nearest the same point, so its pairing with
-the Latin pieces is close but approximate. Where a prosa's Latin and English paragraphs don't correspond,
-its English is shared out among the Latin pieces sentence by sentence in the same way.
+In the Consolation, prose units over 200 words (a long Loeb paragraph) are cut at sentence ends into pieces
+of about 120 words, so no clip runs much past two minutes. The English is cut at the sentence end nearest
+the same point, so its pairing with the Latin pieces is close but approximate. Where a prosa's Latin and
+English paragraphs don't correspond, its English is shared out among the Latin pieces sentence by sentence in
+the same way.
+
+The Confessions are read in short pieces: each section is cut into pieces of 10-40 words (`FINE_MIN`,
+`FINE_MAX` in `build_works.py`) at the strongest break available (a sentence end, then ; or :, then a comma),
+numbered 12, 12b, 12c… after the section. The English is cut at the clause break nearest the same relative
+point, so each English piece is a close but not exact match for its Latin.
 
 `build_works.py` turns the sources into `resources/text/works/*.json`; `align_work.py` shares each book's
 units out among its parts by the Whisper transcript, then aligns and cuts them like `align_split.py` (whose

@@ -289,15 +289,29 @@ export interface NoteSite {
   verse: number;
   /** The unit's numbered section, in works cited "book.chapter.section" (the Confessions: "1.7.11") */
   ref?: string;
-  /** The unit is one piece of a section split in several (1.10.16, 1.10.16b): a citation of the section goes to
-   *  the piece with the words it quotes */
-  piece?: boolean;
+  /** The tokens of every piece of the unit's section (1.10.16, 1.10.16b, …), and which one this is: a note on the
+   *  section goes to the piece with most of the words it quotes */
+  pieces?: Token[][];
+  pieceIndex?: number;
   /** A work, not the Vulgate: only constructions marked inWorks are looked for */
   work?: boolean;
   latin: string;
   tokens: Token[];
   /** Shared across a chapter, for once-per-chapter rules */
   seen: Set<string>;
+}
+
+/** Finds a quotation's words among some tokens (in order, small gaps allowed); a single cited word ("facies")
+ *  also matches its other forms ("faciem") */
+function locator(tokens: Token[]): (q: string) => number[] {
+  const words = tokens.map(t => norm(t.text));
+  const lemmas = tokens.map(t => norm(t.wordId?.split(":")[0] ?? ""));
+  return (q: string) => {
+    const hit = findQuote(q, words);
+    if (hit.length || /\s/.test(q.trim())) return hit;
+    const k = norm(q);
+    return lemmas.flatMap((l, i) => (l && l === k ? [i] : []));
+  };
 }
 
 export class GrammarNotes {
@@ -337,32 +351,25 @@ export class GrammarNotes {
   }
 
   /** Notes for one verse or unit */
-  notesFor({ text, chapter, verse, ref, piece, work, latin, tokens, seen }: NoteSite): GrammarNote[] {
+  notesFor({ text, chapter, verse, ref, pieces, pieceIndex = 0, work, latin, tokens, seen }: NoteSite): GrammarNote[] {
     const notes: GrammarNote[] = [];
     const grammar = this.id;
-    const words = tokens.map(t => norm(t.text));
-    const lemmas = tokens.map(t => norm(t.wordId?.split(":")[0] ?? ""));
-    // A single cited word ("facies") also matches its other forms in the verse ("faciem")
-    const locate = (q: string) => {
-      const hit = findQuote(q, words);
-      if (hit.length || /\s/.test(q.trim())) return hit;
-      const k = norm(q);
-      return lemmas.flatMap((l, i) => (l && l === k ? [i] : []));
-    };
+    const locate = locator(tokens);
+    const split = (pieces?.length ?? 1) > 1;
+    const pieceLocators = split ? pieces!.map(locator) : [];
 
     const cited = [
       ...(this.cited.get(`${text}:${chapter}:${verse}`) ?? []),
       ...(ref !== undefined ? this.cited.get(`${text}:${ref}`) ?? [] : []),
     ];
     for (const c of cited) {
-      // In a piece of a split section, a quotation must be mostly here: a word or two of it recurs elsewhere
-      const quoteHere = (q: string) => {
-        const idx = locate(q);
-        const n = q.split(/\s+/).filter(w => norm(w)).length;
-        return !piece || idx.length >= Math.max(1, Math.ceil(n * 0.6)) ? idx : [];
-      };
-      const idx = [...new Set(c.quotes.flatMap(quoteHere))].sort((a, b) => a - b);
-      if (piece && !idx.length) continue;   // another piece of the section has it
+      const idx = [...new Set(c.quotes.flatMap(locate))].sort((a, b) => a - b);
+      // A section in pieces: the note goes to the piece with most of the quotation (the first, on a tie, or when
+      // none has any of it: the editions differ, and the note is on the section as a whole)
+      if (split && c.verse === undefined) {
+        const found = pieceLocators.map(loc => new Set(c.quotes.flatMap(loc)).size);
+        if (found.indexOf(Math.max(...found)) !== pieceIndex) continue;
+      }
       // Plater & White's clauses are cut out of their paragraphs; the other books' notes are whole
       const clause = grammar === "vulgate" ? tidyClause(c.clause) : c.clause.trim();
       const lead = c.lead && !clause.includes(c.lead) && !/^[\d(.,;]/.test(c.lead) ? `${c.lead} ` : "";

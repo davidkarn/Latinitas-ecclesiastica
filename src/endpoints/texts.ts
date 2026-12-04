@@ -130,7 +130,6 @@ export function generateTexts(
       const use = (id: string) => { const s = summaries.get(id); if (s) words[id] = s; };
       const out_verses: Verse[] = [];
       const latinNums = new Set(cvs.map(v => v.verse));
-      const seen = new Set<string>();   // once-per-chapter grammar notes
 
       for (const v of cvs) {
         // English: this verse, plus any following English verses the Latin merges into it
@@ -173,29 +172,38 @@ export function generateTexts(
           audioRef = { file: rel, duration: v.duration };
           audio++;
         }
-        // Each grammar the text lists: Plater & White's constructions everywhere (the Bible-only ones not in
-        // the works), Arts's citations in the Confessions
-        // A unit of the Confessions is a numbered section ("1.7.11"), or a piece of one ("1.10.16b")
-        const section = v.label && /^(\d+\.\d+\.\d+)([a-z])?$/.exec(v.label);
-        const piece = !!section && cvs.some(o => o !== v && o.label?.replace(/[a-z]$/, "") === section[1]);
-        const notes = def.grammars.flatMap(id => grammars.find(g => g.id === id)?.notesFor({
-          text: def.id, chapter, verse: v.verse, ...(section && { ref: section[1], piece }), work: !!def.work,
-          latin: v.text, tokens: toks, seen,
-        }) ?? []);
         out_verses.push({
           verse: v.verse,
           ref: `${def.title} ${v.label ?? `${v.chapter}:${v.verse}`}`,
           ...(v.heading && { heading: v.heading }),
-          ...(v.number && v.number !== String(v.verse) && { number: v.number }),
+          ...(v.number && (def.work || v.number !== String(v.verse)) && { number: v.number }),
           ...(v.poem && { poem: true as const }),
           latin: v.text,
           english: englishText,
           ...(englishNums.length > 1 && { englishVerses: englishNums }),
           audio: audioRef,
           tokens: toks,
-          ...(notes.length && { notes }),
         });
       }
+
+      // Notes, from each grammar the text lists: Plater & White's constructions everywhere (only some in the
+      // works), Arts's and Gibb & Montgomery's on the Confessions. A unit of the Confessions is a numbered
+      // section ("1.7.11") or a piece of one ("1.7.11b"); a note on the section goes to the piece that has the
+      // words it quotes, so every piece's tokens are needed first.
+      const sectionOf = (v: AlignedVerse) => (v.label && /^(\d+\.\d+\.\d+)[a-z]*$/.exec(v.label)?.[1]) || undefined;
+      const pieces = new Map<string, number[]>();   // section → indices of its units
+      cvs.forEach((v, i) => { const s = sectionOf(v); if (s) (pieces.get(s) ?? pieces.set(s, []).get(s)!).push(i); });
+      const seen = new Set<string>();   // once-per-chapter notes
+      cvs.forEach((v, i) => {
+        const s = sectionOf(v);
+        const siblings = s ? pieces.get(s)! : [i];
+        const notes = def.grammars.flatMap(id => grammars.find(g => g.id === id)?.notesFor({
+          text: def.id, chapter, verse: v.verse, ...(s && { ref: s }), work: !!def.work,
+          latin: v.text, tokens: out_verses[i]!.tokens, seen,
+          pieces: siblings.map(j => out_verses[j]!.tokens), pieceIndex: siblings.indexOf(i),
+        }) ?? []);
+        if (notes.length) out_verses[i]!.notes = notes;
+      });
 
       const file: ChapterFile = { text: def.id, title: def.title, chapter, verses: out_verses, words, sources: def.sources };
       out.json(paths.chapter(def.id, chapter), file);

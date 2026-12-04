@@ -294,6 +294,7 @@ export function App() {
         playing={audio.playing}
         verse={current && audio.verseIndex >= 0 ? current.verses[audio.verseIndex]?.verse : undefined}
         verseCount={current?.verses.length}
+        verseNumber={current && audio.verseIndex >= 0 ? current.verses[audio.verseIndex]?.number : undefined}
         verseWord={text?.unit === "Book" ? "Section" : "Verse"}
         canPlay={!!current?.verses.some(v => v.audio)}
         onToggle={audio.toggle}

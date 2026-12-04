@@ -91,6 +91,86 @@ def cut_english(la, english):
     return en
 
 
+# ---------- the Confessions: short pieces ----------
+# Each section is cut into pieces of FINE_MIN-FINE_MAX words, at the strongest break available: a sentence end,
+# then ; or :, then a comma; a clause longer than FINE_MAX is cut evenly between words.
+FINE_MIN, FINE_MAX = 10, 40
+BREAKS = [re.compile(r"(?<=[.?!])[\"'”’)\]]*\s+"), re.compile(r"(?<=[;:])\s+"), re.compile(r"(?<=,)\s+")]
+
+
+def clauses(text, level=0):
+    """Text cut at its breaks, weakest last, until every part is at most FINE_MAX words"""
+    if len(text.split()) <= FINE_MAX:
+        return [text]
+    if level == len(BREAKS):
+        w = text.split()
+        k = -(-len(w) // FINE_MAX)   # parts needed
+        size = -(-len(w) // k)
+        return [" ".join(w[i:i + size]) for i in range(0, len(w), size)]
+    return [x for part in BREAKS[level].split(text) if part.strip() for x in clauses(part.strip(), level + 1)]
+
+
+def fine_latin(latin):
+    """Pieces of FINE_MIN-FINE_MAX words: clauses gathered up to FINE_MAX, a piece closing once it has FINE_MIN
+    and the next clause would overfill it; a short last piece joins the one before if they fit together"""
+    pieces, cur = [], []
+    count = lambda xs: sum(len(x.split()) for x in xs)
+    for c in clauses(latin):
+        if cur and count(cur) >= FINE_MIN and count(cur) + len(c.split()) > FINE_MAX:
+            pieces.append(cur)
+            cur = []
+        cur.append(c)
+    if cur:
+        if pieces and count(cur) < FINE_MIN:
+            # too short to stand: join the piece before, or, if together they're too long, share them out again
+            both = pieces.pop() + cur
+            if count(both) <= FINE_MAX:
+                pieces.append(both)
+            else:
+                words = [w for c in both for w in c.split()]
+                ends = [sum(len(c.split()) for c in both[:i + 1]) for i in range(len(both) - 1)]
+                ok = [e for e in ends if FINE_MIN <= e and len(words) - e >= FINE_MIN]
+                cut = min(ok, key=lambda e: abs(e - len(words) / 2)) if ok else len(words) // 2
+                pieces += [[" ".join(words[:cut])], [" ".join(words[cut:])]]
+        else:
+            pieces.append(cur)
+    return [" ".join(p) for p in pieces]
+
+
+def fine_english(la, english):
+    """The English cut to go with Latin pieces `la`: at the clause break (sentence end, ; : , or dash) nearest
+    each Latin cut's relative position, every piece getting some English while there are breaks enough"""
+    if len(la) == 1:
+        return [english]
+    parts = [x for x in re.split(r"(?<=[.?!;:,—])[\"'”’)\]]*\s+", english) if x.strip()]
+    if not parts:
+        return [""] * len(la)
+    total_e, acc, ends = sum(len(x) + 1 for x in parts), 0, []
+    for x in parts:
+        acc += len(x) + 1
+        ends.append(acc / total_e)
+    total_l, acc, cuts = sum(len(x) + 1 for x in la), 0, []
+    for k, x in enumerate(la[:-1]):
+        acc += len(x) + 1
+        lo = cuts[-1] + 1 if cuts else 0
+        hi = len(parts) - (len(la) - k)
+        options = range(lo, hi + 1) if lo <= hi else range(min(lo, len(parts) - 1), len(parts))
+        cuts.append(min(options, key=lambda i: abs(ends[i] - acc / total_l)))
+    en, start = [], 0
+    for c in cuts + [len(parts) - 1]:
+        en.append(" ".join(parts[start:c + 1]))
+        start = c + 1
+    return en
+
+
+def piece_label(s, k):
+    """12, 12b, 12c, … 12z, 12aa, 12ab: the section number, and a letter for each piece after the first"""
+    if k == 0:
+        return str(s)
+    letters = "abcdefghijklmnopqrstuvwxyz"
+    return str(s) + (letters[k] if k < 26 else letters[k // 26 - 1] + letters[k % 26])
+
+
 def split_prose(latin, english):
     """[(latin, english)] chunks of one long unit"""
     la = chunk_latin(latin)
@@ -243,10 +323,11 @@ def confessions():
     for (b, s), (c, text) in sorted(la.items()):
         heading = f"Caput {roman(c)}" if (b, c) != prev_ch else None
         prev_ch = (b, c)
-        for k, (pl, pe) in enumerate(split_prose(text, en.get((b, s), ""))):
+        la_pieces = fine_latin(text)
+        for k, (pl, pe) in enumerate(zip(la_pieces, fine_english(la_pieces, en.get((b, s), "")))):
             n[b] = n.get(b, 0) + 1
-            units.append({"chapter": b, "verse": n[b], "ref": f"{b}.{c}.{s}" + ("" if k == 0 else "abcdefghij"[k]),
-                          "label": str(s) + ("" if k == 0 else "abcdefghij"[k]), "latin": pl, "english": pe,
+            units.append({"chapter": b, "verse": n[b], "ref": f"{b}.{c}.{piece_label(s, k)}",
+                          "label": piece_label(s, k), "latin": pl, "english": pe,
                           **({"heading": heading} if heading and k == 0 else {})})
     missing = [u["ref"] for u in units if not u["english"]]
     print(f"confessions: {len(units)} sections, English missing for {missing} (merged into the previous section)")
