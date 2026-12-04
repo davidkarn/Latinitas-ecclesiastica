@@ -16,6 +16,7 @@ const RES = path.resolve(import.meta.dirname, "../../resources/text");
 const FILES: Record<GrammarId, { file: string; script: string }> = {
   vulgate: { file: path.join(RES, "plater_white/grammar.json"), script: "scripts/convert_grammar.py" },
   arts: { file: path.join(RES, "arts/grammar.json"), script: "scripts/convert_arts.py" },
+  gibb: { file: path.join(RES, "gibb_montgomery/commentary.json"), script: "scripts/convert_gibb.py" },
 };
 
 interface Citation {
@@ -362,7 +363,8 @@ export class GrammarNotes {
       };
       const idx = [...new Set(c.quotes.flatMap(quoteHere))].sort((a, b) => a - b);
       if (piece && !idx.length) continue;   // another piece of the section has it
-      const clause = tidyClause(c.clause);
+      // Plater & White's clauses are cut out of their paragraphs; the other books' notes are whole
+      const clause = grammar === "vulgate" ? tidyClause(c.clause) : c.clause.trim();
       const lead = c.lead && !clause.includes(c.lead) && !/^[\d(.,;]/.test(c.lead) ? `${c.lead} ` : "";
       let body = `${lead}${clause}`.trim();
       if (body.length > 480) body = `${body.slice(0, 477).replace(/\s+\S*$/, "")}…`;

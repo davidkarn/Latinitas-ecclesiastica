@@ -13,7 +13,7 @@ export function GrammarNotesBox({ notes, onOpen }: { notes: GrammarNote[]; onOpe
       {notes.map((n, i) => (
         <article key={i} className="grammar-note">
           <header>
-            <span className="label">{n.source === "cited" ? (n.grammar === "arts" ? "Arts on this passage" : "Grammar on this verse") : "Grammar"}</span>
+            <span className="label">{n.source === "cited" ? grammarOf(n).cited : "Grammar"}</span>
             {/* Plater & White's sections are numbered (§ 23); Arts's are known by their headings */}
             <button className="section-link" onClick={() => onOpen(n)}>{n.grammar === "vulgate" ? `§ ${n.section} · ` : ""}{n.topic}</button>
           </header>

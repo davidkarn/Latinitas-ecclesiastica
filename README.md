@@ -99,6 +99,21 @@ surya_ocr resources/text/arts/arts_1927.pdf --output_dir <dir>   # → <dir>/art
 python3 -I scripts/convert_arts.py [<dir>/arts_1927/results.json]
 ```
 
+And notes from J. Gibb & W. Montgomery's edition, *The Confessions of Augustine* (Cambridge Patristic Texts,
+1908; public domain; archive.org `TheConfessionsOfAugustine`, saved as
+`resources/text/gibb_montgomery/gibb_montgomery_1908.pdf`), OCR'd with Surya (`surya.json` beside it).
+`scripts/convert_gibb.py` keeps their introduction and commentary (not their Latin text or apparatus) as
+`resources/text/gibb_montgomery/commentary.json`, served at `grammar/gibb.json` and read at `/grammar/gibb`:
+one section per chapter of the Confessions, under the editors' summary of it. Each note explains the words
+before its "]" ("inquietum...requiescat] our hearts are restless…"); the script finds the section near the
+note's page that has them (2,397 of 2,591 notes; the rest have OCR slips in those words), and the reader marks
+them. Also run after `build_works.py`:
+
+```sh
+surya_ocr resources/text/gibb_montgomery/gibb_montgomery_1908.pdf --output_dir <dir>
+python3 -I scripts/convert_gibb.py [<dir>/gibb_montgomery_1908/results.json]
+```
+
 Grammar notes come from W. E. Plater & H. J. White, *A Grammar of the Vulgate* (Oxford, 1926; public
 domain), OCR'd with Surya. `scripts/convert_grammar.py` turns the OCR output
 (`resources/text/plater_white/surya.json`) into sections and citations of Genesis–Psalms (psalms by their Vulgate number, given in brackets)
@@ -144,6 +159,7 @@ nginx keeps serving the previous build until the new one is complete.
 | `audio/vulgate/Genesis/*.mp3` | — | one clip per verse (hard-linked from `resources/audio`) |
 | `words/{slug}.json` | `WordFile` | Wiktionary entries (full paradigms), Lewis & Short and Lexicon of St. Thomas entries for one lookup key; a token's `wordId` is a `WiktionaryEntry.id` in `words/{summary.file}` |
 | `grammar.json` | `GrammarFile` | Plater & White, *A Grammar of the Vulgate*: every section (§ 1–144), for the grammar reader |
+| `grammar/gibb.json` | `GrammarFile` | Gibb & Montgomery's introduction and commentary on the Confessions, by chapter |
 | `grammar/arts.json` | `GrammarFile` | Arts, *The Syntax of the Confessions*: every section, for the grammar reader (notes name their grammar: `GRAMMARS` in `src/api/grammars.ts`) |
 | `forms/_shards.json` | `FormShardList` | shard prefixes for form lookup |
 | `forms/{prefix}.json` | `FormShard` | inflected form → lemma(s) with grammatical analyses |

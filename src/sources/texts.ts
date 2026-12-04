@@ -98,9 +98,9 @@ interface WorkFile {
 const readWork = (id: string): WorkFile => JSON.parse(fs.readFileSync(path.join(WORKS_TEXT_DIR, `${id}.json`), "utf8")) as WorkFile;
 
 /** A work Bedwere also read (scripts/build_works.py), listed under its author; each chapter is a book of it. */
-/** Arts's syntax is of the Confessions; Plater & White's constructions, apart from the Bible-only ones, are found
- *  in late Latin generally, and in Augustine's quotations from Scripture. */
-const WORK_GRAMMARS: Record<string, GrammarId[]> = { confessions: ["arts", "vulgate"], consolation: ["vulgate"] };
+/** Arts's syntax and Gibb & Montgomery's commentary are of the Confessions; a few of Plater & White's
+ *  constructions (inWorks) hold in late Latin generally. */
+const WORK_GRAMMARS: Record<string, GrammarId[]> = { confessions: ["arts", "gibb", "vulgate"], consolation: ["vulgate"] };
 
 const work = (id: string): TextDef[] => {
   if (!fs.existsSync(path.join(WORKS_TEXT_DIR, `${id}.json`))) return [];
